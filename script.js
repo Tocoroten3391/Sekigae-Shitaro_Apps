@@ -2,14 +2,10 @@ const $id = id => document.getElementById(id);
 
 // アプリのバージョン。ここを更新すれば設定メニューの表示にも自動で反映される。
 // SemVer（メジャー.マイナー.パッチ）方式：メジャー=大きな仕様変更、マイナー=新機能、パッチ=不具合修正。
-const APP_VERSION = "4.72.1";
+const APP_VERSION = "4.72.2";
 const LATEST_VERSION_URL = "https://github.com/Tocoroten3391/Sekigae-Shitaro_Apps/releases/latest";
-// 自前で更新情報を配信するときのURL。空の間は、下のGASを使います。
-// GitHub なら、changelog.json のURL（末尾が .json）を書きます。server/updates.php のURLでも使えます。
+// 更新情報を配信するURL（GitHub Pages の changelog.json）。空の間は、アプリの中の履歴を出します。
 const CHANGELOG_JSON_URL = "https://tocoroten3391.github.io/Sekigae-Shitaro_Updates-info/changelog.json";
-// 更新情報を配信するGAS Web AppのURL（開発者自身のスプレッドシート）。
-// 未設定（空文字）の間は更新チェックを静かにスキップする。
-const CHANGELOG_GAS_URL = "https://script.google.com/a/macros/tosu.ed.jp/s/AKfycbyFyqeVpOsaLoYqfmnAQsNrPQKIHnyjupSdLUyAKZUFnlGPLizaIFgz0ImtWUKq4PcC/exec";
 
 // ==========================================
 // プラグインの窓口
@@ -53,7 +49,7 @@ const PLUGIN_CATALOG_BUILTIN = [
     ["furigana.js", false, "ふりがな。名前の上にふりがなを出します。大きさを選べて、「他の操作」から表示を切り替えられます。"],
     ["yaocho.js", false, "八百長モード（席を指定する隠し機能）"],
     ["roulette.js", false, "巨大ルーレット"],
-    ["updateinfo.js", false, "更新情報。新しいバージョンの知らせを、自前のサーバー（server/updates.php）か GAS から取ります。通信できない時はアプリの中の履歴（changelog.js）を出します"],
+    ["updateinfo.js", false, "更新情報。新しいバージョンの知らせを、GitHub の更新情報（changelog.json）から取ります。通信できない時はアプリの中の履歴（changelog.js）を出します"],
     ["animextra.js", false, "演出のお気に入り、マイ演出、演出とテーマの一覧"],
     ["cloud.js", false, "自動同期、履歴から復元、特別保存"],
     ["timer.js", false, "タイマー、ストップウォッチ、ステップタイマー、アラーム。タイマーの画面から「時計だけ表示」で、日付と時刻だけを大きく出せます"],

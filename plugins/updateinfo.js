@@ -22,8 +22,8 @@ function compareVersions(a, b) {
 function sortChangelogEntriesDesc(entries) {
     return [...entries].sort((a, b) => compareVersions(b.version, a.version));
 }
-// 更新情報の取り先：自前のサーバー（script.js の CHANGELOG_JSON_URL）があればそれ、なければ GAS
-function changelogSource() { return CHANGELOG_JSON_URL || CHANGELOG_GAS_URL; }
+// 更新情報の取り先（script.js の CHANGELOG_JSON_URL）
+function changelogSource() { return typeof CHANGELOG_JSON_URL === "string" ? CHANGELOG_JSON_URL : ""; }
 // 通信できないとき、設定されていないときは、アプリの中の履歴（changelog.js）を出します
 function showLocalChangelog() {
     const body = $id("updateInfoBody");
@@ -402,7 +402,7 @@ SekigaeApp.registerPlugin({
     id: "updateinfo",
     name: "更新情報",
     version: "1.2",
-    description: "新しいバージョンの知らせを確かめます。自前のサーバーか GAS から取り、通信できない時はアプリの中の履歴を出します。更新した後に変わったところも見せます。",
+    description: "新しいバージョンの知らせを確かめます。GitHub の更新情報から取り、通信できない時はアプリの中の履歴を出します。更新した後に変わったところも見せます。",
     stubs: ["checkForAppUpdates"],
     backupKeys: [UPD_MODE_KEY],
     mount() {

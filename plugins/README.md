@@ -109,7 +109,7 @@ SekigaeApp.registerPlugin({
 | `furigana.js` | ふりがな。名前の上にふりがなを出します。大きさを選べて、「他の操作」から表示を切り替えられます。 |
 | `yaocho.js` | 八百長モード（席を指定する隠し機能） |
 | `roulette.js` | 巨大ルーレット |
-| `updateinfo.js` | 更新情報。新しいバージョンの知らせを、自前のサーバー（server/updates.php）か GAS から取ります。通信できない時はアプリの中の履歴（changelog.js）を出します |
+| `updateinfo.js` | 更新情報。新しいバージョンの知らせを、GitHub の更新情報（changelog.json）から取ります。通信できない時はアプリの中の履歴（changelog.js）を出します |
 | `animextra.js` | 演出のお気に入り、マイ演出、演出とテーマの一覧 |
 | `cloud.js` | 自動同期、履歴から復元、特別保存 |
 | `timer.js` | タイマー、ストップウォッチ、ステップタイマー、アラーム。タイマーの画面から「時計だけ表示」で、日付と時刻だけを大きく出せます |
