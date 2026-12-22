@@ -434,9 +434,10 @@ function showBackupReminder(reason) {
     bar.dataset.reason = reason || "";
     if (btn) btn.textContent = reason === "autoPermission" ? "💾 今すぐ保存する" : (reason === "autoFail" ? "📁 保存先を選び直す" : "💾 バックアップする");
     bar.hidden = false;
+    document.body.classList.add("has-backup-bar"); // 座席表の大きさを、残りの広さに合わせ直すきっかけにします
 }
 
-function hideBackupReminder() { const bar = $id("backupReminderBar"); if (bar) bar.hidden = true; }
+function hideBackupReminder() { const bar = $id("backupReminderBar"); if (bar) bar.hidden = true; document.body.classList.remove("has-backup-bar"); }
 
 function snoozeBackupReminder(days) { lsSet("backup_snooze_until", String(Date.now() + days * DAY_MS)); }
 

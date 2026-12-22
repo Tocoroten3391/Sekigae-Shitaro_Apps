@@ -298,7 +298,7 @@ function nominationBuzzerShow(text) {
 
 function pickRandomStudent() {
   if (isNominating) return; 
-  if (!currentStudents || currentStudents.length === 0) { showToast("座席表が空っぽの時は指名できません。", "error"); return; }
+  if (!currentStudents || currentStudents.length === 0) { showEmptyRosterToast(); return; }
   
   const isNominationMode = document.body.classList.contains("nomination-active");
   const excludeToggle = $id("nominateExcludeToggle");

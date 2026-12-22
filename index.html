@@ -36,17 +36,6 @@
     <button onclick="exitNominationMode()" class="btn-exit-blackboard" id="btnExitNomination" style="background: #3a3a3c; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">✕ 授業モードに戻る</button>
 
     <div id="toastContainer"></div>
-    <div id="backupReminderBar" class="backup-reminder" role="status" hidden>
-        <div class="backup-reminder-text">
-            <strong>バックアップのお知らせ</strong>
-            <span id="backupReminderMsg"></span>
-        </div>
-        <div class="backup-reminder-actions">
-            <button type="button" id="backupReminderPrimaryBtn" class="br-btn br-primary" onclick="backupReminderBackupNow()">💾 バックアップする</button>
-            <button type="button" class="br-btn" onclick="backupReminderLater()">⏳ 後で</button>
-            <button type="button" class="br-link" onclick="backupReminderStop()">🔕 お知らせをしない</button>
-        </div>
-    </div>
     <button onclick="toggleConfigMenu()" class="btn-config-toggle" id="configMenuBtn">⚙️ 設定</button>
 
     <div id="topBarContainer">
@@ -994,6 +983,18 @@
                 <button data-plugin="seatcheck" type="button" onclick="closePopMenus(); openSeatCheck()" class="pop-item pop-item-gray" id="btnSeatCheck" style="display: none;">結果のチェック</button>
                 <button data-plugin="furigana" type="button" onclick="closePopMenus(); toggleFuriganaFromMenu()" class="pop-item pop-item-gray" id="btnFuriToggle">ふりがなを表示する</button>
             </div>
+        </div>
+    </div>
+
+    <div id="backupReminderBar" class="backup-reminder" role="status" hidden>
+        <div class="backup-reminder-text">
+            <strong>バックアップのお知らせ</strong>
+            <span id="backupReminderMsg"></span>
+        </div>
+        <div class="backup-reminder-actions">
+            <button type="button" id="backupReminderPrimaryBtn" class="br-btn br-primary" onclick="backupReminderBackupNow()">💾 バックアップする</button>
+            <button type="button" class="br-btn" onclick="backupReminderLater()">⏳ 後で</button>
+            <button type="button" class="br-link" onclick="backupReminderStop()">🔕 お知らせをしない</button>
         </div>
     </div>
 

@@ -14,7 +14,7 @@ function openAbsentModal() {
     if (inputEl && inputEl.value.trim() !== "" && (!lastRawList || lastRawList.length === 0)) {
         lastRawList = splitRosterRaw(inputEl.value).map(n => n.trim()).filter(n => n !== "");
     }
-    if (!lastRawList || lastRawList.length === 0) { showToast("名簿が空っぽです。先に名簿を用意してください。", "error"); return; }
+    if (!lastRawList || lastRawList.length === 0) { showEmptyRosterToast(); return; }
     absentDraft = new Set();
     lastRawList.forEach((raw, i) => { if (raw.includes("[休]")) absentDraft.add(i); });
     renderAbsentModal();

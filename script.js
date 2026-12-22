@@ -2,7 +2,7 @@ const $id = id => document.getElementById(id);
 
 // アプリのバージョン。ここを更新すれば設定メニューの表示にも自動で反映される。
 // SemVer（メジャー.マイナー.パッチ）方式：メジャー=大きな仕様変更、マイナー=新機能、パッチ=不具合修正。
-const APP_VERSION = "4.72.3";
+const APP_VERSION = "4.73.0";
 const LATEST_VERSION_URL = "https://github.com/Tocoroten3391/Sekigae-Shitaro_Apps/releases/latest";
 // 更新情報を配信するURL（GitHub Pages の changelog.json）。空の間は、アプリの中の履歴を出します。
 const CHANGELOG_JSON_URL = "https://tocoroten3391.github.io/Sekigae-Shitaro_Updates-info/changelog.json";
@@ -472,22 +472,39 @@ let specificallyExcludedStudents = new Set();
 function stripEmoji(text) {
     return String(text == null ? "" : text).replace(/[\u2300-\u23ff\u2600-\u2604\u2606-\u2714\u2717-\u27bf\u2900-\u297f\u2b00-\u2bff\u{1F000}-\u{1FFFF}\uFE0F]/gu, "").replace(/^[ \u3000]+/, "").replace(/[ \u3000]{2,}/g, " ");
 }
-function showToast(message, type = "error") {
+// action を渡すと、通知の中にボタンを出します：{ label: 文字, run: 押した時の動き }
+function showToast(message, type = "error", action = null) {
     const container = $id("toastContainer");
     if (!container) return;
     const text = stripEmoji(message);
     const hideToast = t => { clearTimeout(t._tid); t.classList.add("hide"); setTimeout(() => t.remove(), 400); };
     const live = Array.from(container.children).filter(t => !t.classList.contains("hide"));
     // 同じ内容の通知が出ているときは、積み重ねず、表示の時間だけのばします
-    const same = live.find(t => t.textContent === text);
-    if (same) { clearTimeout(same._tid); same._tid = setTimeout(() => hideToast(same), 4000); return; }
+    const same = live.find(t => t._msg === text);
+    if (same) { clearTimeout(same._tid); same._tid = setTimeout(() => hideToast(same), same._ms); return; }
     // 通知は同時に3つまで。多いときは、古いものから消します
     while (live.length >= 3) hideToast(live.shift());
     const toast = document.createElement("div");
     toast.className = `toast toast-${type}`;
     toast.textContent = text;
+    toast._msg = text;
+    toast._ms = action ? 8000 : 4000;
+    if (action) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "toast-action";
+        b.textContent = action.label;
+        b.onclick = () => { hideToast(toast); action.run(); };
+        toast.appendChild(b);
+    }
     container.appendChild(toast);
-    toast._tid = setTimeout(() => hideToast(toast), 4000);
+    toast._tid = setTimeout(() => hideToast(toast), toast._ms);
+}
+
+// 名簿が空の時の知らせ。名簿を作る画面へ、そのまま進めます
+function showEmptyRosterToast() {
+    const can = typeof openRosterEditor === "function";
+    showToast("名簿が空っぽです。先に名簿を用意してください。", "error", can ? { label: "名簿を作る・直す", run: () => openRosterEditor() } : null);
 }
 
 // ==========================================

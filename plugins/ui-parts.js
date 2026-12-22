@@ -79,6 +79,7 @@ function setupInfoTips() {
     });
     document.addEventListener("click", ev => { if (!ev.target.closest || !ev.target.closest(".info-tip")) hideInfoTip(); });
     window.addEventListener("scroll", hideInfoTip, true);
+    setupSeatCodeTips();
 }
 
 // ==========================================
@@ -370,6 +371,63 @@ function closePopMenus() {
     document.querySelectorAll("[aria-haspopup]").forEach(b => b.setAttribute("aria-expanded", "false"));
 }
 
+// 「他の操作」の項目の横に、ⓘの説明を付けます（キーは、ボタンの id）
+const MENU_TIPS = {
+    btnSsMenu: "電子黒板などの別の画面に、座席表だけを映します。操作は手元の画面でできます。",
+    btnPreviewShuffle: "席替えを決める前に、3つの案を見比べて選べます。選ぶまで今の席は変わりません。",
+    btnAnnounceShuffle: "席替えをして、全員の席を「？」で隠します。1人ずつ開いて発表できます。",
+    btnCompare: "前の席から動いた人と、同じ席のままの人が分かります。",
+    btnSeatCheck: "前回と同じ席や同じ隣の人がいないか、席の設定が守られているかを確かめます。",
+    btnFuriToggle: "名前の上に、ふりがなを出したり消したりします。",
+    btnShareMenu: "座席表を、文章や画像、QRコードなどにして配れます。",
+    btnMoreStage: "席替えの後に、結果を楽しく見せるためのものです。",
+    btnEnvDraw: "呼ばれた人が封筒を選んで、自分の席を開きます。席は席替えの時に決まっています。",
+    btnSeatJourney: "1人の生徒が、これまで座ってきた席を線でつないで見せます。",
+    btnFortune: "生徒ごとに、今日の運勢を出します。"
+};
+function setupMenuTips(menu) {
+    Object.keys(MENU_TIPS).forEach(id => {
+        const b = $id(id);
+        if (!b || !menu.contains(b)) return;
+        let row = b.parentElement;
+        if (!row.classList.contains("pop-tip-row")) {
+            row = document.createElement("div");
+            row.className = "pop-tip-row";
+            b.replaceWith(row);
+            row.append(b, makeInfoTip(MENU_TIPS[id]));
+        }
+        row.hidden = false;
+        row.hidden = b.style.display === "none" || b.hidden || getComputedStyle(b).display === "none";
+    });
+}
+
+// 座席の記号（A1 など）の説明。マウスを重ねるか、指で触れると出ます
+function seatCodeTip(el) {
+    const m = /^([A-Z])(\d+)$/.exec((el.textContent || "").trim());
+    if (!m) return "";
+    const col = m[1].charCodeAt(0) - 64;
+    const seat = el.closest(".seat");
+    return m[0] + "は席の場所です。右から" + col + "列目、前から" + m[2] + "番目を表します。" + (seat && seat.dataset.groupNo ? "色は班の色分けです。" : "");
+}
+function setupSeatCodeTips() {
+    const find = ev => ev.target.closest ? ev.target.closest("#classroom .seat-position") : null;
+    const show = el => { const t = seatCodeTip(el); if (t) { el.dataset.tip = t; showInfoTip(el); } };
+    document.addEventListener("pointerover", ev => { const el = find(ev); if (el && ev.pointerType === "mouse") show(el); });
+    document.addEventListener("pointerout", ev => { const el = find(ev); if (el && ev.pointerType === "mouse" && infoTipOwner === el) hideInfoTip(); });
+    document.addEventListener("dragstart", hideInfoTip);
+    // 指で記号に触れた時は、座席の設定を開かずに、説明を出します
+    document.addEventListener("click", ev => {
+        const el = find(ev);
+        if (!el || ev.pointerType !== "touch" || ev.shiftKey) return;
+        const c = document.body.classList;
+        if (c.contains("blackboard-active") || c.contains("nomination-active") || c.contains("room-edit")) return;
+        if (typeof groupColorModeActive !== "undefined" && groupColorModeActive) return;
+        if (el.closest(".seat").dataset.justDragged === "true") return;
+        ev.preventDefault(); ev.stopPropagation();
+        show(el);
+    }, true);
+}
+
 function togglePopMenu(id, ev) {
     if (ev) ev.stopPropagation();
     const menu = $id(id);
@@ -378,6 +436,7 @@ function togglePopMenu(id, ev) {
     closePopMenus();
     if (willOpen) {
         menu.hidden = false;
+        if (id === "moreMenu") setupMenuTips(menu);
         const trigger = ev && ev.currentTarget;
         if (trigger) trigger.setAttribute("aria-expanded", "true");
     }
@@ -443,7 +502,7 @@ function modalMoveCloseAll() {
 SekigaeApp.registerPlugin({
     id: "ui-parts",
     name: "補足説明とよく使う設定",
-    version: "1.0",
+    version: "1.1",
     required: true,
     description: "「i」の補足説明、「★ よく使う設定」の星、ポップアップメニューのしくみです。"
 });

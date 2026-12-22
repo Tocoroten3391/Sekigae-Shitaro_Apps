@@ -1236,7 +1236,8 @@ body.app-locked #btnSeatCheck { display: none !important; }
 .welcome-guide { box-sizing: border-box; width: 100%; }
 
 /* バックアップのお知らせ */
-.backup-reminder { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 1800; width: calc(100% - 32px); max-width: 600px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding: 12px 14px; border-radius: 14px; background: var(--card-bg); color: var(--text-main); border: 1px solid var(--seat-border); border-left: 5px solid #0891b2; box-shadow: 0 8px 30px rgba(0,0,0,0.18); }
+/* 座席に重ならないように、操作のボタンと座席の間に、場所を取って出します */
+.backup-reminder { width: calc(100% - 56px); max-width: 1100px; margin: 4px auto 10px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding: 12px 14px; border-radius: 14px; background: var(--card-bg); color: var(--text-main); border: 1px solid var(--seat-border); border-left: 5px solid #0891b2; }
 .backup-reminder[hidden] { display: none; }
 .backup-reminder-text { flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.6; text-align: left; }
 .backup-reminder-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -2358,3 +2359,12 @@ body.theme-dark .plugin-deps-warn-row .plugin-deps-warn, body.theme-blackboard .
 body.theme-dark .gas-err-box, body.theme-blackboard .gas-err-box, body.theme-game .gas-err-box { background: #3b1111; border-color: #7f1d1d; color: #fecaca; }
 body.theme-dark .gas-err-code, body.theme-blackboard .gas-err-code, body.theme-game .gas-err-code { background: #1e1e1e; border-color: #7f1d1d; }
 body.theme-dark .gas-err-meta, body.theme-blackboard .gas-err-meta, body.theme-game .gas-err-meta { color: #fca5a5; }
+
+/* 「他の操作」の中の、ⓘの説明 */
+.pop-tip-row { position: relative; }
+.pop-tip-row[hidden] { display: none; }
+.pop-tip-row > .pop-item { padding-right: 44px; }
+.pop-tip-row > .info-tip { position: absolute; right: 14px; top: 50%; margin: -9px 0 0; }
+/* 通知の中のボタン */
+.toast .toast-action { white-space: nowrap; flex: none; display: block; width: auto; height: auto; min-height: 36px; margin: 10px auto 0; padding: 6px 16px; border: 0; border-radius: 10px; background: var(--accent-color); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.seat-position { cursor: help; }

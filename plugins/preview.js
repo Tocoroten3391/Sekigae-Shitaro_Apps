@@ -25,7 +25,7 @@ function openShufflePreview() {
     const inputEl = $id("studentInput");
     if (!inputEl) { showToast("名簿を入力してください。", "error"); return; }
     lastRawList = splitRosterRaw(inputEl.value).map(n => n.trim()).filter(n => n !== "");
-    if (lastRawList.length === 0) { showToast("名簿が空っぽです。", "error"); return; }
+    if (lastRawList.length === 0) { showEmptyRosterToast(); return; }
     previewBaseSeats = currentStudents;
     generatePreviewCandidates();
     const overlay = $id("shufflePreviewModalOverlay");

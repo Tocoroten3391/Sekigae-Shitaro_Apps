@@ -5,6 +5,7 @@
 // このファイルを index.html から外すと、この機能は、まとめて使えなくなります。指名は、これまでどおりに動きます
 // ==========================================
 const NQ_KEY = "nominate_queue_v1";   // { on: 使うか, lists: { クラス名: [生徒の目印（座席の文字）の並び] } }
+let nqOpen = false;                   // 中身を開いているか（覚えません。設定を閉じると、また閉じます）
 let nqPendingPrev = null;             // 直前の指名で使った、順番リストのもとの並び（取り消し用）
 
 // クラスごとに、順番リストを持ちます。{ on: 使うか, lists: { クラス名: [生徒の目印の並び] } }
@@ -58,7 +59,12 @@ function nqRender() {
     const tg = $id("nqToggle");
     if (tg) tg.checked = s.on;
     if (panel) panel.hidden = !s.on;
-    if (!panel || !s.on) return;
+    const body = $id("nqBody"), openBtn = $id("nqOpenBtn");
+    if (!s.on) nqOpen = false;
+    if (body) body.hidden = !nqOpen;
+    if (openBtn) { openBtn.textContent = nqOpen ? "閉じる" : "開く"; openBtn.setAttribute("aria-expanded", String(nqOpen)); }
+    // 閉じている間は、名前を画面のどこにも置きません
+    if (!panel || !nqOpen) { ["nqList", "nqPicker", "nqCount"].forEach(id => { const e = $id(id); if (e) e.textContent = ""; }); return; }
     const list = $id("nqList"), picker = $id("nqPicker"), count = $id("nqCount");
     if (list) {
         if (!s.list.length) list.innerHTML = '<div class="nq-empty">まだ、決めていません。下の名前を押すとここに入ります。</div>';
@@ -87,6 +93,8 @@ function nqRender() {
             : '<span class="nq-empty">' + (students.length ? "全員、順番に入っています。" : "名簿が空です。") + '</span>';
     }
 }
+
+function nqToggleOpen() { nqOpen = !nqOpen; nqRender(); }
 
 function nqToggle() {
     const tg = $id("nqToggle");
@@ -184,6 +192,8 @@ const NQ_HTML = `
     <span class="switch-label" style="color: var(--lbl-purple); font-weight: bold;">指名の詳しい設定</span>
 </div>
 <div id="nqPanel" class="nominate-exclude-panel" hidden>
+    <button type="button" id="nqOpenBtn" onclick="nqToggleOpen()" class="btn-secondary" aria-controls="nqBody" aria-expanded="false" style="margin: 0;">開く</button>
+    <div id="nqBody" style="margin-top: 10px;" hidden>
     <div class="nominate-exclude-help">上の人から順に指名で当たります。順番が終わるとふだんどおりのランダムに戻ります。順番を使っていることは、指名の画面には出ません。</div>
     <div id="nqList" class="nq-list"></div>
     <div id="nqCount" class="nq-count"></div>
@@ -194,12 +204,13 @@ const NQ_HTML = `
         <button type="button" id="nqShuffleBtn" onclick="nqShuffle()" class="btn-secondary">順番をばらばらにする</button>
         <button type="button" id="nqClearBtn" onclick="nqClear()" class="btn-secondary">順番をからにする</button>
     </div>
+    </div>
 </div>`;
 
 SekigaeApp.registerPlugin({
     id: "nomination-queue",
     name: "指名の順番リスト",
-    version: "1.1",
+    version: "1.2",
     description: "指名する人をあらかじめ順番に決めておけます。「次を指名する！」を押すたびに上の人から当たります。",
     backupKeys: [NQ_KEY],
     searchWords: "指名 順番 事前 決める 予約 あらかじめ 順に 順番に当てる リスト 次は誰",
@@ -210,6 +221,9 @@ SekigaeApp.registerPlugin({
         document.head.appendChild(st);
         app.insertInto("settings-nominate", NQ_HTML);
         document.addEventListener("click", nqClick);
+        // 設定を閉じたら、中身も閉じます
+        const cfg = $id("configContainer");
+        if (cfg && window.MutationObserver) new MutationObserver(() => { if (nqOpen && !cfg.classList.contains("open")) { nqOpen = false; nqRender(); } }).observe(cfg, { attributes: true, attributeFilter: ["class"] });
         // 指名する人を選ぶところ（ほかのプラグインが包んだあとの関数を、さらに包みます）
         const prevPick = window.pickSeatWeightedByHistory;
         window.pickSeatWeightedByHistory = seats => nqPickWith(seats, prevPick);

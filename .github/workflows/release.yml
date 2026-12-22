@@ -17,7 +17,21 @@ permissions:
   contents: write
 
 jobs:
+  # 先にテストを動かします。失敗したら、公開しません
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.63.0
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/run.js
+
   release:
+    needs: test
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
@@ -47,7 +61,7 @@ jobs:
       - name: zip を作る
         run: |
           VER=$(cat /tmp/ver.txt)
-          zip -qr "sekigae_${VER}.zip" index.html script.js style.css changelog.js manifest.webmanifest sw.js icons plugins LICENSE
+          zip -qr "sekigae_${VER}.zip" index.html script.js style.css changelog.js manifest.webmanifest sw.js icons plugins lib LICENSE
           ls -la "sekigae_${VER}.zip"
 
       - name: Releases に公開する

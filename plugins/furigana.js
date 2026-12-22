@@ -103,7 +103,7 @@ function getRosterNameKeys() {
 function openFuriganaModal() {
     if (isAppLocked()) { showLockedToast(); return; }
     const keys = getRosterNameKeys();
-    if (keys.length === 0) { showToast("名簿が空っぽです。先に名簿を用意してください。", "error"); return; }
+    if (keys.length === 0) { showEmptyRosterToast(); return; }
     const tog = $id("furiganaShowToggle");
     if (tog) tog.checked = furiganaShow;
     const bulk = $id("furiganaBulkInput");

@@ -630,7 +630,7 @@ function shuffleSeats(options) {
     const inputText = inputEl.value;
     lastRawList = splitRosterRaw(inputText).map(n => n.trim()).filter(n => n !== ""); 
     
-    if (lastRawList.length === 0) { showToast("名簿が空っぽです。", "error"); return; }
+    if (lastRawList.length === 0) { showEmptyRosterToast(); return; }
     
     saveSeatHistory(); 
     resetNominatedHistory(false); 
