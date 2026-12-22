@@ -181,7 +181,7 @@ const NQ_CSS = `
 const NQ_HTML = `
 <div class="switch-container" style="margin-top: 8px;">
     <label class="switch"><input type="checkbox" id="nqToggle" onchange="nqToggle()"><span class="slider slider-purple"></span></label>
-    <span class="switch-label" style="color: var(--lbl-purple); font-weight: bold;">指名する人を順番に決めておく</span>
+    <span class="switch-label" style="color: var(--lbl-purple); font-weight: bold;">指名の詳しい設定</span>
 </div>
 <div id="nqPanel" class="nominate-exclude-panel" hidden>
     <div class="nominate-exclude-help">上の人から順に指名で当たります。順番が終わるとふだんどおりのランダムに戻ります。順番を使っていることは、指名の画面には出ません。</div>
@@ -199,7 +199,7 @@ const NQ_HTML = `
 SekigaeApp.registerPlugin({
     id: "nomination-queue",
     name: "指名の順番リスト",
-    version: "1.0",
+    version: "1.1",
     description: "指名する人をあらかじめ順番に決めておけます。「次を指名する！」を押すたびに上の人から当たります。",
     backupKeys: [NQ_KEY],
     searchWords: "指名 順番 事前 決める 予約 あらかじめ 順に 順番に当てる リスト 次は誰",
