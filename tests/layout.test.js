@@ -4,6 +4,8 @@ run("案内の位置", async ({ open, ok }) => {
     for (const style of ["a", "b", ""]) for (const [width, height] of [[1366, 768], [1685, 811], [820, 700], [420, 800]]) {
         const p = await open({ width, height, store: style ? { ui_style: style } : {} }); await p.sample();
         const size = () => p.evaluate(() => { const s = [...document.querySelectorAll("#classroom .seat")].pop().getBoundingClientRect(); return Math.round(s.bottom + scrollY); });
+        // 文字の読み込みで操作の帯の高さが変わることがあるので、落ち着いてから測ります
+        await p.evaluate(async () => { await document.fonts.ready; dispatchEvent(new Event("resize")); }); await p.waitForTimeout(400);
         const before = await size();
         await p.evaluate(() => showBackupReminder("first")); await p.waitForTimeout(400);
         const hit = await p.evaluate(() => {

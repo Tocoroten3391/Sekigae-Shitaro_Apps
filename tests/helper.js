@@ -18,7 +18,7 @@ async function run(title, body) {
         await p.route(/^https?:/, r => (o.route && o.route(r)) || r.abort());
         p.boot = async (store = {}) => {
             await p.goto(URL_APP);
-            await p.evaluate(s => { localStorage.clear(); localStorage.setItem("tour_done", "1"); Object.keys(s).forEach(k => localStorage.setItem(k, s[k])); }, store);
+            await p.evaluate(s => { localStorage.clear(); localStorage.setItem("tour_done_v1", "1"); Object.keys(s).forEach(k => localStorage.setItem(k, s[k])); }, store);
             await p.reload();
             await p.ready();
         };
