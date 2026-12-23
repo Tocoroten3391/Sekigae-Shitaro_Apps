@@ -10,7 +10,7 @@ const UIS_CHOICES = [
     { v: "classic", label: "クラシック（もとの画面。絵文字は線のアイコンになります）" }
 ];
 const UIS_NOTES = {
-    classic: "このプラグインを入れる前の、もとの画面です。ボタンや見出しの絵文字は、線のアイコンになります。広い画面でも上の帯と設定の1列表示はそのままです。",
+    classic: "このプラグインを入れる前の、もとの画面です。広い画面の指名は、左に座席、右に名前を並べます。ボタンや見出しの絵文字は、線のアイコンになります。広い画面でも上の帯と設定の1列表示はそのままです。",
     a: "上の帯と操作ボタンを整えて、左にツールバーを置きます。指名中の画面もこのスタイルになります。設定は左に分類、右に内容の2列で開きます。色は選んでいるテーマ（ダークなど）に合わせます。",
     b: "画面の上を黒板、ボタンをチョーク受け、座席を机の見た目にして、左にツールバーを置きます。指名中の画面もこのスタイルになります。設定は左に分類、右に内容の2列で開きます。色はこのスタイルの色に固定されます。"
 };
@@ -1208,7 +1208,8 @@ ${B} ${fillSel} ${grp(n)} .seat-position { background: ${tapes[n - 1]}; }`)}
     // --- 指名中の画面（広い画面だけ。文字だけの指名と、電子黒板は、これまでのまま）
     const ANW = "body.ui-style-a.nomination-active:not(.blackboard-active):not(.text-only-mode)";
     const BNW = "body.ui-style-b.ui-style-b.nomination-active:not(.blackboard-active):not(.text-only-mode)";
-    css += [["a", ANW], ["b", BNW]].map(([k, P]) => `
+    const CNW = "body.ui-style-classic.nomination-active:not(.blackboard-active):not(.text-only-mode)";
+    css += [["a", ANW], ["b", BNW], ["c", CNW]].map(([k, P]) => `
 ${P} #uisNomHeader { display: flex; }
 ${P} #uisNomCard { display: flex; }
 ${P} #uisNomHist { display: flex; }
@@ -1297,6 +1298,52 @@ ${BNW} #classroom { margin: 0 18px 0 !important; padding: 0; box-sizing: border-
 ${BNW} #classroom.uis-fill .seat { background: #FBF4E2 !important; color: #2B2118; border: 2px solid #C9A978 !important; border-bottom: 5px solid #B08B58 !important; border-radius: 6px; }
 ${BNW} #classroom.uis-fill .seat.is-already-nominated { background: #D9CDB3 !important; color: #8A7B62; }
 ${BNW} #classroom.uis-fill .seat.is-nominated, ${BNW} #classroom.uis-fill .seat.is-shuffling-nominate { background: #F9E79A !important; border-color: #BFA44A !important; }
+`;
+    // クラシックの指名：黒い背景のまま、左に座席、右に名前・ボタン・指名済みを並べます
+    css += `
+${CNW} { padding: 74px 0 0 !important; }
+${CNW} #uisNomHeader { position: fixed; left: 0; right: 0; top: 0; height: 68px; box-sizing: border-box; padding: 0 28px; align-items: center; gap: 14px; z-index: 10000; text-align: left; }
+${CNW} .uis-nh-title { font-size: 22px; font-weight: 800; color: #ffffff; }
+${CNW} .uis-nh-pill { height: 30px; padding: 0 14px; border-radius: 999px; background: rgba(59, 130, 246, 0.25); color: #bfdbfe; font-size: 14px; font-weight: 800; display: flex; align-items: center; }
+${CNW} .uis-nh-clock { margin-left: auto; font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; color: #ffffff; }
+${CNW} #uisNomExit { height: 40px; padding: 0 16px; border: 1px solid #6b7280; border-radius: 10px; background: #374151; color: #ffffff; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; }
+${CNW} #uisNomExit:hover { background: #4b5563; }
+${CNW} #classroom { margin: 0 404px 0 28px !important; padding: 0; box-sizing: border-box; gap: 10px; background: none; border: 0; box-shadow: none; }
+${CNW} #classroom.uis-fill .seat { background: #35353a !important; color: #ffffff; border: 2px solid var(--uis-gc, #48484e) !important; border-radius: 12px; }
+${CNW} #classroom.uis-fill .seat.is-empty-target { background: transparent !important; border: 2px dashed #48484e !important; }
+${eachGroup(n => `${CNW} #classroom.uis-fill ${grp(n)} { --uis-gc: color-mix(in srgb, var(--group-${n}-color) 75%, #1c1c1e); background: color-mix(in srgb, var(--group-${n}-color) 22%, #1c1c1e) !important; }`)}
+${CNW} #classroom.uis-fill .seat.is-already-nominated { background: #242427 !important; color: #85858c; border-color: #3a3a3f !important; }
+${CNW} #classroom.uis-fill .seat.is-shuffling-nominate { background: #eff6ff !important; color: #0f172a; border-color: #3b82f6 !important; box-shadow: 0 0 25px rgba(59, 130, 246, 0.65) !important; z-index: 20 !important; }
+${CNW} #classroom.uis-fill .seat.is-nominated { background: linear-gradient(135deg, #3b82f6, #8b5cf6) !important; color: #ffffff; border-color: #ffffff !important; box-shadow: 0 0 45px rgba(99, 102, 241, 0.9) !important; scale: 1.08 !important; z-index: 50 !important; }
+${CNW} .nominate-display-area { position: fixed; top: 74px; right: 28px; bottom: 24px; left: auto; width: 348px; gap: 14px; align-items: stretch; text-align: left; }
+${CNW} #uisNomCard { flex-direction: column; gap: 6px; box-sizing: border-box; min-height: 204px; background: #2c2c30; color: #ffffff; border: 2px solid #48484e; border-radius: 16px; padding: 20px 22px; flex: none; }
+${CNW} #uisNomCard.is-rolling { color: #93c5fd; border-color: #3b82f6; }
+${CNW} #uisNomCard.is-decided { background: linear-gradient(135deg, #2563eb, #7c3aed); border-color: #ffffff; box-shadow: 0 0 40px rgba(99, 102, 241, 0.6); animation: uisNomPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@keyframes uisNomPop { from { scale: 0.94; } to { scale: 1; } }
+${CNW} .uis-nc-cap-b { display: none; }
+${CNW} .uis-nc-cap-a { font-size: 14px; font-weight: 700; opacity: 0.9; }
+${CNW} .uis-nc-row { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+${CNW} .uis-nc-no { font-size: 20px; font-weight: 700; min-height: 24px; }
+${CNW} .uis-nc-nm b { font-size: 60px; font-weight: 800; line-height: 1.1; letter-spacing: 0.04em; }
+${CNW} .uis-nc-nm.is-long b { font-size: 40px; }
+${CNW} .uis-nc-nm.is-prompt b { font-size: 25px; letter-spacing: 0; }
+${CNW} .uis-nc-nm i { font-style: normal; font-size: 26px; margin-left: 8px; font-weight: 700; }
+${CNW} .uis-nc-meta { margin-top: auto; display: flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 700; min-height: 24px; }
+${CNW} .uis-nc-chip { height: 24px; padding: 0 10px; border-radius: 6px; background: #ffffff; color: #1e3a8a; display: flex; align-items: center; }
+${CNW} .nom-main-row { display: flex; flex-direction: column; align-items: stretch; gap: 14px; width: 100%; flex: 1 1 auto; min-height: 0; }
+${CNW} #btnGiantNominate { height: 64px; width: 100%; padding: 0; border-radius: 14px; font-size: 20px; font-weight: 800; flex: none; }
+${CNW} #btnNominateUndoMode { height: 46px; width: 100%; border-radius: 12px; background: #2c2c30; border: 1px solid #6b7280; color: #ffffff; font-size: 15px; font-weight: 700; flex: none; }
+${CNW} #uisNomHist { flex-direction: column; flex: 1 1 auto; min-height: 0; gap: 10px; background: #2c2c30; color: #ffffff; border: 1px solid #48484e; border-radius: 16px; padding: 14px 18px; overflow: hidden; }
+${CNW} .uis-nh-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 800; }
+${CNW} .uis-nh-bar { height: 8px; border-radius: 999px; background: #48484e; overflow: hidden; flex: none; }
+${CNW} .uis-nh-bar i { display: block; height: 100%; background: #3b82f6; }
+${CNW} .uis-nh-chips { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; overflow: hidden; }
+${CNW} .uis-nh-chips span { height: 30px; padding: 0 12px; border-radius: 999px; background: #3f3f45; color: #e5e7eb; font-size: 14px; font-weight: 700; display: flex; align-items: center; }
+${CNW} .uis-nh-chips span.is-last { background: #2563eb; color: #ffffff; }
+${CNW} .uis-nh-note { margin-top: auto; font-size: 13px; color: #a1a1aa; }
+${CNW} #toastContainer { top: 10px; max-width: 340px; }
+${CNW} .toast { padding: 12px 16px; }
+body.lite-mode.ui-style-classic.nomination-active #uisNomCard { animation: none !important; }
 `;
     // --- 設定の画面（広い画面だけ）：全画面で開き、左に分類、右にカードを2列で並べます
     const CWA = "body.ui-style-a:not(.blackboard-active).config-wide";
@@ -1816,20 +1863,22 @@ function uisFit() {
     if (!room) return;
     const v = uisCurrent();
     const nom = b.classList.contains("nomination-active");
-    const on = uisWide() && !b.classList.contains("blackboard-active") && !(nom && b.classList.contains("text-only-mode"));
+    // クラシックは、指名中だけ、座席表を左いっぱいに広げます
+    const wide = uisWide() || (nom && v === "classic" && window.matchMedia("(min-width: 900px)").matches);
+    const on = wide && !b.classList.contains("blackboard-active") && !(nom && b.classList.contains("text-only-mode"));
     const fill = on && !room.querySelector(".welcome-card") && !!room.querySelector(".seat");
     room.classList.toggle("uis-fill", fill);
     if (!fill) { room.style.removeProperty("--uis-ch"); room.style.removeProperty("--uis-name"); return; }
     room.style.removeProperty("--uis-ch");
     const sc = typeof getUiScale === "function" ? (getUiScale() || 1) : 1;
     const top = (room.getBoundingClientRect().top + window.scrollY) / sc;
-    const bottom = nom ? (v === "a" ? 24 : 12) : (v === "a" ? 40 : 14);
+    const bottom = nom ? (v === "b" ? 12 : 24) : (v === "a" ? 40 : 14);
     const h = Math.max(240, window.innerHeight / sc - top - bottom);
     room.style.setProperty("--uis-ch", h + "px");
     const s = room.querySelector(".seat");
     const r = s.getBoundingClientRect();
     const k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--seat-text-scale")) || 1;
-    const nm = nom ? Math.max(12, Math.min(r.height / sc * 0.3, r.width / sc * 0.13, 28)) * k : Math.max(13, Math.min(r.height / sc * (room.querySelector(".seat-furi") ? 0.25 : 0.27), r.width / sc * 0.17, 44)) * k;
+    const nm = nom && v === "classic" ? Math.max(12, Math.min(r.height / sc * 0.32, r.width / sc * 0.18, 40)) * k : nom ? Math.max(12, Math.min(r.height / sc * 0.3, r.width / sc * 0.13, 28)) * k : Math.max(13, Math.min(r.height / sc * (room.querySelector(".seat-furi") ? 0.25 : 0.27), r.width / sc * 0.17, 44)) * k;
     room.style.setProperty("--uis-name", nm.toFixed(1) + "px");
 }
 
@@ -1854,13 +1903,14 @@ function uisNomSync() {
     if (card) {
         const p = uisNomParse();
         card.classList.toggle("is-rolling", p.rolling);
+        card.classList.toggle("is-decided", p.decided);
         const noEl = card.querySelector(".uis-nc-no"), nmEl = card.querySelector(".uis-nc-nm"), nameB = card.querySelector(".uis-nc-nm b"), san = card.querySelector(".uis-nc-nm i");
         uisSetText(noEl, p.no);
         uisSetText(nameB, p.name);
         nmEl.classList.toggle("is-long", !p.prompt && p.name.length > 4);
         nmEl.classList.toggle("is-prompt", p.prompt || p.name === "……");
         san.style.display = p.decided && p.name ? "" : "none";
-        // グループと、席の場所（座席の位置の名前から読み取ります）
+        // 席の記号と、席の場所（座席の位置の名前から読み取ります）
         const meta = card.querySelector(".uis-nc-meta");
         let chip = "", where = "";
         if (p.decided) {
@@ -1869,8 +1919,8 @@ function uisNomSync() {
             const mm = lab.match(/^([A-Za-z])(\d+)$/);
             if (mm) {
                 const L = mm[1].toUpperCase();
-                chip = "グループ " + L;
-                where = "前から " + parseInt(mm[2], 10) + "列目・右から " + (L.charCodeAt(0) - 64) + "席目";
+                chip = lab;
+                where = "右から" + (L.charCodeAt(0) - 64) + "列目 前から" + parseInt(mm[2], 10) + "番目";
             }
         }
         uisSetText(meta.firstChild, chip);
@@ -2158,7 +2208,7 @@ function uisMoveFromClassic() {
 SekigaeApp.registerPlugin({
     id: "ui-styles",
     name: "画面スタイル",
-    version: "3.47",
+    version: "3.48",
     description: "画面全体の見た目を「シンプル」「黒板」「クラシック」から選べます。広い画面では、UI改良案と同じ並びになります。席替えや指名のしくみは変わりません。",
     backupKeys: [UIS_KEY],
     searchWords: "画面 スタイル デザイン 見た目 シンプル すっきり 黒板 チョーク 机 モダン 切り替え 雰囲気",
