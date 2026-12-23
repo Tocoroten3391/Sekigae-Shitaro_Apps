@@ -246,63 +246,11 @@ function nominationWinSound() {
     [784, 988, 1175, 1568].forEach((f, i) => playBell(f, t + i * 0.09, 1.1, 0.55, 0.4));
 }
 
-// ---- 早押しボタン風の指名：少し間をおいて、「ピンポーン！」と鳴り、画面が光って、指名された人が大きく出ます ----
-const NOM_BUZZER_KEY = "nominate_buzzer";   // "1"（早押しボタン風）／ "0"（普通の演出）
-function nominationBuzzerOn() { return lsGet(NOM_BUZZER_KEY, "0") === "1"; }
-function toggleNominationBuzzer() {
-  const t = $id("nominateBuzzerToggle");
-  lsSet(NOM_BUZZER_KEY, t && t.checked ? "1" : "0");
-}
+// 名簿の1人分の文字を、番号と名前に分けます
 function nominationNameParts(text) {
   const raw = String(text || "").replace(/\[休\]/g, "").replace(/\[行\d+\]/g, "").replace(/\[列[A-Za-z]\]/gi, "").replace(/\[範囲[A-Za-z]\d+-[A-Za-z]\d+\]/g, "").replace(/\[自由(?:行列|席):[^\]]*\]/g, "").replace(/[（\(].*?[）\)]/g, "").trim();
   if (raw.includes(".")) { const p = raw.split("."); return { no: p[0].trim(), name: (p[1] ? p[1].trim() : p[0].trim()) }; }
   return { no: "", name: raw };
-}
-function nominationEsc(v) { return String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-function nominationBuzzerSound() {
-  if (!nominationSoundOn() || typeof playBell !== "function") return;
-  const t = audioCtx.currentTime + 0.02;
-  playBell(1319, t, 0.35, 0.5, 0.3);          // ピン
-  playBell(1047, t + 0.3, 1.3, 0.55, 0.4);    // ポーン
-}
-function nominationBuzzerStyle() {
-  if ($id("nomBuzzerStyle")) return;
-  const st = document.createElement("style");
-  st.id = "nomBuzzerStyle";
-  st.textContent = `
-.buzzer-flash { position: fixed; inset: 0; z-index: 9000; background: #ffffff; pointer-events: none; animation: buzzerFlash 0.55s ease-out forwards; }
-@keyframes buzzerFlash { 0% { opacity: 0.95; } 100% { opacity: 0; } }
-.buzzer-card-layer { position: fixed; inset: 0; z-index: 8990; display: flex; align-items: center; justify-content: center; background: rgba(15, 23, 42, 0.55); animation: buzzerLayerIn 0.25s ease-out both; cursor: pointer; }
-@keyframes buzzerLayerIn { from { opacity: 0; } to { opacity: 1; } }
-.buzzer-card { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: clamp(18px, 4vh, 40px) clamp(28px, 7vw, 96px); border-radius: 28px; background: linear-gradient(135deg, #1d4ed8, #7c3aed); color: #fff; box-shadow: 0 24px 70px rgba(0,0,0,0.5), 0 0 0 6px rgba(255,255,255,0.25); max-width: 94vw; animation: buzzerCardPop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
-@keyframes buzzerCardPop { 0% { transform: scale(0.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-.buzzer-btn { width: clamp(56px, 11vh, 96px); height: clamp(56px, 11vh, 96px); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fecaca, #ef4444 55%, #991b1b); box-shadow: 0 6px 0 #7f1d1d, 0 10px 18px rgba(0,0,0,0.4), inset 0 -4px 8px rgba(0,0,0,0.25); animation: buzzerPress 0.5s ease-out both; }
-@keyframes buzzerPress { 0% { transform: translateY(0); } 30% { transform: translateY(6px); box-shadow: 0 0 0 #7f1d1d, 0 3px 8px rgba(0,0,0,0.4), inset 0 -4px 8px rgba(0,0,0,0.25); } 100% { transform: translateY(0); } }
-.buzzer-label { font-size: clamp(18px, 3.4vh, 34px); font-weight: 800; letter-spacing: 0.08em; color: #fde68a; }
-.buzzer-no { font-size: clamp(20px, 4vh, 40px); font-weight: 700; opacity: 0.9; }
-.buzzer-name { font-size: clamp(44px, 14vh, 150px); line-height: 1.1; font-weight: 900; text-shadow: 0 4px 0 rgba(0,0,0,0.25); word-break: keep-all; text-align: center; }
-`;
-  document.head.appendChild(st);
-}
-let nominationBuzzerTimers = [];
-function nominationBuzzerClear() {
-  nominationBuzzerTimers.forEach(t => clearTimeout(t));
-  nominationBuzzerTimers = [];
-  document.querySelectorAll(".buzzer-card-layer, .buzzer-flash").forEach(e => e.remove());
-}
-function nominationBuzzerShow(text) {
-  nominationBuzzerClear();
-  nominationBuzzerStyle();
-  const parts = nominationNameParts(text);
-  const flash = document.createElement("div");
-  flash.className = "buzzer-flash";
-  document.body.appendChild(flash);
-  const layer = document.createElement("div");
-  layer.className = "buzzer-card-layer";
-  layer.innerHTML = '<div class="buzzer-card"><div class="buzzer-btn"></div><div class="buzzer-label">ピンポーン！</div>' + (parts.no ? '<div class="buzzer-no">' + nominationEsc(parts.no) + "番</div>" : "") + '<div class="buzzer-name">' + nominationEsc(parts.name) + "</div></div>";
-  layer.onclick = () => nominationBuzzerClear();
-  document.body.appendChild(layer);
-  nominationBuzzerTimers.push(setTimeout(() => nominationBuzzerClear(), 2600));
 }
 
 function pickRandomStudent() {
@@ -356,41 +304,6 @@ function pickRandomStudent() {
 
   const seatElements = document.querySelectorAll('.seat');
   const nameDisplay = $id("nominateNameDisplay");
-
-  if (nominationBuzzerOn()) {
-    // 早押しボタン風：少し間をおいてから、「ピンポーン！」と鳴らして、大きく出します
-    isNominating = true;
-    nominateRollingText = finalLuckySeat.data.text;
-    if (nameDisplay && isNominationMode) { nameDisplay.textContent = "……"; nameDisplay.className = "nominate-name-display is-rolling"; }
-    const waitMs = isSkipAnim ? 0 : (isTeaseMode ? 1700 : 700);
-    if (isTeaseMode && !isSkipAnim) [500, 1000, 1400].forEach(ms => nominationBuzzerTimers.push(setTimeout(() => nominationTickSound(true), ms)));
-    nominationBuzzerTimers.push(setTimeout(() => {
-      nominateRollingText = null;
-      if (!isTextOnly) {
-        const winnerEl = seatElements[finalLuckySeat.positionIndex];
-        if (winnerEl) {
-          winnerEl.classList.add('is-nominated');
-          if (shouldExclude) winnerEl.classList.add('is-already-nominated');
-        }
-      }
-      const parts = nominationNameParts(finalLuckySeat.data.text);
-      if (nameDisplay && isNominationMode) {
-        nameDisplay.textContent = parts.no ? parts.no + "番 " + parts.name : " " + parts.name;
-        nameDisplay.className = "nominate-name-display is-decided";
-      }
-      if (shouldExclude) {
-        const totalCount = currentStudents.filter(s => s && s.type === "STUDENT" && s.text !== "" && !s.isAbsent).length;
-        showToast(`🎯 指名：【 ${parts.name} 】 さんです。一巡まであと ${totalCount - nominatedHistoryList.length} 人です。`, "success");
-      } else {
-        showToast(`🎯 指名：【 ${parts.name} 】 さんです。`, "success");
-      }
-      updateNominationProgress();
-      nominationBuzzerSound();
-      nominationBuzzerShow(finalLuckySeat.data.text);
-      isNominating = false;
-    }, waitMs));
-    return;
-  }
 
   if (isSkipAnim) {
     if (!isTextOnly) {
@@ -568,20 +481,11 @@ function onRandomScopeChange() {
 SekigaeApp.registerPlugin({
     id: "nomination",
     name: "指名",
-    version: "1.4",
+    version: "1.5",
     required: true,
     description: "指名の抽選、指名モード、取り消し、除外、進み具合です。",
-    backupKeys: [NOM_BUZZER_KEY],
-    mount(app) {
-        // 「くわしい設定」の、ルーレットを飛ばす設定の下に、早押しボタン風の切り替えを足します
-        const skip = $id("nominateSkipAnimToggle");
-        const row = skip && skip.closest(".switch-container");
-        if (row && !$id("nominateBuzzerToggle")) {
-            row.insertAdjacentHTML("afterend", '<div class="switch-container" style="margin-top: 8px;"><label class="switch"><input type="checkbox" id="nominateBuzzerToggle" onchange="toggleNominationBuzzer()"><span class="slider slider-purple"></span></label><span class="switch-label" id="nominateBuzzerLabel" style="color: var(--lbl-purple); font-weight: bold;">早押しボタン風にする</span></div>');
-            const t = $id("nominateBuzzerToggle");
-            t.checked = nominationBuzzerOn();
-            if (typeof makeInfoTip === "function") $id("nominateBuzzerLabel").appendChild(makeInfoTip("ルーレット演出の代わりに、少し間を置いて「ピンポーン！」と鳴り、画面が光って、指名された人が大きく出ます。焦らし演出がONの時は、間が長くなります。ルーレット演出を飛ばす設定がONの時は、間なしですぐ鳴ります。"));
-        }
-        app.insertInto("guide-faq", "<li><strong>指名をクイズ番組の早押しのようにしたい</strong>：設定の「指名」の「詳しい設定」で、「早押しボタン風にする」をONにします。少し間を置いて「ピンポーン！」と鳴り、画面が光って、指名された人が大きく出ます。大きく出た画面は押すと閉じます。</li>");
+    mount() {
+        // 4.75.0 でなくした機能の設定が残っていたら、片付けます
+        try { localStorage.removeItem("nominate_buzzer"); } catch (e) { /* 何もしない */ }
     }
 });

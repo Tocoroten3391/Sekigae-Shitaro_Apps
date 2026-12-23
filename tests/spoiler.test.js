@@ -1,13 +1,12 @@
 // 演出が終わるまで、当たる人がどこにも出ない（重複させない設定がオンの時）
 const { run } = require("./helper");
 run("演出の前に結果を出さない", async ({ open, ok }) => {
-    for (const style of ["classic", "a", "b"]) for (const mode of ["通常", "焦らし", "早押し"]) {
-        const p = await open({ store: { ui_style: style, ui_style_classic_moved: "1", nomination_buzzer: "0" } }); await p.sample();
+    for (const style of ["classic", "a", "b"]) for (const mode of ["通常", "焦らし"]) {
+        const p = await open({ store: { ui_style: style, ui_style_classic_moved: "1" } }); await p.sample();
         const r = await p.evaluate(async mode => {
             const wait = ms => new Promise(f => setTimeout(f, ms)), hist = () => document.getElementById("uisNomHist").textContent;
             document.getElementById("nominateExcludeToggle").checked = true;
             document.getElementById("nominateTeaseToggle").checked = mode === "焦らし";
-            if (mode === "早押し") window.nominationBuzzerOn = () => true;
             enterNominationMode(); await wait(200);
             const out = [];
             for (let i = 0; i < 3; i++) {

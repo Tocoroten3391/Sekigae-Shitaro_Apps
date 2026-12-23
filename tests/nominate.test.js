@@ -18,5 +18,10 @@ run("指名と順番リスト", async ({ open, ok }) => {
     v = await inner(); ok(!v.hidden && v.html.includes(name), "開くと名前が出る");
     await p.evaluate(() => toggleConfigMenu()); await p.waitForTimeout(100);
     v = await inner(); ok(v.hidden && !v.html.includes(name), "設定を閉じると、また伏せる", v);
-    await p.evaluate(() => { nqSave({ on: false, list: [] }); startNominationMode && startNominationMode(); }).catch(() => {});
+    // なくした「早押しボタン風」をオンにしていた人も、普通の演出で指名できる
+    await p.boot({ nominate_buzzer: "1" }); await p.sample();
+    await p.evaluate(() => { enterNominationMode(); pickRandomStudent(); }); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => isNominating && document.querySelectorAll(".seat.is-shuffling-nominate").length === 1 && localStorage.getItem("nominate_buzzer") === null), "昔の設定が残っていても、普通の演出になる");
+    await p.waitForFunction(() => !isNominating); ok(await p.evaluate(() => document.querySelectorAll(".seat.is-nominated").length) === 1, "最後まで指名できる");
+    ok(!(await p.evaluate(() => /早押し/.test(document.body.textContent))), "画面と使い方に、早押しの言葉が残っていない");
 });
