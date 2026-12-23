@@ -25,10 +25,10 @@ async function run(title, body) {
         p.ready = async () => {
             await p.waitForFunction(() => typeof shuffleSeats === "function");
             await p.addStyleTag({ content: "html body #classroom .seat.seat.seat { animation: none !important; }" }); // 座席の揺れを止めて、位置を安定させます
-            await p.waitForTimeout(700);
+            await p.waitForTimeout(900);
             await p.evaluate(() => { const t = document.getElementById("tourOverlay"); if (t) t.remove(); });
         };
-        p.sample = async () => { await p.evaluate(() => welcomeStartSample()); await p.waitForTimeout(700); await p.evaluate(() => { const t = document.getElementById("tourOverlay"); if (t) t.remove(); }); };
+        p.sample = async () => { await p.evaluate(() => welcomeStartSample()); await p.waitForTimeout(900); await p.evaluate(() => { const t = document.getElementById("tourOverlay"); if (t) t.remove(); }); };
         p.shown = id => p.evaluate(i => { const e = document.getElementById(i); return !!e && !!e.getClientRects().length; }, id);
         p.text = sel => p.evaluate(s => { const e = document.querySelector(s); return e ? e.textContent : ""; }, sel);
         await p.boot(o.store);

@@ -2142,14 +2142,28 @@ function onUiStyleChange() {
     showToast("画面スタイルを変えました。", "success");
 }
 
+// クラシックを使っていた人を、一度だけシンプルに切り替えます。その後で選び直したクラシックは、そのまま使えます
+const UIS_MOVE_KEY = "ui_style_classic_moved";
+function uisMoveFromClassic() {
+    if (lsGet(UIS_MOVE_KEY, "") === "1") return;
+    lsSet(UIS_MOVE_KEY, "1");
+    if (lsGet(UIS_KEY, "a") !== "classic") return;
+    lsSet(UIS_KEY, "a");
+    setTimeout(() => {
+        uisSyncSettingsLayout("a");
+        showToast("画面スタイルを「シンプル」に変えました。", "success", { label: "クラシックに戻す", run: () => { lsSet(UIS_KEY, "classic"); uisApply(); } });
+    }, 600);
+}
+
 SekigaeApp.registerPlugin({
     id: "ui-styles",
     name: "画面スタイル",
-    version: "3.46",
+    version: "3.47",
     description: "画面全体の見た目を「シンプル」「黒板」「クラシック」から選べます。広い画面では、UI改良案と同じ並びになります。席替えや指名のしくみは変わりません。",
     backupKeys: [UIS_KEY],
     searchWords: "画面 スタイル デザイン 見た目 シンプル すっきり 黒板 チョーク 机 モダン 切り替え 雰囲気",
     mount(app) {
+        uisMoveFromClassic();
         // 色の用意は、style.css より前に置きます（選んだテーマの色が、あとから勝つように）
         const pal = document.createElement("style");
         pal.id = "uiStylesPalette";
