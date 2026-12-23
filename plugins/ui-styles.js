@@ -1932,7 +1932,7 @@ function uisNomSync() {
         const pr = getNominationProgress();
         const ex = $id("nominateExcludeToggle");
         const useApp = !!(ex && ex.checked);
-        const list = useApp && typeof nominatedHistoryList !== "undefined" && Array.isArray(nominatedHistoryList) ? nominatedHistoryList : null;
+        const list = useApp && typeof nominatedHistoryList !== "undefined" && Array.isArray(nominatedHistoryList) ? (typeof shownNominatedList === "function" ? shownNominatedList() : nominatedHistoryList) : null;
         const pct = useApp && pr.total > 0 ? Math.min(100, Math.round(pr.done / pr.total * 100)) : 0;
         const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
         const items = list ? list.slice(-24).map(t => { const q = typeof nominationNameParts === "function" ? nominationNameParts(t) : { no: "", name: String(t) }; return (q.no ? q.no + " " : "") + q.name; }) : uisNomSeen.slice(-24).map(t => t.replace(/^(\d+)番\s*/, "$1 "));
@@ -2208,7 +2208,7 @@ function uisMoveFromClassic() {
 SekigaeApp.registerPlugin({
     id: "ui-styles",
     name: "画面スタイル",
-    version: "3.48",
+    version: "3.49",
     description: "画面全体の見た目を「シンプル」「黒板」「クラシック」から選べます。広い画面では、UI改良案と同じ並びになります。席替えや指名のしくみは変わりません。",
     backupKeys: [UIS_KEY],
     searchWords: "画面 スタイル デザイン 見た目 シンプル すっきり 黒板 チョーク 机 モダン 切り替え 雰囲気",

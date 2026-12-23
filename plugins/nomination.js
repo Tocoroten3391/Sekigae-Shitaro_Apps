@@ -45,10 +45,18 @@ function toggleNominationExclusion(label) {
     renderClassroom("none");
 }
 
+// 演出の間だけ、当たる人の名前を入れておきます。指名済みの数や一覧に、先に出さないためです
+let nominateRollingText = null;
+// 画面に出してよい、指名済みの人（演出中の人は、まだ入れません）
+function shownNominatedList() {
+    return nominateRollingText === null ? nominatedHistoryList : nominatedHistoryList.filter(t => t !== nominateRollingText);
+}
+
 function getNominationProgress() {
     const active = currentStudents.filter(s => s && s.type === "STUDENT" && s.text !== "" && !s.isAbsent);
     const total = active.length;
-    const done = active.filter(s => nominatedHistoryList.includes(s.text) || (rPendingWinner && s.text === rPendingWinner)).length;
+    const shown = shownNominatedList();
+    const done = active.filter(s => shown.includes(s.text) || (rPendingWinner && s.text === rPendingWinner)).length;
     return { total: total, done: done, left: Math.max(0, total - done) };
 }
 
@@ -84,6 +92,7 @@ function updateNominationProgress() {
 }
 
 function resetNominatedHistory(showMsg = true) { 
+    nominateRollingText = null;
     nominatedHistoryList = []; 
     clearNominationUndo();
     document.querySelectorAll('.seat').forEach(s => s.classList.remove('is-nominated', 'is-already-nominated')); 
@@ -351,10 +360,12 @@ function pickRandomStudent() {
   if (nominationBuzzerOn()) {
     // 早押しボタン風：少し間をおいてから、「ピンポーン！」と鳴らして、大きく出します
     isNominating = true;
+    nominateRollingText = finalLuckySeat.data.text;
     if (nameDisplay && isNominationMode) { nameDisplay.textContent = "……"; nameDisplay.className = "nominate-name-display is-rolling"; }
     const waitMs = isSkipAnim ? 0 : (isTeaseMode ? 1700 : 700);
     if (isTeaseMode && !isSkipAnim) [500, 1000, 1400].forEach(ms => nominationBuzzerTimers.push(setTimeout(() => nominationTickSound(true), ms)));
     nominationBuzzerTimers.push(setTimeout(() => {
+      nominateRollingText = null;
       if (!isTextOnly) {
         const winnerEl = seatElements[finalLuckySeat.positionIndex];
         if (winnerEl) {
@@ -415,6 +426,7 @@ function pickRandomStudent() {
   }
 
   isNominating = true; 
+  nominateRollingText = finalLuckySeat.data.text;
   let runCount = 0; 
   const baseRuns = 15;
   const extraTeaseRuns = isTeaseMode ? 4 : 0; 
@@ -453,6 +465,7 @@ function pickRandomStudent() {
     if (runCount < maxRuns) nominationTickSound(isTeaseMode && runCount > baseRuns - 4);
 
     if (runCount >= maxRuns) {
+      nominateRollingText = null;
       seatElements.forEach(s => s.classList.remove('is-shuffling-nominate'));
       if (!isTextOnly) {
         const winnerEl = seatElements[finalLuckySeat.positionIndex];

@@ -183,7 +183,7 @@ function renderClassroom(animMode = "initial") {
             }
         }
 
-        if (seatData && seatData.text && nominatedHistoryList.includes(seatData.text)) {
+        if (seatData && seatData.text && (typeof shownNominatedList === "function" ? shownNominatedList() : nominatedHistoryList).includes(seatData.text)) {
             el.classList.add("is-already-nominated");
         }
         
