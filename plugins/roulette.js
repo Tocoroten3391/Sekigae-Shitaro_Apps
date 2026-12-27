@@ -297,8 +297,7 @@ function rouletteTickReset() { rTickKey = null; rTickAt = 0; }
 function rouletteTickSound(heavy) {
     if (!rouletteSoundOn()) return;
     const t = audioCtx.currentTime + 0.005;
-    if (heavy) playTone(900, t, 0.06, "square", { filter: 2400, attack: 0.001, release: 0.045, vol: 0.2 });
-    else playTone(1700, t, 0.03, "square", { filter: 3800, attack: 0.001, release: 0.02, vol: 0.12 });
+    playPickTick(t, heavy);
 }
 function rouletteTick(key) {
     if (rTickKey === null) { rTickKey = key; return; }
@@ -313,7 +312,7 @@ function rouletteTick(key) {
 function rouletteWinSound() {
     if (!rouletteSoundOn() || typeof playBell !== "function") return;
     const t = audioCtx.currentTime + 0.05;
-    [784, 988, 1175, 1568].forEach((f, i) => playBell(f, t + i * 0.09, 1.1, 0.55, 0.4));
+    playPickWin(t);
 }
 
 // ==========================================

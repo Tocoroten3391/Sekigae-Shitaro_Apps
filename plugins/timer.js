@@ -16,6 +16,7 @@ function playAlarmPattern() {
             playTone(1000, now + i * 0.1, 0.05, "square", { filter: 3200, attack: 0.003, release: 0.015, vol: 0.45 });
         }
     } else if (alarmType === "chime") {
+        if (playRealAlarm("tube", [659.25, 523.25, 587.33, 392], now, 0.6, 1.148)) return;
         playBell(659.25, now, 2.2);
         playBell(523.25, now + 0.6, 2.2);
         playBell(587.33, now + 1.2, 2.2);
@@ -29,6 +30,7 @@ function playAlarmPattern() {
             playTone(1200, now + i * 0.2, 0.2, "sawtooth", { filter: 2600, attack: 0.01, release: 0.03, vol: 0.4 });
         }
     } else if (alarmType === "bell") {
+        if (playRealAlarm("chime", [1046.5, 1046.5, 1046.5], now, 0.45, 0.359)) return;
         playBell(1046.5, now, 1.6, 0.9, 0.4);
         playBell(1046.5, now + 0.45, 1.6, 0.9, 0.4);
         playBell(1046.5, now + 0.9, 2.4, 0.9, 0.4);
@@ -46,12 +48,14 @@ function playSingleBeep() {
         playTone(1000, now, 0.05, "square", { filter: 3200, attack: 0.003, release: 0.015, vol: 0.45 });
         playTone(1000, now + 0.1, 0.05, "square", { filter: 3200, attack: 0.003, release: 0.015, vol: 0.45 });
     } else if (alarmType === "chime") {
+        if (playRealAlarm("tube", [659.25], now, 0, 0.9)) return;
         playBell(659.25, now, 1.2, 0.9, 0.4);
     } else if (alarmType === "mellow") {
         playTone(440, now, 0.5, "triangle", { attack: 0.05, release: 0.25, detune: 7, filter: 2400, wet: 0.3, vol: 0.9 });
     } else if (alarmType === "warning") {
         playTone(800, now, 0.15, "sawtooth", { filter: 2600, attack: 0.01, release: 0.03, vol: 0.4 });
     } else if (alarmType === "bell") {
+        if (playRealAlarm("chime", [1046.5], now, 0, 0.359)) return;
         playBell(1046.5, now, 1.0, 0.9, 0.35);
     }
 }
@@ -78,6 +82,7 @@ function playAlarmSound() {
     }
 }
 function stopAlarmSound() {
+    stopRealAlarm();
     if (continuousAlarmInterval) {
         clearInterval(continuousAlarmInterval);
         continuousAlarmInterval = null;
@@ -1066,7 +1071,7 @@ function updateTimerDisplay(fromTick) {
 SekigaeApp.registerPlugin({
     id: "timer",
     name: "タイマーとアラーム",
-    version: "1.1",
+    version: "1.2",
     description: "タイマー、ストップウォッチ、ステップタイマー、アラームを使えます。",
     stubs: ["applyTimerVisualSettings", "handleCustomTimeSet", "loadStepSets", "renderTimerButtons", "setTimerToClockTime", "updateAlarmSettings", "updateClock", "updateTimerDisplay", "updateWarningPct"]
 });

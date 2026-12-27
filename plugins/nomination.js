@@ -237,13 +237,12 @@ function nominationSoundOn() {
 function nominationTickSound(heavy) {
     if (!nominationSoundOn()) return;
     const t = audioCtx.currentTime + 0.005;
-    if (heavy) playTone(900, t, 0.06, "square", { filter: 2400, attack: 0.001, release: 0.045, vol: 0.2 });
-    else playTone(1700, t, 0.03, "square", { filter: 3800, attack: 0.001, release: 0.02, vol: 0.12 });
+    playPickTick(t, heavy);
 }
 function nominationWinSound() {
     if (!nominationSoundOn() || typeof playBell !== "function") return;
     const t = audioCtx.currentTime + 0.05;
-    [784, 988, 1175, 1568].forEach((f, i) => playBell(f, t + i * 0.09, 1.1, 0.55, 0.4));
+    playPickWin(t);
 }
 
 // 名簿の1人分の文字を、番号と名前に分けます
@@ -481,7 +480,7 @@ function onRandomScopeChange() {
 SekigaeApp.registerPlugin({
     id: "nomination",
     name: "指名",
-    version: "1.5",
+    version: "1.6",
     required: true,
     description: "指名の抽選、指名モード、取り消し、除外、進み具合です。",
     mount() {
