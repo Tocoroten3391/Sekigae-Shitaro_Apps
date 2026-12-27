@@ -333,7 +333,7 @@ function scrUpdateTopButtons() {
     const top = $id("btnTopScreen"), rel = $id("btnTopScreenRelease");
     if (top) {
         top.style.display = (scrOpt(SCR_TOPBTN_KEY) && (ext || open)) ? "" : "none";
-        top.textContent = open ? "🖥️ 映し中" : "拡張画面へ";
+        top.textContent = open ? "映し中" : "拡張画面へ";
         top.title = open ? "拡張画面を前に出します。やめる時は設定か「他の操作」から、やめてください。" : "拡張画面に座席表を映します。";
     }
     if (rel) rel.style.display = (open && scrHeld) ? "" : "none";
@@ -351,7 +351,7 @@ function scrRefreshUi() {
     const b = $id("btnSsOpen"), p = $id("btnSsPause"), m = $id("btnSsMenu"), st = $id("scrStatus"), t = $id("scrTheme");
     if (b) b.textContent = open ? "拡張画面への表示をやめる" : "拡張画面に座席表を映す";
     if (m) m.textContent = open ? "拡張画面に映すのをやめる" : "拡張画面に映す";
-    if (p) { p.disabled = !open; p.textContent = scrPaused ? "▶️ 映すのを、再開する" : "映すのを一時止める"; }
+    if (p) { p.disabled = !open; p.textContent = scrPaused ? "映すのを、再開する" : "映すのを一時止める"; }
     if (t) t.value = scrTheme();
     if (st) {
         if (!open) st.textContent = "今は映していません。";

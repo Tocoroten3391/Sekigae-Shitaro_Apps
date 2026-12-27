@@ -161,7 +161,7 @@ const SLB_CSS = `
 function slbModalHtml() {
     return `<div id="slbOverlay" class="modal-overlay" style="display: none;">
   <div class="modal-content">
-    <h4>🏷️ 名札シール・席ラベルの印刷</h4>
+    <h4><span class="pico" data-pico="tag" aria-hidden="true"></span> 名札シール・席ラベルの印刷</h4>
     <div id="slbBody"></div>
     <div class="modal-btn-row"><button type="button" data-slb="close">閉じる</button></div>
   </div>

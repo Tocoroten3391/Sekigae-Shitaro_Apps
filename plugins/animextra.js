@@ -30,7 +30,7 @@ function refreshFavAnimUI() {
     const favs = getFavAnims();
     Array.from(sel.options).forEach(opt => {
         const base = getAnimBaseLabel(opt);
-        if (opt.value === "random") opt.textContent = favs.length > 0 ? "🎲 お気に入りからランダム" : (getRandomScope() !== "all" ? `🎲 ${RANDOM_SCOPE_LABELS[getRandomScope()]}からランダム` : base);
+        if (opt.value === "random") opt.textContent = favs.length > 0 ? "お気に入りからランダム" : (getRandomScope() !== "all" ? `${RANDOM_SCOPE_LABELS[getRandomScope()]}からランダム` : base);
         else opt.textContent = (favs.includes(opt.value) ? "★ " : "") + base;
     });
     const isFav = favs.includes(sel.value);
@@ -39,11 +39,11 @@ function refreshFavAnimUI() {
         const canFav = sel.value !== "none" && sel.value !== "random";
         btn.disabled = !canFav;
         btn.classList.toggle("is-fav", isFav);
-        btn.textContent = isFav ? "💔 お気に入りから外す" : "選んでいる演出をお気に入りにする";
+        btn.textContent = isFav ? "お気に入りから外す" : "選んでいる演出をお気に入りにする";
     }
     const names = favs.map(v => {
         const o = Array.from(sel.options).find(opt => opt.value === v);
-        return o ? getAnimBaseLabel(o).replace(/^\S+\s*(\d+\.\s*)?/, "") : "";
+        return o ? getAnimBaseLabel(o).replace(/^\d+\.\s*/, "") : "";
     }).filter(Boolean);
     const sum = $id("animFavSummary");
     if (sum) {
@@ -162,18 +162,18 @@ function renderAnimGallery() {
     if (!dock || !sel || galleryKind !== "anim") return;
     const keep = dock.scrollTop;
     const cur = sel.value, favs = getFavAnims();
-    let html = galleryHead("演出を一覧で試す", "名前を押すと今の席で試せます。✔ で、その演出にします。★ で、お気に入りに入れます。");
+    let html = galleryHead("演出を一覧で試す", "名前を押すと今の席で試せます。✓ で、その演出にします。★ で、お気に入りに入れます。");
     html += '<div class="gal-body">';
     Array.from(sel.children).forEach(g => {
         if (g.tagName !== "OPTGROUP") return;
-        const opts = Array.from(g.children).filter(o => o.value !== "random" && o.value !== "none");
+        const opts = Array.from(g.children).filter(o => o.tagName === "OPTION" && o.value !== "random" && o.value !== "none");
         if (opts.length === 0) return;
-        html += `<div class="gal-group-title">${escapeStatsHtml(g.label)}</div><div class="gal-grid">`;
+        html += `<div class="gal-group-title">${ico(g.dataset.ico)}${escapeStatsHtml(g.label)}</div><div class="gal-grid">`;
         opts.forEach(o => {
             const v = o.value, label = getAnimBaseLabel(o), isFav = favs.includes(v), isCur = v === cur;
             html += `<div class="gal-card${isCur ? " is-current" : ""}">` +
-                `<button type="button" class="gal-try" onclick="galleryTryAnim('${v}')">${escapeStatsHtml(label)}</button>` +
-                `<button type="button" class="gal-pick${isCur ? " is-on" : ""}" aria-label="この演出にする" aria-pressed="${isCur}" onclick="galleryPickAnim('${v}')">${isCur ? "✔" : "○"}</button>` +
+                `<button type="button" class="gal-try" onclick="galleryTryAnim('${v}')">${ico(o.dataset.ico)} ${escapeStatsHtml(label)}</button>` +
+                `<button type="button" class="gal-pick${isCur ? " is-on" : ""}" aria-label="この演出にする" aria-pressed="${isCur}" onclick="galleryPickAnim('${v}')">${isCur ? "✓" : "○"}</button>` +
                 `<button type="button" class="gal-fav${isFav ? " is-fav" : ""}" aria-label="お気に入り" aria-pressed="${isFav}" onclick="galleryFavAnim('${v}')">${isFav ? "★" : "☆"}</button></div>`;
         });
         html += "</div>";
@@ -193,7 +193,7 @@ function galleryPickAnim(v) {
     sel.value = v;
     onShuffleAnimationChange();
     renderAnimGallery();
-    showToast(`席替えの演出を「${getAnimBaseLabel(sel.selectedOptions[0]).replace(/^\S+\s*(\d+\.\s*)?/, "")}」にしました。`, "success");
+    showToast(`席替えの演出を「${getAnimBaseLabel(sel.selectedOptions[0]).replace(/^\d+\.\s*/, "")}」にしました。`, "success");
 }
 function galleryFavAnim(v) {
     let favs = getFavAnims();
@@ -233,10 +233,10 @@ function renderThemeGallery() {
     html += '<div class="gal-body">';
     Array.from(sel.children).forEach(g => {
         if (g.tagName !== "OPTGROUP") return;
-        html += `<div class="gal-group-title">${escapeStatsHtml(g.label)}</div><div class="gal-themes">`;
-        Array.from(g.children).forEach(o => {
+        html += `<div class="gal-group-title">${ico(g.dataset.ico)}${escapeStatsHtml(g.label)}</div><div class="gal-themes">`;
+        Array.from(g.querySelectorAll("option")).forEach(o => {
             const v = o.value, isCur = sel.value === v;
-            html += `<button type="button" class="gal-theme${isCur ? " is-current" : ""}" aria-pressed="${isCur}" onclick="galleryPickTheme('${v}')">${themeSwatchHtml(v)}<span class="gal-name">${escapeStatsHtml(o.textContent.trim())}</span></button>`;
+            html += `<button type="button" class="gal-theme${isCur ? " is-current" : ""}" aria-pressed="${isCur}" onclick="galleryPickTheme('${v}')">${themeSwatchHtml(v)}<span class="gal-name">${ico(o.dataset.ico)} ${escapeStatsHtml(o.textContent.trim())}</span></button>`;
         });
         html += "</div>";
     });
@@ -257,7 +257,7 @@ function galleryPickTheme(v) {
 SekigaeApp.registerPlugin({
     id: "animextra",
     name: "演出のお気に入りと一覧",
-    version: "1.0",
+    version: "1.1",
     description: "演出の速さ、お気に入り、マイ演出、演出とテーマの一覧を使えます。",
     stubs: ["getAnimSpeed", "getFavAnims", "refreshFavAnimUI", "refreshMyAnimUI"]
 });

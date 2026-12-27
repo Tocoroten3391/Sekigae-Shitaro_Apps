@@ -328,9 +328,9 @@ function pickRandomStudent() {
     if (shouldExclude) {
       const totalCount = currentStudents.filter(s => s && s.type === "STUDENT" && s.text !== "" && !s.isAbsent).length;
       const remaining = totalCount - nominatedHistoryList.length;
-      showToast(`🎯 指名：【 ${displayName} 】 さんです。一巡まであと ${remaining} 人です。`, "success");
+      showToast(`指名：【 ${displayName} 】 さんです。一巡まであと ${remaining} 人です。`, "success");
     } else {
-      showToast(`🎯 指名：【 ${displayName} 】 さんです。`, "success");
+      showToast(`指名：【 ${displayName} 】 さんです。`, "success");
     }
     updateNominationProgress();
     nominationWinSound();
@@ -402,9 +402,9 @@ function pickRandomStudent() {
       if (shouldExclude) {
         const totalCount = currentStudents.filter(s => s && s.type === "STUDENT" && s.text !== "" && !s.isAbsent).length;
         const remaining = totalCount - nominatedHistoryList.length;
-        showToast(`🎯 指名：【 ${displayName} 】 さんです。一巡まであと ${remaining} 人です。`, "success");
+        showToast(`指名：【 ${displayName} 】 さんです。一巡まであと ${remaining} 人です。`, "success");
       } else {
-        showToast(`🎯 指名：【 ${displayName} 】 さんです。`, "success");
+        showToast(`指名：【 ${displayName} 】 さんです。`, "success");
       }
       updateNominationProgress();
       nominationWinSound();
@@ -427,7 +427,7 @@ function enterNominationMode() {
   const configContainer = $id("configContainer");
   if (configContainer) configContainer.classList.remove("open");
   const configMenuBtn = $id("configMenuBtn");
-  if (configMenuBtn) { configMenuBtn.classList.remove("is-open"); configMenuBtn.textContent = "⚙️ 設定"; }
+  if (configMenuBtn) { configMenuBtn.classList.remove("is-open"); configMenuBtn.textContent = "設定"; }
   document.body.classList.add("nomination-active");
   const textOnlyToggle = $id("nominateTextOnlyToggle");
   if (textOnlyToggle && textOnlyToggle.checked) document.body.classList.add("text-only-mode");

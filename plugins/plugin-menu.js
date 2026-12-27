@@ -502,7 +502,7 @@ function pmBuild() {
     body.appendChild(list);
     const row = content.querySelector(":scope > .modal-btn-row");
     const bar = '<div id="pmReloadBar" class="pm-reload" role="status" hidden><div class="pm-reload-main"><strong id="pmReloadText"></strong><span id="pmReloadSub"></span></div>' +
-        '<div class="pm-reload-btns"><button type="button" class="btn-compact" data-pm="undo">元に戻す</button><button type="button" class="btn-compact" data-pm="reload">🔄 今すぐ再読み込み</button></div></div>';
+        '<div class="pm-reload-btns"><button type="button" class="btn-compact" data-pm="undo">元に戻す</button><button type="button" class="btn-compact" data-pm="reload"><span class="pico" data-pico="refresh" aria-hidden="true"></span> 今すぐ再読み込み</button></div></div>';
     if (row) row.insertAdjacentHTML("beforebegin", bar); else content.insertAdjacentHTML("beforeend", bar);
     return true;
 }

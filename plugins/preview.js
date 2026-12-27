@@ -57,7 +57,7 @@ function renderShufflePreview() {
     const tabs = $id("previewTabs");
     if (tabs) {
         tabs.innerHTML = previewCandidates.map((c, i) =>
-            `<button type="button" class="stats-tab${i === previewIndex ? " is-active" : ""}" onclick="selectShufflePreview(${i})">📋 案${i + 1}</button>`).join("");
+            `<button type="button" class="stats-tab${i === previewIndex ? " is-active" : ""}" onclick="selectShufflePreview(${i})"><span class="pico" data-pico="clipboard" aria-hidden="true"></span> 案${i + 1}</button>`).join("");
     }
 
     // 今の席から動く人の数

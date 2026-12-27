@@ -427,14 +427,14 @@ const SHARE_MODAL_HTML = `
         </div>
         <pre id="sharePreview" class="share-preview"></pre>
         <div class="share-btns">
-            <button type="button" class="btn-secondary" onclick="shareCopyText()">📋 テキストでコピー</button>
-            <button type="button" class="btn-secondary" onclick="shareSaveHtml()">📄 スマホで見やすいHTMLで保存</button>
-            <button type="button" class="btn-secondary" onclick="shareToggleQr()">🔳 QRコードで見せる</button>
+            <button type="button" class="btn-secondary" onclick="shareCopyText()"><span class="pico" data-pico="clipboard" aria-hidden="true"></span> テキストでコピー</button>
+            <button type="button" class="btn-secondary" onclick="shareSaveHtml()"><span class="pico" data-pico="file" aria-hidden="true"></span> スマホで見やすいHTMLで保存</button>
+            <button type="button" class="btn-secondary" onclick="shareToggleQr()"><span class="pico" data-pico="qr" aria-hidden="true"></span> QRコードで見せる</button>
         </div>
         <div id="shareImageBtns" class="share-btns">
-            <button type="button" class="btn-secondary" onclick="shareCopyImage()">🖼️ 画像をコピー</button>
-            <button type="button" class="btn-secondary" onclick="shareSaveImage()">💾 画像で保存</button>
-            <button type="button" class="btn-secondary" id="shareNativeBtn" onclick="shareNative()" hidden>📲 共有メニューを開く</button>
+            <button type="button" class="btn-secondary" onclick="shareCopyImage()"><span class="pico" data-pico="image" aria-hidden="true"></span> 画像をコピー</button>
+            <button type="button" class="btn-secondary" onclick="shareSaveImage()"><span class="pico" data-pico="save" aria-hidden="true"></span> 画像で保存</button>
+            <button type="button" class="btn-secondary" id="shareNativeBtn" onclick="shareNative()" hidden><span class="pico" data-pico="share" aria-hidden="true"></span> 共有メニューを開く</button>
         </div>
         <div id="shareQrBox" class="share-qr" hidden>
             <canvas id="shareQrCanvas" width="10" height="10"></canvas>

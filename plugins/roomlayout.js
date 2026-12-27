@@ -8,20 +8,20 @@ const ROOM_SHOW_KEY = "room_show";     // "0" なら、教室の物を隠す
 
 // 置ける物。w・h は、置くときの大きさ（画面のピクセル）
 const ROOM_KINDS = [
-    { k: "blackboard", icon: "🟩", name: "黒板", w: 360, h: 46 },
-    { k: "eboard", icon: "🖥️", name: "電子黒板", w: 240, h: 46 },
-    { k: "desk", icon: "🧑‍🏫", name: "教卓", w: 120, h: 62 },
-    { k: "door", icon: "🚪", name: "ドア", w: 26, h: 80 },
-    { k: "window", icon: "🪟", name: "窓", w: 22, h: 220 },
-    { k: "aisle", icon: "⇅", name: "通り道", w: 44, h: 260, top: true },
-    { k: "locker", icon: "🗄️", name: "ロッカー", w: 54, h: 130 },
-    { k: "clean", icon: "🧹", name: "そうじ用具", w: 48, h: 70 },
-    { k: "shelf", icon: "📚", name: "本棚", w: 64, h: 130 },
-    { k: "tv", icon: "📺", name: "テレビ", w: 90, h: 50 },
-    { k: "sink", icon: "🚰", name: "手洗い場", w: 80, h: 44 },
-    { k: "piano", icon: "🎹", name: "ピアノ", w: 100, h: 56 },
-    { k: "pillar", icon: "⬛", name: "柱", w: 38, h: 38 },
-    { k: "text", icon: "🏷️", name: "文字", w: 120, h: 34 }
+    { k: "blackboard", icon: "board", name: "黒板", w: 360, h: 46 },
+    { k: "eboard", icon: "monitor", name: "電子黒板", w: 240, h: 46 },
+    { k: "desk", icon: "teacher", name: "教卓", w: 120, h: 62 },
+    { k: "door", icon: "door", name: "ドア", w: 26, h: 80 },
+    { k: "window", icon: "window", name: "窓", w: 22, h: 220 },
+    { k: "aisle", icon: "aisle", name: "通り道", w: 44, h: 260, top: true },
+    { k: "locker", icon: "archive", name: "ロッカー", w: 54, h: 130 },
+    { k: "clean", icon: "broom", name: "そうじ用具", w: 48, h: 70 },
+    { k: "shelf", icon: "books", name: "本棚", w: 64, h: 130 },
+    { k: "tv", icon: "monitor", name: "テレビ", w: 90, h: 50 },
+    { k: "sink", icon: "faucet", name: "手洗い場", w: 80, h: 44 },
+    { k: "piano", icon: "piano", name: "ピアノ", w: 100, h: 56 },
+    { k: "pillar", icon: "square", name: "柱", w: 38, h: 38 },
+    { k: "text", icon: "tag", name: "文字", w: 120, h: 34 }
 ];
 let roomEditing = false;       // 配置の編集中か
 let roomSelId = null;          // 選んでいる物
@@ -244,9 +244,9 @@ function toggleRoomShow() {
 }
 function roomUpdateLabels() {
     const s = $id("btnRoomShow");
-    if (s) s.textContent = roomShown() ? "教室の物を隠す" : "🏫 教室の物を出す";
+    if (s) s.textContent = roomShown() ? "教室の物を隠す" : "教室の物を出す";
     const e = $id("btnRoomSettings");
-    if (e) e.textContent = roomEditing ? "🏫 教室の配置を終える" : "教室の配置を直す";
+    if (e) e.textContent = roomEditing ? "教室の配置を終える" : "教室の配置を直す";
 }
 function roomUpdatePanel() {
     const p = $id("roomPanel");
@@ -258,7 +258,7 @@ function roomUpdatePanel() {
     sel.style.display = o ? "" : "none";
     if (o) {
         const kd = roomKind(o.k);
-        $id("roomSelName").textContent = kd.icon + " " + kd.name;
+        setIco($id("roomSelName"), kd.icon, kd.name);
         const inp = $id("roomNameInput");
         if (document.activeElement !== inp) inp.value = o.t !== undefined && o.t !== null ? o.t : kd.name;
     }
@@ -305,7 +305,7 @@ function roomPointerUp() {
 
 const ROOM_HTML = `
 <div id="roomPanel" class="room-panel" style="display: none;">
-    <div class="room-panel-head">🏫 教室の配置<button type="button" class="room-done" onclick="toggleRoomEdit()">終える</button></div>
+    <div class="room-panel-head"><span class="pico" data-pico="school" aria-hidden="true"></span> 教室の配置<button type="button" class="room-done" onclick="toggleRoomEdit()">終える</button></div>
     <p class="room-help">置きたい物を押すと座席表の上に出ます。ドラッグで動かして、右下の角で大きさを変えます。</p>
     <div class="room-kinds" id="roomKinds"></div>
     <div class="room-sub">ひな形</div>
@@ -322,7 +322,7 @@ const ROOM_HTML = `
             <button type="button" onclick="roomSwapSelected()">縦横を入れ替える</button>
             <button type="button" onclick="roomToggleTopSelected()">席の手前と奥</button>
             <button type="button" onclick="roomDuplicateSelected()">同じ物を増やす</button>
-            <button type="button" class="room-del" onclick="roomDeleteSelected()">🗑️ 消す</button>
+            <button type="button" class="room-del" onclick="roomDeleteSelected()"><span class="pico" data-pico="trash" aria-hidden="true"></span> 消す</button>
         </div>
     </div>
     <div class="room-foot"><span id="roomCount"></span><button type="button" class="room-del" onclick="roomClearAll()">全て消す</button></div>
@@ -332,14 +332,14 @@ const ROOM_HTML = `
 SekigaeApp.registerPlugin({
     id: "roomlayout",
     name: "教室の配置",
-    version: "1.0",
+    version: "1.1",
     description: "黒板、電子黒板、教卓、ドア、窓、通り道などを座席表のまわりに置いて、本物の教室のように再現します。ドラッグで動かせます。",
     backupKeys: [ROOM_KEY, ROOM_SHOW_KEY],
     searchWords: "教室 配置 黒板 電子黒板 教卓 ドア 窓 通り道 ロッカー レイアウト 再現",
     stubs: [],
     mount(app) {
         document.body.insertAdjacentHTML("beforeend", ROOM_HTML);
-        $id("roomKinds").innerHTML = ROOM_KINDS.map(k => `<button type="button" onclick="roomAdd('${k.k}')"><span>${k.icon}</span>${k.name}</button>`).join("");
+        $id("roomKinds").innerHTML = ROOM_KINDS.map(k => `<button type="button" onclick="roomAdd('${k.k}')">${ico(k.icon)}${k.name}</button>`).join("");
         app.insertInto("settings-seat",
             '<button type="button" onclick="if (!roomEditing) closeConfigMenuIfOpen(); toggleRoomEdit()" class="btn-secondary" id="btnRoomSettings" style="margin-top: 10px;">教室の配置を直す</button>' +
             '<button type="button" onclick="toggleRoomShow()" class="btn-secondary" id="btnRoomShow" style="margin-top: 10px;">教室の物を隠す</button>');

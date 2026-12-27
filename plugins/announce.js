@@ -134,19 +134,19 @@ function capNameHtml(text, p) {
 // 天気予報風の発表：席の位置から、天気とひとこと予報を決める
 const ANNOUNCE_WX = {
     front: [
-        { e: "☀️", t: "前の席は快晴です。黒板がくっきり見えるでしょう" },
-        { e: "🌞", t: "日ざしが強く、先生の視線がよく届く予報です" },
-        { e: "⚡", t: "ところにより、先生の指名が落ちるおそれがあります" }
+        { e: "sun", t: "前の席は快晴です。黒板がくっきり見えるでしょう" },
+        { e: "sun", t: "日ざしが強く、先生の視線がよく届く予報です" },
+        { e: "bolt", t: "ところにより、先生の指名が落ちるおそれがあります" }
     ],
     middle: [
-        { e: "🌤️", t: "おだやかな晴れ間が広がるでしょう" },
-        { e: "⛅", t: "くもり時々ノート、板書が増える見込みです" },
-        { e: "🍃", t: "そよ風が吹き、集中しやすい一日になりそうです" }
+        { e: "suncloud", t: "おだやかな晴れ間が広がるでしょう" },
+        { e: "suncloud", t: "くもり時々ノート、板書が増える見込みです" },
+        { e: "leaf", t: "そよ風が吹き、集中しやすい一日になりそうです" }
     ],
     back: [
-        { e: "🌈", t: "後ろの席は虹がかかる予報です。見晴らしは抜群です" },
-        { e: "🔭", t: "遠くまで見わたせる、見晴らし良好の席です" },
-        { e: "🌙", t: "夜のように静かでおだやかな席です" }
+        { e: "rainbow", t: "後ろの席は虹がかかる予報です。見晴らしは抜群です" },
+        { e: "telescope", t: "遠くまで見わたせる、見晴らし良好の席です" },
+        { e: "moon", t: "夜のように静かでおだやかな席です" }
     ]
 };
 function announceHash(idx) { return (idx * 7919 + 131) % 9973; }
@@ -165,7 +165,7 @@ function announceWxInfo(idx) {
     let extra = "";
     if (col === 0 || col === cols - 1) extra = "かべ際で風通しがよいでしょう。";
     else if (cols >= 5 && Math.abs(col - (cols - 1) / 2) <= 0.5) extra = "教室の中心でまわりの人とよく話せそうです。";
-    return { emoji: base.e, text: base.t, extra, pct: (h % 9 + 1) * 10 };
+    return { icon: base.e, text: base.t, extra, pct: (h % 9 + 1) * 10 };
 }
 
 // 今日のラッキー席：発表が終わったあとに、1席だけ選んで発表する
@@ -219,8 +219,8 @@ function renderAnnounce() {
             if (gn > 0) { gCls = ` group-${gn}`; gAttr = ` data-group-no="${gn}"`; }
         }
         const furi = getFuriganaFor(seat.text);
-        const wxMark = weatherOn ? `<span class="an-wx">${announceWxInfo(idx).emoji}</span>` : "";
-        const luckyMark = idx === announceState.lucky ? `<span class="an-lucky-mark">🍀</span>` : "";
+        const wxMark = weatherOn ? `<span class="an-wx">${ico(announceWxInfo(idx).icon, true)}</span>` : "";
+        const luckyMark = idx === announceState.lucky ? `<span class="an-lucky-mark">${ico("star", true)}</span>` : "";
         return `<div class="an-cell is-revealed${idx === currentIdx ? " is-current" : ""}${idx === announceState.lucky ? " is-lucky" : ""}${sizeCls}${gCls}"${gAttr}><span class="an-label">${label}</span>${p.no ? `<span class="an-no">${escapeStatsHtml(p.no)}番</span>` : ""}${furi ? `<span class="an-furi">${escapeStatsHtml(furi)}</span>` : ""}<span class="an-name">${escapeStatsHtml(nameText)}</span>${wxMark}${luckyMark}</div>`;
     }).join("");
 
@@ -231,10 +231,10 @@ function renderAnnounce() {
         else if (luckyIdx >= 0 && snapshot[luckyIdx]) {
             const p = getSeatDisplayParts(snapshot[luckyIdx].text);
             const info = announceLuckyInfo(luckyIdx);
-            cap.innerHTML = `<span class="an-cap-sub an-cap-lucky">🍀 今日のラッキー席は <strong>${getSeatLabel(luckyIdx, cols)}</strong> です！</span><span class="an-cap-name">${capNameHtml(snapshot[luckyIdx].text, p)}</span><span class="an-cap-sub">さん、<strong>大吉</strong>です！</span><span class="an-cap-wx">ラッキーアイテムは「${escapeStatsHtml(info.item)}」。${escapeStatsHtml(info.advice)}。</span>`;
+            cap.innerHTML = `<span class="an-cap-sub an-cap-lucky">${ico("star", true)} 今日のラッキー席は <strong>${getSeatLabel(luckyIdx, cols)}</strong> です！</span><span class="an-cap-name">${capNameHtml(snapshot[luckyIdx].text, p)}</span><span class="an-cap-sub">さん、<strong>大吉</strong>です！</span><span class="an-cap-wx">ラッキーアイテムは「${escapeStatsHtml(info.item)}」。${escapeStatsHtml(info.advice)}。</span>`;
         } else if (cursor === 0) {
             cap.innerHTML = weatherOn
-                ? `<span class="an-cap-sub">☁️ 席替え天気予報、まもなく始まります。「発表スタート」を押してください</span>`
+                ? `<span class="an-cap-sub">${ico("cloud", true)} 席替え天気予報、まもなく始まります。「発表スタート」を押してください</span>`
                 : `<span class="an-cap-sub">「発表スタート」を押すか、スペースキーで席の発表が始まります</span>`;
         } else {
             const p = getSeatDisplayParts(snapshot[currentIdx].text);
@@ -242,7 +242,7 @@ function renderAnnounce() {
             let html = `<span class="an-cap-name">${capNameHtml(snapshot[currentIdx].text, p)}</span><span class="an-cap-sub">さんは <strong>${getSeatLabel(currentIdx, cols)}</strong> の席です${done && !weatherOn ? "。　全員の発表が終わりました！" : ""}</span>`;
             if (weatherOn) {
                 const w = announceWxInfo(currentIdx);
-                html += `<span class="an-cap-wx">${w.emoji} ${escapeStatsHtml(w.text)}。${escapeStatsHtml(w.extra)}おしゃべり注意報は ${w.pct}% です。${done ? "　以上、席替え予報でした。" : ""}</span>`;
+                html += `<span class="an-cap-wx">${ico(w.icon, true)} ${escapeStatsHtml(w.text)}。${escapeStatsHtml(w.extra)}おしゃべり注意報は ${w.pct}% です。${done ? "　以上、席替え予報でした。" : ""}</span>`;
             }
             cap.innerHTML = html;
         }
@@ -255,7 +255,7 @@ function renderAnnounce() {
     if (nextBtn) {
         const done = cursor >= order.length;
         nextBtn.disabled = done;
-        nextBtn.textContent = order.length === 0 ? "発表する人がいません" : (done ? "発表おわり" : (cursor === 0 ? "▶️ 発表スタート" : "▶️ 次の人"));
+        setIco(nextBtn, done ? "" : "play", order.length === 0 ? "発表する人がいません" : (done ? "発表おわり" : (cursor === 0 ? "発表スタート" : "次の人")));
     }
     const prevBtn = $id("announcePrevBtn");
     if (prevBtn) prevBtn.disabled = cursor <= 0;
@@ -332,7 +332,7 @@ SekigaeApp.registerPlugin({
     id: "announce",
     suggests: ["furigana"],   // あわせて使うと便利なプラグイン
     name: "席替え発表モード",
-    version: "1.1",
+    version: "1.2",
     description: "電子黒板で、1人ずつ席を発表していきます。",
     stubs: ["closeAnnounce", "isAnnounceOpen", "openAnnounce"]
 });

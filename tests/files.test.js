@@ -14,4 +14,14 @@ srcs.forEach(f => ok(fs.existsSync(path.join(ROOT, f)), "ファイルがある�
 // アプリが使うフォルダが、配る zip に入っているか
 const zipLine = (read(".github/workflows/release.yml").match(/zip -qr .*/) || [""])[0];
 ["index.html", "script.js", "style.css", "changelog.js", "icons", "plugins", "lib"].forEach(f => ok(new RegExp("\\s" + f.replace(".", "\\.") + "(\\s|$)").test(zipLine), "配る zip に入る：" + f));
+// 絵文字を使わない（数字と #、*、©®™ は除く）。アイコンの名前は、形の一覧（UIS_PICO）にあるものだけ
+const code = ["index.html", "script.js", "style.css"].concat(fs.readdirSync(path.join(ROOT, "plugins")).map(f => "plugins/" + f));
+const shapes = new Set(Array.from((read("plugins/ui-styles.js").match(/const UIS_PICO = \{[\s\S]*?\n\};/) || [""])[0].matchAll(/^    (\w+): "/gm)).map(m => m[1]));
+ok(shapes.size > 100, "アイコンの形の一覧が読める");
+code.forEach(f => {
+    const t = read(f);
+    const emo = t.match(/(?![0-9#*©®™])\p{Emoji}/gu);
+    ok(!emo, "絵文字がない：" + f + " " + (emo || []).slice(0, 5).join(""));
+    Array.from(t.matchAll(/(?:data-pico="|data-ico="|\bico\("|\bsetIco\([^,;]+, "|\bicon: ")(\w+)"/g)).forEach(m => ok(shapes.has(m[1]), "アイコンの形がある：" + f + " " + m[1]));
+});
 console.log((bad ? "NG  " : "OK  ") + "ファイルのそろい方"); process.exit(bad ? 1 : 0);

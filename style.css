@@ -1164,7 +1164,7 @@ body.blackboard-active .seat-cmp, body.nomination-active .seat-cmp { display: no
 body.app-locked #btnSeatCheck { display: none !important; }
 /* 「ほかの操作」のボタンに付ける、注意の印 */
 #btnMoreMenu { position: relative; }
-#btnMoreMenu.has-warn::after { content: "⚠️"; position: absolute; top: -9px; right: -7px; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #fef3c7; border: 2px solid #f59e0b; font-size: 12px; line-height: 1; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18); }
+#btnMoreMenu.has-warn::after { content: "!"; color: #b45309; font-weight: 900; position: absolute; top: -9px; right: -7px; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #fef3c7; border: 2px solid #f59e0b; font-size: 15px; line-height: 1; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18); }
 #btnSeatCheck.pop-item.has-warn { box-shadow: inset 0 0 0 2px #f59e0b !important; }
 .seatcheck-summary { box-sizing: border-box; padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: bold; margin-bottom: 10px; }
 .seatcheck-summary.is-ok { background: rgba(5, 150, 105, 0.12); color: #047857; }
@@ -1652,7 +1652,6 @@ body.app-locked .gallery-dock { display: none !important; }
 .gal-note { font-size: 12px; font-weight: 400; color: var(--text-sub); }
 @media (max-width: 600px) { .gallery-dock { max-height: 52vh; } .gal-grid { grid-template-columns: 1fr 1fr; } }
 
-.emo { white-space: pre; }
 
 /* 画面のテンキー */
 #softKeypad { position: fixed; bottom: 12px; right: 12px; z-index: 150000; box-sizing: border-box; width: min(300px, calc(100vw - 24px)); padding: 10px; border-radius: 16px; background: #1f2937; color: #f9fafb; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
@@ -1935,7 +1934,7 @@ body.app-locked #calcOpenBtn, body.app-locked #calcPanel { display: none !import
 #calcPanel .calc-fracrow .calc-frac { flex: 1; height: 30px; font-size: 13px; background: #0f766e; }
 #calcPanel .calc-fracrow .calc-view { flex: 1.6; background: #115e59; }
 #calcPanel[data-phone="1"] .calc-fracrow, #calcPanel[data-phone="1"] .calc-algrow, #calcPanel[data-phone="1"] .calc-sol, #calcPanel[data-phone="1"] .calc-memrow, #calcPanel[data-phone="1"] .calc-sci, #calcPanel[data-phone="1"] .calc-main, #calcPanel[data-phone="1"] .calc-modes, #calcPanel[data-phone="1"] .calc-toolrow, #calcPanel[data-phone="1"] .calc-vars, #calcPanel[data-phone="1"] .calc-hist, #calcPanel[data-phone="1"] .calc-hist-clear { display: none !important; }
-#calcPanel[data-phone="1"] .calc-head::after { content: "📞"; flex: 0 0 auto; font-size: 18px; }
+#calcPanel[data-phone="1"] .calc-head::after { content: ""; flex: 0 0 auto; width: 18px; height: 18px; background: currentColor; -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z'/></svg>") center/contain no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z'/></svg>") center/contain no-repeat; }
 #calcPanel[data-phone="1"] .calc-head [data-ck="close"] { margin-left: auto !important; }
 #calcPanel[data-phone="1"] { width: 300px; }
 #calcPanel .calc-phone { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 58px; gap: 8px; }
@@ -1984,7 +1983,7 @@ body.app-locked #calcOpenBtn, body.app-locked #calcPanel { display: none !import
 #calcPanel .calc-sol-item > span { flex: 1; min-width: 0; text-align: left; }
 #calcPanel .calc-sol-item em { font-style: normal; font-size: 12px; color: #9ca3af; font-weight: 500; white-space: nowrap; }
 #calcPanel[data-graph="1"] .calc-screen, #calcPanel[data-graph="1"] .calc-toolrow, #calcPanel[data-graph="1"] .calc-hist, #calcPanel[data-graph="1"] .calc-hist-clear, #calcPanel[data-graph="1"] .calc-fracrow, #calcPanel[data-graph="1"] .calc-algrow, #calcPanel[data-graph="1"] .calc-sol, #calcPanel[data-graph="1"] .calc-memrow, #calcPanel[data-graph="1"] .calc-vars, #calcPanel[data-graph="1"] .calc-sci, #calcPanel[data-graph="1"] .calc-main, #calcPanel[data-graph="1"] .calc-modes { display: none !important; }
-#calcPanel[data-graph="1"] .calc-head::after { content: "📈"; flex: 0 0 auto; font-size: 18px; }
+#calcPanel[data-graph="1"] .calc-head::after { content: ""; flex: 0 0 auto; width: 18px; height: 18px; background: currentColor; -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 17l6-6 4 4 8-8M15 7h6v6'/></svg>") center/contain no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 17l6-6 4 4 8-8M15 7h6v6'/></svg>") center/contain no-repeat; }
 #calcPanel[data-graph="1"] .calc-head [data-ck="close"] { margin-left: auto !important; }
 #calcPanel .calc-graph[hidden] { display: none; }
 #calcPanel .cg-title { display: flex; align-items: center; gap: 6px; background: #111827; border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; font-size: 16px; overflow-x: auto; }
@@ -2070,7 +2069,9 @@ body.blackboard-active .seat-note, body.nomination-active .seat-note, body.stick
 .luck-row { display: grid; grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 5px 8px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 13px; }
 .luck-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .luck-count { color: var(--text-sub); font-size: 12px; white-space: nowrap; }
-.luck-bar { font-size: 9px; letter-spacing: -1px; line-height: 1; overflow: hidden; }
+.luck-bar { display: flex; gap: 1px; line-height: 1; overflow: hidden; }
+.luck-bar i { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 1px; background: #3b82f6; }
+.luck-bar i.lb-b { background: #ef4444; }
 .luck-tag { padding: 1px 8px; border-radius: 999px; background: #e2e8f0; color: #475569; font-size: 12px; font-weight: 700; white-space: nowrap; }
 .luck-tag.luck-save { background: #bbf7d0; color: #166534; }
 .luck-tag.luck-used { background: #fde68a; color: #92400e; }

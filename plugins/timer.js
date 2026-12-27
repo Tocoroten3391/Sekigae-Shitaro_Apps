@@ -115,7 +115,7 @@ function toggleSilentTestMode() {
     if (!tog) return;
     isSilentTestMode = tog.checked;
     localStorage.setItem("silent_test_mode", isSilentTestMode);
-    showToast(isSilentTestMode ? "🤫 完全サイレントモードをONにしました。" : "サイレントモードを解除しました。", "success");
+    showToast(isSilentTestMode ? "完全サイレントモードをONにしました。" : "サイレントモードを解除しました。", "success");
     if (!isStopwatchMode && timerMilliseconds < 0) {
         updateTimerDisplay();
     }
@@ -163,7 +163,7 @@ function openTimerBtnModal(type) {
     currentEditingBtnType = type;
     const title = $id("timerBtnModalTitle");
     if (title) {
-        title.textContent = type === "preset" ? "🕒 クイック・プリセット設定" : "✏️ 手動追加ボタン設定";
+        setIco(title, type === "preset" ? "clock" : "edit", type === "preset" ? "クイック・プリセット設定" : "手動追加ボタン設定");
     }
     renderTimerBtnModalList();
     document.body.style.overflow = "hidden";
@@ -235,16 +235,16 @@ function updateClock() {
 
     const { dateStr, timeStr } = getClockParts(new Date());
 
-    if (clockEl) clockEl.innerHTML = `🕒 ${dateStr} ${timeStr}`; 
+    if (clockEl) clockEl.innerHTML = `${ico("clock")} ${dateStr} ${timeStr}`; 
     if (giantClockEl) {
         const clockOnly = !!$id("giantTimeOverlay") && $id("giantTimeOverlay").classList.contains("clock-only");
         giantClockEl.style.marginTop = clockOnly ? "0" : "-5vh"; 
         if (clockOnly) {
-            giantClockEl.innerHTML = `<span style="font-size: 0.4em; opacity: 0.9;">${dateStr}</span><br>🕒 ${timeStr}`;
+            giantClockEl.innerHTML = `<span style="font-size: 0.4em; opacity: 0.9;">${dateStr}</span><br>${ico("clock")} ${timeStr}`;
         } else if (timerMilliseconds > 0 || isStopwatchMode) {
-            giantClockEl.innerHTML = `🕒 ${timeStr}`;
+            giantClockEl.innerHTML = `${ico("clock")} ${timeStr}`;
         } else {
-            giantClockEl.innerHTML = `<span style="font-size: 0.45em; opacity: 0.9;">${dateStr}</span><br>🕒 ${timeStr}`;
+            giantClockEl.innerHTML = `<span style="font-size: 0.45em; opacity: 0.9;">${dateStr}</span><br>${ico("clock")} ${timeStr}`;
         }
     }
 
@@ -711,7 +711,7 @@ function setTimerToClockTime(inputId) {
 
     const eh = String(target.getHours()).padStart(2, '0');
     const em = String(target.getMinutes()).padStart(2, '0');
-    showToast(`⏰ ${eh}:${em}:00 に鳴るようにセットしました。`, "success");
+    showToast(`${eh}:${em}:00 に鳴るようにセットしました。`, "success");
 }
 let tickRenderAt = 0, tickRenderSec = NaN;     // 最後に画面を書きかえた時刻と、その時の秒
 function toggleTimer() {
@@ -858,7 +858,7 @@ function switchTimerMode() {
     
     if (isStopwatchMode) {
         if(switchBtn) { 
-            switchBtn.innerHTML = "⏳ タイマーに切替"; 
+            switchBtn.innerHTML = "タイマーに切替"; 
             switchBtn.style.color = "#d97706"; 
             switchBtn.style.borderColor = "#fde68a"; 
             switchBtn.style.background = "#fffbeb"; 
@@ -881,14 +881,14 @@ function switchTimerMode() {
     updateClock(); 
 }
 function updateTimerStartBtns() {
-    const text = isTimerRunning ? "⏸ 一時停止" : "スタート";
+    const text = isTimerRunning ? "一時停止" : "スタート";
     const btnSmall = $id("timerStartBtn");
     const btnGiant = $id("giantTimerStartBtn");
     const btnCompact = $id("compactTimerStartBtn");
     
     if (btnSmall) btnSmall.innerHTML = text;
     if (btnGiant) btnGiant.innerHTML = text;
-    if (btnCompact) btnCompact.innerHTML = isTimerRunning ? "⏸" : "▶";
+    if (btnCompact) setIco(btnCompact, isTimerRunning ? "pause" : "play");
 }
 function recordLap() {
     if (!isStopwatchMode || !isTimerRunning) return;
@@ -1014,11 +1014,11 @@ function updateTimerDisplay(fromTick) {
     }
     
     const icon = $id("timerIcon");
-    if (icon) tdPut("icon", isStopwatchMode, v => { icon.textContent = v ? "⏱️" : "⏳"; });
+    if (icon) tdPut("icon", isStopwatchMode, v => { setIco(icon, v ? "stopwatch" : "hourglass"); });
 
     const phaseEl = $id("giantPhaseLabel");
     if (phaseEl) { 
-        const phaseText = currentPhaseLabel ? (stepRun ? `▶ ${currentPhaseLabel} ◀　${stepRun.total - routineQueue.length}/${stepRun.total}` : `▶ ${currentPhaseLabel} ◀`) : "";
+        const phaseText = currentPhaseLabel ? (stepRun ? `【${currentPhaseLabel}】　${stepRun.total - routineQueue.length}/${stepRun.total}` : `【${currentPhaseLabel}】`) : "";
         tdPut("phase", phaseText, v => { 
             phaseEl.textContent = v; 
             phaseEl.style.display = v ? "block" : "none"; 
@@ -1064,12 +1064,12 @@ function updateTimerDisplay(fromTick) {
         const end = new Date(Date.now() + timerMilliseconds);
         const eh = String(end.getHours()).padStart(2, '0');
         const em = String(end.getMinutes()).padStart(2, '0');
-        endText = `🏁 ${eh}:${em} 終了予定`;
+        endText = `${eh}:${em} 終了予定`;
     }
     tdPut("endText", endText, v => {
         [giantEndEl, compactEndEl].forEach(el => {
             if (!el) return;
-            if (v) { el.innerText = v; el.style.display = "block"; }
+            if (v) { setIco(el, "flag", v); el.style.display = "block"; }
             else el.style.display = "none";
         });
     });
@@ -1079,7 +1079,7 @@ function updateTimerDisplay(fromTick) {
 SekigaeApp.registerPlugin({
     id: "timer",
     name: "タイマーとアラーム",
-    version: "1.3",
+    version: "1.4",
     description: "タイマー、ストップウォッチ、ステップタイマー、アラームを使えます。",
     stubs: ["applyTimerVisualSettings", "handleCustomTimeSet", "loadStepSets", "renderTimerButtons", "setTimerToClockTime", "updateAlarmSettings", "updateClock", "updateTimerDisplay", "updateWarningPct"]
 });

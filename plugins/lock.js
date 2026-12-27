@@ -175,7 +175,7 @@ function applyLockState() {
     syncSeatToolsRow();
     const btn = $id("btnLock");
     if (btn) {
-        btn.textContent = appLocked ? "🔓 ロック解除" : "ロック";
+        btn.textContent = appLocked ? "ロック解除" : "ロック";
         btn.classList.toggle("is-locked", appLocked);
         btn.title = appLocked ? "暗証番号を入れて、ロックを解除します" : "イタズラ防止のため、操作をロックします";
     }
@@ -190,7 +190,7 @@ function closeAllPanelsForLock() {
     if (cfg && cfg.classList.contains("open")) {
         cfg.classList.remove("open");
         const b = $id("configMenuBtn");
-        if (b) { b.textContent = "⚙️ 設定"; b.classList.remove("is-open"); }
+        if (b) { b.textContent = "設定"; b.classList.remove("is-open"); }
     }
     // 開いているダイアログは、ロック中はCSSで隠れる（解除すると元に戻る）。「復元しますか」などの確認も、ロック中は操作できない。
 }
@@ -247,19 +247,19 @@ function openLockModal(mode) {
     if (mode === "recover") {
         if (title) title.textContent = "暗証番号を忘れた時";
         if (desc) desc.textContent = "復旧コードと、新しい暗証番号を入れてください。";
-        if (ok) ok.textContent = "🔓 解除して、番号を決め直す";
+        if (ok) setIco(ok, "unlock", "解除して、番号を決め直す");
     } else if (mode === "unlock") {
         if (title) title.textContent = "ロックを解除";
         if (desc) desc.textContent = "暗証番号を入れてください。";
-        if (ok) ok.textContent = "🔓 解除する";
+        if (ok) setIco(ok, "unlock", "解除する");
     } else if (mode === "setup") {
         if (title) title.textContent = "ロックの暗証番号を決める";
         if (desc) desc.textContent = "はじめに解除用の暗証番号を決めてください。4〜8桁の数字にしてください。忘れないようにしてください。";
-        if (ok) ok.textContent = "🔒 設定してロックする";
+        if (ok) setIco(ok, "lock", "設定してロックする");
     } else {
         if (title) title.textContent = "ロックの設定";
         if (desc) desc.textContent = hasLockPin() ? "暗証番号を変えない場合は、新しい暗証番号は空のままにしてください。" : "暗証番号を決めてください。4〜8桁の数字にしてください。";
-        if (ok) ok.textContent = "💾 保存する";
+        if (ok) setIco(ok, "save", "保存する");
     }
     const err = $id("lockModalError"); if (err) err.textContent = "";
     const overlay = $id("lockModalOverlay");
@@ -406,7 +406,7 @@ function initLock() {
 SekigaeApp.registerPlugin({
     id: "lock",
     name: "ロック",
-    version: "1.1",
+    version: "1.2",
     required: true,
     description: "暗証番号を入れるまで席替えや設定の変更ができなくなります。暗証番号を忘れた時は、復旧コードで解除できます。"
 });

@@ -102,8 +102,8 @@ function renderNearList() {
     }
     body.innerHTML = nearPairs.map((p, i) => `
         <div class="history-row">
-            <span>${escapeStatsHtml(p.a)} ↔ ${escapeStatsHtml(p.b)}</span>
-            <button onclick="removeNearPair(${i})" class="btn-delete-mini btn-rounded-box btn-compact" style="width: auto; padding: 5px 12px; font-size: 12px; margin: 0;">🔓 解除</button>
+            <span>${escapeStatsHtml(p.a)} ⇔ ${escapeStatsHtml(p.b)}</span>
+            <button onclick="removeNearPair(${i})" class="btn-delete-mini btn-rounded-box btn-compact" style="width: auto; padding: 5px 12px; font-size: 12px; margin: 0;"><span class="pico" data-pico="unlock" aria-hidden="true"></span> 解除</button>
         </div>
     `).join("");
 }
@@ -456,8 +456,8 @@ function renderSeparationList() {
     }
     body.innerHTML = separationPairs.map((p, i) => `
         <div class="history-row">
-            <span>${p.a} ↔ ${p.b}</span>
-            <button onclick="removeSeparationPair(${i})" class="btn-delete-mini btn-rounded-box btn-compact" style="width: auto; padding: 5px 12px; font-size: 12px; margin: 0;">🔓 解除</button>
+            <span>${p.a} ⇔ ${p.b}</span>
+            <button onclick="removeSeparationPair(${i})" class="btn-delete-mini btn-rounded-box btn-compact" style="width: auto; padding: 5px 12px; font-size: 12px; margin: 0;"><span class="pico" data-pico="unlock" aria-hidden="true"></span> 解除</button>
         </div>
     `).join("");
 }

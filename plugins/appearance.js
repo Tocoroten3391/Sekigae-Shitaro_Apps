@@ -319,9 +319,9 @@ function toggleFullScreen() {
 document.addEventListener('fullscreenchange', () => {
     const btn = $id("btnFullscreen");
     const tbtn = $id("btnTopFullscreen");
-    if (tbtn) tbtn.textContent = document.fullscreenElement ? "✖ 全画面表示を終える" : "全画面表示";
+    if (tbtn) tbtn.textContent = document.fullscreenElement ? "全画面表示を終える" : "全画面表示";
     if (document.fullscreenElement) {
-        if (btn) btn.innerHTML = "✖ 全画面表示を終える";
+        if (btn) btn.innerHTML = "全画面表示を終える";
         showToast("全画面モードになりました。", "success");
     } else {
         if (btn) btn.innerHTML = "全画面表示";
@@ -331,55 +331,6 @@ document.addEventListener('fullscreenchange', () => {
 // ==========================================
 // アラーム・サウンド関連
 // ==========================================
-
-const EMOJI_LEAD_RE = /^(\s*)((?:\p{Extended_Pictographic}(?:\uFE0F|\u200D|\p{Emoji_Modifier})*)+)(\s*)(?=\S)/u;
-
-const EMOJI_A11Y_SEL = "button, h3, h4, label, summary, .switch-label, .timer-section-label, .adv-title, .pop-item, option, optgroup";
-
-function stripLeadingEmoji(text) { return String(text || "").replace(EMOJI_LEAD_RE, "").trim(); }
-
-function wrapEmojiIn(el) {
-    if (el.closest && el.closest("#classroom, .emo")) return;
-    if (el.tagName === "OPTION") { const t = stripLeadingEmoji(el.textContent); if (t && t !== el.textContent.trim()) el.setAttribute("aria-label", t); else el.removeAttribute("aria-label"); return; }
-    if (el.tagName === "OPTGROUP") { const t = stripLeadingEmoji(el.label); if (t && t !== el.label.trim()) el.setAttribute("aria-label", t); return; }
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => (!n.nodeValue.trim() || (n.parentElement && n.parentElement.closest(".emo, script, style"))) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
-    const node = walker.nextNode();
-    if (!node) return;
-    const m = EMOJI_LEAD_RE.exec(node.nodeValue);
-    if (!m) return;
-    const span = document.createElement("span");
-    span.className = "emo";
-    span.setAttribute("aria-hidden", "true");
-    span.textContent = m[2] + m[3]; // 絵文字のあとの空白も、この中に入れる（ボタンの中でも間があく）
-    const rest = node.nodeValue.slice(m[0].length);
-    node.nodeValue = m[1] + "";
-    node.parentNode.insertBefore(span, node.nextSibling);
-    node.parentNode.insertBefore(document.createTextNode(rest), span.nextSibling);
-}
-
-function wrapEmojiTree(root) {
-    if (!root || root.nodeType !== 1) return;
-    if (root.matches && root.matches(EMOJI_A11Y_SEL)) wrapEmojiIn(root);
-    root.querySelectorAll(EMOJI_A11Y_SEL).forEach(wrapEmojiIn);
-}
-
-function setupEmojiA11y() {
-    if (window.__emojiA11yOn) return;
-    window.__emojiA11yOn = true;
-    const pending = new Set();
-    let scheduled = false;
-    const flush = () => { scheduled = false; const list = Array.from(pending); pending.clear(); list.forEach(n => { if (n.isConnected) wrapEmojiTree(n); }); };
-    const queue = n => {
-        const el = n.nodeType === 1 ? n : n.parentElement;
-        if (!el || (el.closest && el.closest(".emo, #classroom"))) return;
-        const host = el.closest ? (el.closest(EMOJI_A11Y_SEL) || el) : el;
-        pending.add(host);
-        if (!scheduled) { scheduled = true; requestAnimationFrame(flush); }
-    };
-    new MutationObserver(muts => { muts.forEach(m => { if (m.type === "characterData") queue(m.target); else { queue(m.target); m.addedNodes.forEach(queue); } }); })
-        .observe(document.body, { childList: true, characterData: true, subtree: true });
-    wrapEmojiTree(document.body);
-}
 
 // ---- 本体への登録（必須：オン・オフの切り替えはできません） ----
 SekigaeApp.registerPlugin({

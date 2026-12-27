@@ -282,7 +282,7 @@ function toggleConfigMenu() {
         btn.textContent = "✕ 閉じる"; 
         btn.classList.add("is-open"); 
     } else { 
-        btn.textContent = "⚙️ 設定"; 
+        btn.textContent = "設定"; 
         btn.classList.remove("is-open"); 
     } 
 }

@@ -9,7 +9,7 @@ const PT_TEMPLATES = {
     elem: { name: "小学校の例（45分）", rows: [["08:45", "09:30", "1時間目"], ["09:35", "10:20", "2時間目"], ["10:40", "11:25", "3時間目"], ["11:30", "12:15", "4時間目"], ["12:15", "13:00", "給食"], ["13:25", "14:10", "5時間目"], ["14:15", "15:00", "6時間目"]] },
     junior: { name: "中学校の例（50分）", rows: [["08:50", "09:40", "1時間目"], ["09:50", "10:40", "2時間目"], ["10:50", "11:40", "3時間目"], ["11:50", "12:40", "4時間目"], ["12:40", "13:25", "昼食"], ["13:35", "14:25", "5時間目"], ["14:35", "15:25", "6時間目"]] }
 };
-const PT_SOUNDS = { school: "🏫 学校のチャイム", ding: "🔔 ピンポン", bell: "🛎️ ベル", none: "鳴らさない" };
+const PT_SOUNDS = { school: "学校のチャイム", ding: "ピンポン", bell: "ベル", none: "鳴らさない" };
 
 let ptData = null;       // 保存してある内容
 let ptEdit = null;       // 編集中の時間割（保存するまではここだけが変わります）
@@ -103,10 +103,10 @@ function ptPlay(sound, isPre) {
 function ptFire(ev) {
     if (ev.kind === "pre") {
         ptPlay("ding", true);
-        showToast("🔔 予鈴です。まもなく「" + ev.name + "」です。", "info");
+        showToast("予鈴です。まもなく「" + ev.name + "」です。", "info");
     } else if (ev.kind === "start") {
         ptPlay(ptData.startSound, false);
-        showToast("🔔 「" + ev.name + "」の時間です。", "success");
+        showToast("「" + ev.name + "」の時間です。", "success");
         if (ptData.autoTimer && ev.dur > 0 && typeof setTimerTime === "function" && typeof toggleTimer === "function" && SekigaeApp.isEnabled("timer") && !isStopwatchMode) {
             try {
                 if (typeof clearStepRun === "function") clearStepRun();
@@ -116,7 +116,7 @@ function ptFire(ev) {
         }
     } else {
         ptPlay(ptData.endSound, false);
-        showToast("🔔 「" + ev.name + "」の終わりの時間です。", "success");
+        showToast("「" + ev.name + "」の終わりの時間です。", "success");
     }
 }
 
@@ -142,19 +142,19 @@ function ptTick() {
 // 画面の隅に、いまの授業と残り時間を出します
 function ptChipContent(nowSec, events, muted) {
     if (!ptData.on) return "";
-    if (ptData.offDate === ptDateKey(new Date())) return "🔕 今日は、チャイムを鳴らしません";
+    if (ptData.offDate === ptDateKey(new Date())) return "今日は、チャイムを鳴らしません";
     const set = ptSetFor(new Date().getDay());
     if (!set || !set.rows.length) return "";
     const rows = set.rows.map(r => ({ s: ptSec(r.s), e: ptSec(r.e), n: r.n || "授業" })).filter(r => r.s >= 0).sort((a, b) => a.s - b.s);
     const cur = rows.find(r => r.e > r.s && nowSec >= r.s && nowSec < r.e);
     if (cur) {
         const left = cur.e - nowSec, m = Math.floor(left / 60);
-        return "🔔 " + cur.n + "　あと" + (m >= 1 ? m + "分" : left + "秒");
+        return "" + cur.n + "　あと" + (m >= 1 ? m + "分" : left + "秒");
     }
     const next = rows.find(r => r.s > nowSec);
     if (next) {
         const gap = Math.ceil((next.s - nowSec) / 60);
-        return "🔔 次は " + next.n + "　" + ptFmtSec(next.s) + "（あと" + gap + "分）";
+        return "次は " + next.n + "　" + ptFmtSec(next.s) + "（あと" + gap + "分）";
     }
     return "";
 }
@@ -332,7 +332,7 @@ body.nomination-active .pt-chip, body.app-locked .pt-chip { display: none; }
 const PT_HTML = `
 <div id="ptModalOverlay" class="modal-overlay" style="display: none;">
     <div class="modal-content" style="max-width: 620px; width: 95%; max-height: 92vh; overflow-y: auto;">
-        <h4 style="color: #0891b2;">🔔 プログラムタイマー <span data-pttip="曜日ごとの時間割を登録しておくと、決めた時刻に自動でチャイムが鳴ります。始まる少し前の予鈴、始まりと終わりのチャイムが使えます。画面の隅には今の授業と残り時間が出ます。ブラウザの決まりでこのページを開いてから、画面を一度タップしないと、音が鳴りません。同じ曜日が複数の時間割に入っている時は、一覧で上にあるものを使います。"></span></h4>
+        <h4 style="color: #0891b2;"><span class="pico" data-pico="bell" aria-hidden="true"></span> プログラムタイマー <span data-pttip="曜日ごとの時間割を登録しておくと、決めた時刻に自動でチャイムが鳴ります。始まる少し前の予鈴、始まりと終わりのチャイムが使えます。画面の隅には今の授業と残り時間が出ます。ブラウザの決まりでこのページを開いてから、画面を一度タップしないと、音が鳴りません。同じ曜日が複数の時間割に入っている時は、一覧で上にあるものを使います。"></span></h4>
         <div class="switch-container">
             <label class="switch"><input type="checkbox" id="ptOnToggle" onchange="ptSettingChanged()"><span class="slider"></span></label>
             <span class="switch-label">決めた時刻に自動でチャイムを鳴らす</span>
@@ -343,8 +343,8 @@ const PT_HTML = `
         </div>
         <div class="pt-sound-row">
             <div><label for="ptPreSelect">予鈴</label><select id="ptPreSelect" onchange="ptSettingChanged()"><option value="0">鳴らさない</option><option value="1">1分前</option><option value="3">3分前</option><option value="5">5分前</option></select></div>
-            <div><label for="ptStartSound">始まりの音</label><select id="ptStartSound" onchange="ptSettingChanged()"><option value="school">🏫 学校のチャイム</option><option value="ding">🔔 ピンポン</option><option value="bell">🛎️ ベル</option><option value="none">鳴らさない</option></select></div>
-            <div><label for="ptEndSound">終わりの音</label><select id="ptEndSound" onchange="ptSettingChanged()"><option value="school">🏫 学校のチャイム</option><option value="ding">🔔 ピンポン</option><option value="bell">🛎️ ベル</option><option value="none">鳴らさない</option></select></div>
+            <div><label for="ptStartSound">始まりの音</label><select id="ptStartSound" onchange="ptSettingChanged()"><option value="school" data-ico="school">学校のチャイム</option><option value="ding" data-ico="bell">ピンポン</option><option value="bell" data-ico="sbell">ベル</option><option value="none">鳴らさない</option></select></div>
+            <div><label for="ptEndSound">終わりの音</label><select id="ptEndSound" onchange="ptSettingChanged()"><option value="school" data-ico="school">学校のチャイム</option><option value="ding" data-ico="bell">ピンポン</option><option value="bell" data-ico="sbell">ベル</option><option value="none">鳴らさない</option></select></div>
         </div>
         <div class="modal-btn-row" style="justify-content: flex-start; margin: 0 0 8px;">
             <button type="button" class="btn-secondary" onclick="ptTest('pre')">予鈴を聞く</button>
@@ -369,8 +369,8 @@ const PT_HTML = `
         <label class="input-label">時間（始まり〜終わり）：</label>
         <div id="ptRows" class="pt-rows"></div>
         <div class="modal-btn-row" style="justify-content: flex-start; margin: 8px 0 0;">
-            <button type="button" class="btn-secondary btn-rounded-box" onclick="ptAddRow()">➕ 時間を足す</button>
-            <select id="ptTemplateSelect" onchange="ptApplyTemplate()" aria-label="例から作る" style="flex: 1; min-width: 160px;"><option value="">📋 例から作る</option><option value="elem">小学校の例（45分）</option><option value="junior">中学校の例（50分）</option></select>
+            <button type="button" class="btn-secondary btn-rounded-box" onclick="ptAddRow()"><span class="pico" data-pico="plus" aria-hidden="true"></span> 時間を足す</button>
+            <select id="ptTemplateSelect" onchange="ptApplyTemplate()" aria-label="例から作る" style="flex: 1; min-width: 160px;"><option value="" data-ico="clipboard">例から作る</option><option value="elem">小学校の例（45分）</option><option value="junior">中学校の例（50分）</option></select>
         </div>
         <label class="input-label" style="margin-top: 12px;">今日の予定：</label>
         <div id="ptToday" class="pt-today"></div>

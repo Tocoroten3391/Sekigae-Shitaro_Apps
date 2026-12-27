@@ -271,7 +271,7 @@ const FAIR_CSS = `
 const FAIR_HTML = `
 <div id="fairModalOverlay" class="modal-overlay" style="display: none;">
     <div class="modal-content" style="max-width: 760px; width: 96%; max-height: 92vh; overflow-y: auto;">
-        <h4 style="color: #b45309;">📊 席の公平性レポート <span data-fairtip="席替えの記録から、前列・後列・窓側・廊下側・角・教卓の前に、何回座ったかを生徒ごとに数えます。窓の位置は座席表で窓がある側の端の列を選びます。「好まれやすい席」が続いた人は次の席替えでその席を避けます。「いやがられやすい席」が続いた人はその席を避けて、好まれやすい席になりやすくなります。名簿で席を決めている生徒は、動かしません。他の条件（離す・近くに置く・前と同じ席を避ける・運の貯金）が、いつも先です。"></span></h4>
+        <h4 style="color: #b45309;"><span class="pico" data-pico="barchart" aria-hidden="true"></span> 席の公平性レポート <span data-fairtip="席替えの記録から、前列・後列・窓側・廊下側・角・教卓の前に、何回座ったかを生徒ごとに数えます。窓の位置は座席表で窓がある側の端の列を選びます。「好まれやすい席」が続いた人は次の席替えでその席を避けます。「いやがられやすい席」が続いた人はその席を避けて、好まれやすい席になりやすくなります。名簿で席を決めている生徒は、動かしません。他の条件（離す・近くに置く・前と同じ席を避ける・運の貯金）が、いつも先です。"></span></h4>
         <div class="layout-grid-fields" style="margin: 6px 0 10px;">
             <div><label for="fairWinSelect">窓の位置</label>
                 <select id="fairWinSelect" onchange="fairSettingChanged()"><option value="none">指定しない</option><option value="left">座席表の左端の列</option><option value="right">座席表の右端の列</option></select></div>
@@ -290,8 +290,8 @@ const FAIR_HTML = `
         <p id="fairInfo" class="config-note" style="margin: 10px 0 6px;"></p>
         <div id="fairBody"></div>
         <div class="modal-btn-row">
-            <button type="button" id="fairCopyBtn" onclick="fairCopy()" class="btn-secondary">📋 表をコピー</button>
-            <button type="button" id="fairPrintBtn" onclick="fairPrint()" class="btn-secondary">🖨️ 印刷</button>
+            <button type="button" id="fairCopyBtn" onclick="fairCopy()" class="btn-secondary"><span class="pico" data-pico="clipboard" aria-hidden="true"></span> 表をコピー</button>
+            <button type="button" id="fairPrintBtn" onclick="fairPrint()" class="btn-secondary"><span class="pico" data-pico="printer" aria-hidden="true"></span> 印刷</button>
             <button type="button" onclick="closeFairness()" class="btn-secondary">閉じる</button>
         </div>
     </div>

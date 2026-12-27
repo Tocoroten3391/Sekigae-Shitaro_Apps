@@ -87,7 +87,7 @@ function renderTimeline() {
             }
             return '<div class="timeline-cell is-blank"></div>';
         }).join("");
-        return `<div class="timeline-item"><div class="timeline-head"><strong>${head}</strong><span>${getTermInfoFor(e.at).name}・${e.cols}列×${Math.ceil(e.n.length / e.cols)}行・${count}人</span></div><div class="timeline-grid" style="grid-template-columns: repeat(${e.cols}, minmax(0, 1fr));">${cells}</div><div class="timeline-actions"><button type="button" class="btn-secondary btn-compact" onclick="restoreTimelineLayout('${e.id}')">↩️ この席に戻す</button><button type="button" class="btn-delete-mini btn-compact" onclick="deleteTimelineEntry('${e.id}')">🗑️ 削除</button></div></div>`;
+        return `<div class="timeline-item"><div class="timeline-head"><strong>${head}</strong><span>${getTermInfoFor(e.at).name}・${e.cols}列×${Math.ceil(e.n.length / e.cols)}行・${count}人</span></div><div class="timeline-grid" style="grid-template-columns: repeat(${e.cols}, minmax(0, 1fr));">${cells}</div><div class="timeline-actions"><button type="button" class="btn-secondary btn-compact" onclick="restoreTimelineLayout('${e.id}')"><span class="pico" data-pico="undo" aria-hidden="true"></span> この席に戻す</button><button type="button" class="btn-delete-mini btn-compact" onclick="deleteTimelineEntry('${e.id}')"><span class="pico" data-pico="trash" aria-hidden="true"></span> 削除</button></div></div>`;
     }).join("");
 }
 function restoreTimelineLayout(id) {

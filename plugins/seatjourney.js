@@ -176,11 +176,11 @@ function playSeatJourney() {
 const SJ_HTML = `
 <div id="sjOverlay" class="sj-overlay" onclick="if(event.target===this)closeSeatJourney()">
     <div class="sj-box">
-        <div class="sj-head"><h3>🗺️ 座席の旅</h3><button type="button" class="sj-x" onclick="closeSeatJourney()">とじる</button></div>
+        <div class="sj-head"><h3><span class="pico" data-pico="map" aria-hidden="true"></span> 座席の旅</h3><button type="button" class="sj-x" onclick="closeSeatJourney()">とじる</button></div>
         <div class="sj-row">
             <select id="sjStudent" onchange="renderSeatJourney()"></select>
             <select id="sjWindow" onchange="renderSeatJourney()"><option value="10">直近10回</option><option value="all">全て</option></select>
-            <button type="button" class="sj-play" id="sjPlay" onclick="playSeatJourney()">▶ 旅をたどる</button>
+            <button type="button" class="sj-play" id="sjPlay" onclick="playSeatJourney()"><span class="pico" data-pico="play" aria-hidden="true"></span> 旅をたどる</button>
         </div>
         <div id="sjBody"></div>
         <div class="sj-stats" id="sjStats"></div>

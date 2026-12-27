@@ -60,7 +60,7 @@ function skpBuild() {
     d.setAttribute("aria-label", "数字のキー");
     const key = (k, label, cls, aria) => `<button type="button" data-skp-key="${k}"${/^\d$/.test(k) ? ` data-skp-slot="${k}"` : ""} class="${cls || ""}"${aria ? ` aria-label="${aria}"` : ""}>${label}</button>`;
     d.innerHTML = `<div class="skp-head"><span class="skp-title" id="skpTitle"></span><span class="skp-value" id="skpValue" aria-live="polite"></span>` +
-        key("shuf", "🔀", "skp-side skp-shuf", "数字の並びを入れ替える") + key("side", "⇄", "skp-side", "左右に動かす") + `</div><div class="skp-grid">` +
+        key("shuf", ico("shuffle"), "skp-side skp-shuf", "数字の並びを入れ替える") + key("side", "⇄", "skp-side", "左右に動かす") + `</div><div class="skp-grid">` +
         ["7", "8", "9"].map(n => key(n, n)).join("") + key("bs", "⌫", "skp-fn", "一つ消す") +
         ["4", "5", "6"].map(n => key(n, n)).join("") + key("clear", "クリア", "skp-fn", "全部消す") +
         ["1", "2", "3"].map(n => key(n, n)).join("") + key("ok", "決定", "skp-ok", "決定") +

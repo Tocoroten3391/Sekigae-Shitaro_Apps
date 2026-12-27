@@ -147,7 +147,7 @@ function openCacheRestoreModal() {
     } else {
         body.innerHTML = list.map((e, i) => ({ e, i })).reverse().map(({ e, i }) => {
             const same = JSON.stringify(e.state) === nowJson;
-            return `<div class="cache-restore-item"><div class="cache-restore-info"><span>${formatWorkTime(e.at)}${same ? "　現在と同じ" : ""}</span><div>${esc(e.text || "座席表を編集")}</div></div><button type="button" class="btn-secondary btn-compact" ${same ? "disabled" : ""} onclick="restoreFromCacheEntry(${i})">↩️ この状態に戻す</button></div>`;
+            return `<div class="cache-restore-item"><div class="cache-restore-info"><span>${formatWorkTime(e.at)}${same ? "　現在と同じ" : ""}</span><div>${esc(e.text || "座席表を編集")}</div></div><button type="button" class="btn-secondary btn-compact" ${same ? "disabled" : ""} onclick="restoreFromCacheEntry(${i})"><span class="pico" data-pico="undo" aria-hidden="true"></span> この状態に戻す</button></div>`;
         }).join("");
     }
     overlay.style.display = "flex";

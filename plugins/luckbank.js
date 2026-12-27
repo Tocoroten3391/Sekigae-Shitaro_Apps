@@ -167,8 +167,8 @@ function renderLuckModal() {
     } else {
         body.innerHTML = keys.map(k => {
             const o = bal[k];
-            const tag = o.bal >= th ? `<span class="luck-tag luck-save">🍀 貯金 ${o.bal}</span>` : (o.bal <= -(th + 1) ? `<span class="luck-tag luck-used">使い切り</span>` : `<span class="luck-tag">普通</span>`);
-            const bar = "🟦".repeat(Math.min(o.f, 10)) + "🟥".repeat(Math.min(o.b, 10));
+            const tag = o.bal >= th ? `<span class="luck-tag luck-save"><span class="pico" data-pico="star" aria-hidden="true"></span> 貯金 ${o.bal}</span>` : (o.bal <= -(th + 1) ? `<span class="luck-tag luck-used">使い切り</span>` : `<span class="luck-tag">普通</span>`);
+            const bar = '<i class="lb-f"></i>'.repeat(Math.min(o.f, 10)) + '<i class="lb-b"></i>'.repeat(Math.min(o.b, 10));
             return `<div class="luck-row"><span class="luck-name">${luckEsc(luckNameOf(k))}</span><span class="luck-count">前 ${o.f}・中 ${o.m}・後ろ ${o.b}</span><span class="luck-bar">${bar}</span>${tag}</div>`;
         }).join("");
     }
@@ -193,7 +193,7 @@ function luckClearAll() {
 const LUCK_HTML = `
 <div id="luckModalOverlay" class="modal-overlay" style="display: none;">
     <div class="modal-content" style="max-width: 560px; width: 95%;">
-        <h4 style="color: #16a34a;">🍀 運の貯金</h4>
+        <h4 style="color: #16a34a;"><span class="pico" data-pico="star" aria-hidden="true"></span> 運の貯金</h4>
         <p class="config-note" data-keep="1" style="margin: -6px 0 10px;">後ろの席が続いた生徒には、運が貯まっていきます。席替えでその生徒を後ろの席にしにくくします。<span data-lbtip="座席表を前（黒板側）・中・後ろの3つに分けて、席替えのたびに誰がどこに座ったかを覚えます。貯金は後ろに座った回数から、前に座った回数を引いた数です。貯金がしきい値以上の生徒は、後ろの席を避け、さらに2回分多い生徒は、前の席を優先します。前が続いた生徒は前の席を避けます。名簿で席を決めている生徒は、動かしません。他の条件（離す・近くに置く・前と同じ席を避ける）が、いつも先です。"></span></p>
         <div class="switch-container">
             <label class="switch"><input type="checkbox" id="luckUseToggle" onchange="luckSaveSettings()"><span class="slider"></span></label>
@@ -208,8 +208,8 @@ const LUCK_HTML = `
         <p id="luckInfo" class="config-note" style="margin: 0 0 8px;"></p>
         <div id="luckList" class="luck-list"></div>
         <div class="modal-btn-row">
-            <button id="luckUndoBtn" onclick="luckUndoLast()" class="btn-secondary">↩️ 最後の記録を取り消す</button>
-            <button id="luckClearBtn" onclick="luckClearAll()" class="btn-delete">🗑️ 全て消す</button>
+            <button id="luckUndoBtn" onclick="luckUndoLast()" class="btn-secondary"><span class="pico" data-pico="undo" aria-hidden="true"></span> 最後の記録を取り消す</button>
+            <button id="luckClearBtn" onclick="luckClearAll()" class="btn-delete"><span class="pico" data-pico="trash" aria-hidden="true"></span> 全て消す</button>
             <button onclick="closeLuckModal()" class="btn-secondary">閉じる</button>
         </div>
     </div>
@@ -219,7 +219,7 @@ const LUCK_HTML = `
 SekigaeApp.registerPlugin({
     id: "luckbank",
     name: "運の貯金",
-    version: "1.0",
+    version: "1.1",
     description: "前の席・後ろの席に座った回数を、生徒ごとに覚えます。後ろの席が続いた生徒は、次の席替えで後ろの席になりにくくなります。",
     backupKeys: [LUCK_KEY, LUCK_USE_KEY, LUCK_WINDOW_KEY, LUCK_TH_KEY],
     searchWords: "運 貯金 運の貯金 公平 後ろの席 前の席 ふこうへい 不公平",

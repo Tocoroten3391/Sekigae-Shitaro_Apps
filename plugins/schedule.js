@@ -118,7 +118,7 @@ function schedShowBanner(text, due) {
     b.setAttribute("data-plugin", "schedule");
     const msg = document.createElement("div");
     msg.className = "sched-banner-text";
-    msg.textContent = "📅 " + text;
+    setIco(msg, "calendar", text);
     b.appendChild(msg);
     const row = document.createElement("div");
     row.className = "sched-banner-btns";
@@ -219,7 +219,7 @@ SekigaeApp.registerPlugin({
         const opts = SCHED_REPEATS.map(r => '<option value="' + r.v + '">' + r.label + '</option>').join("");
         app.insertInto("settings-rules",
             '<div class="sched-box" data-plugin="schedule">' +
-            '<div class="sched-head">📅 席替えの予約<span id="schedInfoSlot"></span></div>' +
+            '<div class="sched-head"><span class="pico" data-pico="calendar" aria-hidden="true"></span> 席替えの予約<span id="schedInfoSlot"></span></div>' +
             '<div class="sched-row"><label for="schedDate" class="switch-label">次の席替え日</label><input type="date" id="schedDate" onchange="schedOnChange()"></div>' +
             '<div class="sched-row"><label for="schedRepeat" class="switch-label">くりかえし</label><select id="schedRepeat" onchange="schedOnChange()">' + opts + '</select></div>' +
             '<div class="sched-row"><span class="switch-label">起動した時に知らせる</span><label class="switch"><input type="checkbox" id="schedNotify" checked onchange="schedOnChange()"><span class="slider"></span></label></div>' +

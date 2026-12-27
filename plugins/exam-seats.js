@@ -200,7 +200,7 @@ const EXAM_CSS = `
 function examModalHtml() {
     return `<div id="examOverlay" class="modal-overlay" style="display: none;">
   <div class="modal-content">
-    <h4>📝 テスト用の座席</h4>
+    <h4><span class="pico" data-pico="edit" aria-hidden="true"></span> テスト用の座席</h4>
     <div id="examBody"></div>
     <div class="modal-btn-row"><button type="button" data-exam="close">閉じる</button></div>
   </div>

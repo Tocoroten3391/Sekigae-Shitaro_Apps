@@ -36,7 +36,7 @@
     <button onclick="exitNominationMode()" class="btn-exit-blackboard" id="btnExitNomination" style="background: #3a3a3c; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">✕ 授業モードに戻る</button>
 
     <div id="toastContainer"></div>
-    <button onclick="toggleConfigMenu()" class="btn-config-toggle" id="configMenuBtn">⚙️ 設定</button>
+    <button onclick="toggleConfigMenu()" class="btn-config-toggle" id="configMenuBtn">設定</button>
 
     <div id="topBarContainer">
         <h1 class="app-title" id="appTitle"><span class="app-title-text" id="appTitleText">席替えし太郎</span></h1>
@@ -45,7 +45,7 @@
         
         <div id="smartTimerBox">
             <button class="realtime-clock" onclick="onClockClick()">
-                <span data-plugin="timer" id="compactTimerStartBtn" onclick="event.stopPropagation(); toggleTimer();" title="パネルを開かずにスタート/停止">▶</span>
+                <span data-plugin="timer" id="compactTimerStartBtn" onclick="event.stopPropagation(); toggleTimer();" title="パネルを開かずにスタート/停止"><span class="pico" data-pico="play" aria-hidden="true"></span></span>
                 <span id="realtimeClock">--:--:--</span>
             </button>
             <div data-plugin="timer" id="compactTimerBar" class="timer-mini-bar timer-mini-bar-compact" data-state="ok" hidden><div id="compactTimerBarFill" class="timer-mini-fill"></div></div>
@@ -130,13 +130,13 @@
             </div>
 
             <div data-plugin="timer" id="lapContainer" style="display: none; position: absolute; right: calc(var(--gu) * -25); top: 0; width: calc(var(--gu) * 20); max-height: 60vh; overflow-y: auto; text-align: left; background: rgba(255,255,255,0.1); border-radius: 12px; padding: calc(var(--gu) * 1.2); border: 1px solid rgba(255,255,255,0.2);">
-                <h4 style="margin: 0 0 calc(var(--gu) * 0.8) 0; font-size: calc(var(--gu) * 1.5); border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 5px;">⏱ ラップ記録</h4>
+                <h4 style="margin: 0 0 calc(var(--gu) * 0.8) 0; font-size: calc(var(--gu) * 1.5); border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 5px;"><span class="pico" data-pico="clock" aria-hidden="true"></span> ラップ記録</h4>
                 <div id="lapListContainer" style="display: flex; flex-direction: column; gap: calc(var(--gu) * 0.6); font-size: calc(var(--gu) * 1.2); font-variant-numeric: tabular-nums;"></div>
             </div>
 
             <div data-plugin="timer" class="giant-timer-btn-row">
                 <button id="giantTimerStartBtn" class="btn-connect" onclick="toggleTimer()">スタート</button>
-                <button id="giantLapBtn" class="btn-secondary" style="display: none;" onclick="recordLap()">⏱ ラップ</button>
+                <button id="giantLapBtn" class="btn-secondary" style="display: none;" onclick="recordLap()"><span class="pico" data-pico="clock" aria-hidden="true"></span> ラップ</button>
                 <button class="btn-delete" onclick="resetTimer()">リセット</button>
             </div>
 
@@ -293,7 +293,7 @@
             </select>
             <label class="input-label" for="groupTypeSelect" style="color: var(--lbl-green);">班の組み方 自動演算 :</label>
             <select id="groupTypeSelect" onchange="onGroupTypeChange()" class="green-select">
-                <option value="column" selected>縦の列ごと</option><option value="row">横の行ごと</option><option value="block">2×2の塊ごと</option><option value="manual">✨ 自由に手動で色付け</option>
+                <option value="column" selected>縦の列ごと</option><option value="row">横の行ごと</option><option value="block">2×2の塊ごと</option><option value="manual" data-ico="sparkle">自由に手動で色付け</option>
             </select>
             <label class="input-label" for="groupOrderSelect" style="color: var(--lbl-green);">班の番号の順番 :</label>
             <select id="groupOrderSelect" onchange="onGroupOrderChange()" class="green-select">
@@ -339,52 +339,52 @@
             <h3>席替えの演出</h3>
             <label class="input-label" for="animationSelect">席替え時の演出 :</label>
             <select id="animationSelect" class="orange-select" onchange="onShuffleAnimationChange()">
-                <optgroup label="✨ 基本・定番" data-scope="basic">
-                    <option value="slot">🎰 1. スロット</option>
-                    <option value="drumroll" selected>🥁 2. ドラムロール</option>
-                    <option value="initial">✨ 3. 通常ポップ</option>
-                    <option value="fade">🌫️ 4. フェード</option>
-                    <option value="deal">🃏 5. カードディール</option>
-                    <option value="glide">🚶 6. 前の席から移動</option>
-                    <option value="curtain">🎬 7. カーテン</option>
-                    <option value="scan">📡 8. スキャン</option>
-                    <option value="slotstop">🕹️ 9. 自分で止めるスロット</option>
+                <optgroup label="基本・定番" data-ico="sparkle" data-scope="basic">
+                    <option value="slot" data-ico="slot">1. スロット</option>
+                    <option value="drumroll" selected data-ico="drum">2. ドラムロール</option>
+                    <option value="initial" data-ico="sparkle">3. 通常ポップ</option>
+                    <option value="fade" data-ico="fog">4. フェード</option>
+                    <option value="deal" data-ico="card">5. カードディール</option>
+                    <option value="glide" data-ico="walk">6. 前の席から移動</option>
+                    <option value="curtain" data-ico="film">7. カーテン</option>
+                    <option value="scan" data-ico="radar">8. スキャン</option>
+                    <option value="slotstop" data-ico="joystick">9. 自分で止めるスロット</option>
                 </optgroup>
-                <optgroup label="🌪️ 激しい・ダイナミック" data-scope="intense">
-                    <option value="pop">💥 10. グリッドポップ</option>
-                    <option value="typhoon">🌀 11. タイフーン</option>
-                    <option value="laser">⚡ 12. サイバーレーザー</option>
-                    <option value="meteor">🌠 13. メテオポップ</option>
-                    <option value="bigbang">💥 14. ビッグバン</option>
-                    <option value="hurricane">🌪️ 15. ハリケーン</option>
-                    <option value="thunder">⚡ 16. サンダーストライク</option>
-                    <option value="firework">🎆 17. 花火</option>
-                    <option value="bounce">⚽ 18. バウンド</option>
-                    <option value="stamp">🔖 19. スタンプ</option>
-                    <option value="warp">🚀 20. ワープ</option>
+                <optgroup label="激しい・ダイナミック" data-ico="tornado" data-scope="intense">
+                    <option value="pop" data-ico="burst">10. グリッドポップ</option>
+                    <option value="typhoon" data-ico="cyclone">11. タイフーン</option>
+                    <option value="laser" data-ico="bolt">12. サイバーレーザー</option>
+                    <option value="meteor" data-ico="meteor">13. メテオポップ</option>
+                    <option value="bigbang" data-ico="burst">14. ビッグバン</option>
+                    <option value="hurricane" data-ico="tornado">15. ハリケーン</option>
+                    <option value="thunder" data-ico="bolt">16. サンダーストライク</option>
+                    <option value="firework" data-ico="fireworks">17. 花火</option>
+                    <option value="bounce" data-ico="ball">18. バウンド</option>
+                    <option value="stamp" data-ico="bookmark">19. スタンプ</option>
+                    <option value="warp" data-ico="rocket">20. ワープ</option>
                 </optgroup>
-                <optgroup label="🌌 個性的・特殊" data-scope="unique">
-                    <option value="roulette">🎲 21. ルーレット</option>
-                    <option value="flip">🎭 22. フェードフリップ</option>
-                    <option value="skydive">🛬 23. スカイダイブ</option>
-                    <option value="galaxy">🌌 24. ギャラクシー</option>
-                    <option value="leaf">🍃 25. リーフフォール</option>
-                    <option value="wave">🌊 26. ウェーブ</option>
-                    <option value="domino">🧱 27. ドミノ</option>
-                    <option value="spiral">🐚 28. うずまき</option>
-                    <option value="bubble">💭 29. シャボン玉</option>
-                    <option value="pendulum">🕰️ 30. 振り子</option>
-                    <option value="coin">🪙 31. コイン</option>
-                    <option value="ice">🧊 32. 氷</option>
-                    <option value="rainbow">🌈 33. レインボー</option>
-                    <option value="glitch">👾 34. グリッチ</option>
-                    <option value="stardust">⭐ 35. スターダスト</option>
-                    <option value="jelly">🍮 36. ゼリー</option>
-                    <option value="gacha">🎁 37. ガチャ</option>
+                <optgroup label="個性的・特殊" data-ico="galaxy" data-scope="unique">
+                    <option value="roulette" data-ico="dice">21. ルーレット</option>
+                    <option value="flip" data-ico="masks">22. フェードフリップ</option>
+                    <option value="skydive" data-ico="plane">23. スカイダイブ</option>
+                    <option value="galaxy" data-ico="galaxy">24. ギャラクシー</option>
+                    <option value="leaf" data-ico="leaf">25. リーフフォール</option>
+                    <option value="wave" data-ico="wave">26. ウェーブ</option>
+                    <option value="domino" data-ico="brick">27. ドミノ</option>
+                    <option value="spiral" data-ico="shell">28. うずまき</option>
+                    <option value="bubble" data-ico="bubble">29. シャボン玉</option>
+                    <option value="pendulum" data-ico="pendulum">30. 振り子</option>
+                    <option value="coin" data-ico="coin">31. コイン</option>
+                    <option value="ice" data-ico="ice">32. 氷</option>
+                    <option value="rainbow" data-ico="rainbow">33. レインボー</option>
+                    <option value="glitch" data-ico="glitch">34. グリッチ</option>
+                    <option value="stardust" data-ico="star">35. スターダスト</option>
+                    <option value="jelly" data-ico="jelly">36. ゼリー</option>
+                    <option value="gacha" data-ico="gift">37. ガチャ</option>
                 </optgroup>
-                <optgroup label="🛑 その他">
-                    <option value="random">🎲 毎回ランダム</option>
-                    <option value="none">🛑 演出なし</option>
+                <optgroup label="その他" data-ico="ban">
+                    <option value="random" data-ico="dice">毎回ランダム</option>
+                    <option value="none" data-ico="ban">演出なし</option>
                 </optgroup>
             </select>
             <button type="button" onclick="previewShuffleAnimation()" class="btn-secondary btn-compact" style="margin-top: 8px;">席順を変えずに演出を試す</button>
@@ -491,29 +491,29 @@
             <h3>テーマと背景</h3>
             <label class="input-label" style="color: var(--lbl-blue);">アプリ着せ替えテーマ:</label>
             <select id="themeSelect" class="orange-select" onchange="changeTheme()">
-                <optgroup label="✨ 基本">
-                    <option value="theme-default" selected>💎 デフォルト</option>
-                    <option value="theme-dark">🌙 ダークモード</option>
+                <optgroup label="基本" data-ico="sparkle">
+                    <option value="theme-default" selected data-ico="gem">デフォルト</option>
+                    <option value="theme-dark" data-ico="moon">ダークモード</option>
                 </optgroup>
-                <optgroup label="🌸 季節">
-                    <option value="theme-sakura">🌸 サクラ</option>
-                    <option value="theme-spring">🌷 新学期</option>
-                    <option value="theme-summer">🌊 サマー</option>
-                    <option value="theme-autumn">🍂 オータム</option>
-                    <option value="theme-winter">⛄ ウィンター</option>
-                    <option value="theme-halloween">🎃 ハロウィン</option>
-                    <option value="theme-christmas">🎄 クリスマス</option>
-                    <option value="theme-auto">🗓️ 季節おまかせ</option>
+                <optgroup label="季節" data-ico="sakura">
+                    <option value="theme-sakura" data-ico="sakura">サクラ</option>
+                    <option value="theme-spring" data-ico="sprout">新学期</option>
+                    <option value="theme-summer" data-ico="wave">サマー</option>
+                    <option value="theme-autumn" data-ico="leaf">オータム</option>
+                    <option value="theme-winter" data-ico="snow">ウィンター</option>
+                    <option value="theme-halloween" data-ico="pumpkin">ハロウィン</option>
+                    <option value="theme-christmas" data-ico="tree">クリスマス</option>
+                    <option value="theme-auto" data-ico="calendar">季節おまかせ</option>
                 </optgroup>
-                <optgroup label="📒 文具・画面風">
-                    <option value="theme-paper">📄 ペーパー</option>
-                    <option value="theme-blackboard">🖍️ 黒板</option>
-                    <option value="theme-game">🎮 ゲーム画面風</option>
+                <optgroup label="文具・画面風" data-ico="file">
+                    <option value="theme-paper" data-ico="file">ペーパー</option>
+                    <option value="theme-blackboard" data-ico="board">黒板</option>
+                    <option value="theme-game" data-ico="gamepad">ゲーム画面風</option>
                 </optgroup>
-                <optgroup label="🐯 オリジナル">
-                    <option value="theme-334">🐯 33-4</option>
-                    <option value="theme-miku">🌱 ネギ </option>
-                    <option value="theme-kaizuka">🌲 カイヅカ</option>
+                <optgroup label="オリジナル" data-ico="paw">
+                    <option value="theme-334" data-ico="paw">33-4</option>
+                    <option value="theme-miku" data-ico="sprout">ネギ </option>
+                    <option value="theme-kaizuka" data-ico="tree">カイヅカ</option>
                 </optgroup>
             </select>
             <p class="config-note">「季節おまかせ」を選ぶと日付に合わせて、テーマが自動で変わります。3月はサクラ、4月と5月は新学期、6月から8月はサマー、9月から10月はオータム、10月の終わりはハロウィン、12月はクリスマス、1月と2月はウィンターです。</p>
@@ -551,8 +551,8 @@
             <h3 style="color: var(--lbl-heading);">タイマーの表示</h3>
             <label data-plugin="timer" class="input-label" for="gaugeTypeSelect">巨大表示のビジュアル :</label>
             <select data-plugin="timer" id="gaugeTypeSelect" class="orange-select" onchange="updateGaugeType()">
-                <option value="bar" selected>➖ 横棒</option>
-                <option value="circle">⭕ 円形ゲージ</option>
+                <option value="bar" selected data-ico="minus">横棒</option>
+                <option value="circle" data-ico="ring">円形ゲージ</option>
                 <option value="none">表示しない</option>
             </select>
             <div data-plugin="timer" class="switch-container" style="margin-top: 8px;">
@@ -586,21 +586,21 @@
             </div>
             <label class="input-label" for="timerEndAnimSelect" style="margin-top: 10px;">時間切れ時の文字アニメーション :</label>
             <select id="timerEndAnimSelect" class="orange-select" onchange="updateTimerEndAnim()">
-                <option value="flash" selected>⚠️ はっきり点滅</option>
-                <option value="pulse">💡 優しく点滅</option>
-                <option value="colorOnly">🔴 色変化のみ</option>
+                <option value="flash" selected data-ico="alert">はっきり点滅</option>
+                <option value="pulse" data-ico="bulb">優しく点滅</option>
+                <option value="colorOnly" data-ico="dot">色変化のみ</option>
             </select>
         </div>
         <div class="config-section" data-sec="alarm" data-group="タイマー・音" data-kw="アラーム 音 音量 ベル チャイム 予鈴 プログラムタイマー 時間割 サイレント 鳴らし続ける 半分 残り1分">
             <h3 style="color: var(--lbl-heading);">アラームとチャイム</h3>
             <label data-plugin="timer" class="input-label" for="alarmSoundSelect" style="margin-top: 10px;">アラーム音の種類 :</label>
             <select data-plugin="timer" id="alarmSoundSelect" class="orange-select" onchange="updateAlarmSettings()">
-                <option value="beep" selected>🔔 跳ねる電子音</option>
-                <option value="digital">⏰ 目覚まし時計のベル</option>
-                <option value="chime">🏫 学校のチャイム風</option>
-                <option value="mellow">🎐 やさしいハープ</option>
-                <option value="warning">🚨 サイレンの笛</option>
-                <option value="bell">🛎️ ベルの音</option>
+                <option value="beep" selected data-ico="bell">跳ねる電子音</option>
+                <option value="digital" data-ico="alarmclock">目覚まし時計のベル</option>
+                <option value="chime" data-ico="school">学校のチャイム風</option>
+                <option value="mellow" data-ico="chime">やさしいハープ</option>
+                <option value="warning" data-ico="siren">サイレンの笛</option>
+                <option value="bell" data-ico="sbell">ベルの音</option>
             </select>
             <div class="slider-control-group">
                 <div class="slider-top-row">
@@ -761,11 +761,11 @@
                             <li>席替えの後は「戻す」で、1つ前の席順に戻せます。最大5回前までです。</li>
                             <li>席はドラッグ＆ドロップで入れ替えられます。席をタップすると固定・空席・お休みなどを選べます。</li>
                             <li>「⋯ 他の操作」の「プレビュー」を押すと結果を3案作って見比べられます。気に入った案を選ぶとその席順になります。「作り直す」で、別の3案も出せます。</li>
-                            <li>「⋯ 他の操作」の「発表モードで席替え」を押すと席替えをして、電子黒板いっぱいに「？」の席が並びます。「▶ 次の人」か、スペースキー、画面タップで、1人ずつ「○○さんは B3 の席です」と発表できます。発表の順番と効果音は画面の下で選べます。</li>
-                            <li>発表モードの画面の下で、「📣 普通に発表」と「☁️ 天気予報風に発表」を選べます。天気予報風にすると席の位置に合わせて、天気の絵文字と「おしゃべり注意報」つきの予報が出ます。全員の発表が終わったら、「🍀 ラッキー席」を押すと今日のラッキー席が1つ選ばれ、大吉とラッキーアイテムが出ます。</li>
+                            <li>「⋯ 他の操作」の「発表モードで席替え」を押すと席替えをして、電子黒板いっぱいに「？」の席が並びます。「次の人」か、スペースキー、画面タップで、1人ずつ「○○さんは B3 の席です」と発表できます。発表の順番と効果音は画面の下で選べます。</li>
+                            <li>発表モードの画面の下で、「普通に発表」と「天気予報風に発表」を選べます。天気予報風にすると席の位置に合わせて、天気のアイコンと「おしゃべり注意報」つきの予報が出ます。全員の発表が終わったら、「ラッキー席」を押すと今日のラッキー席が1つ選ばれ、大吉とラッキーアイテムが出ます。</li>
                             <li>席替えをせずに今の座席を発表したい時は、「印刷・共有・書き出し」の「今の座席を発表モードで見せる」を使います。</li>
                             <li>席替えの後に「⋯ 他の操作」の「前回と比べる」を押すと前の席から動いた人がひと目で分かります。</li>
-                            <li>「⋯ 他の操作」の「結果のチェック」で、前回と同じ席や同じ隣、何度も隣になった組、離す設定と近くに置く設定、わがまま指定、2回続けて前や後ろの列の人をまとめて確かめます。気になる点があると「他の操作」のボタンに ⚠️ の印が付いて、メニューの中に「注意」の件数が出ます。「もう一度席替えする」で、その場でやり直せます。「この席替えの決め方」では何通りの席を作って選んだか、どの条件を使ったかが分かります。守れなかった条件があると、その場で優先順位を選び直せます。</li>
+                            <li>「⋯ 他の操作」の「結果のチェック」で、前回と同じ席や同じ隣、何度も隣になった組、離す設定と近くに置く設定、わがまま指定、2回続けて前や後ろの列の人をまとめて確かめます。気になる点があると「他の操作」のボタンに注意の印が付いて、メニューの中に「注意」の件数が出ます。「もう一度席替えする」で、その場でやり直せます。「この席替えの決め方」では何通りの席を作って選んだか、どの条件を使ったかが分かります。守れなかった条件があると、その場で優先順位を選び直せます。</li>
                             <li>欠席の人は席の設定で「お休み」にします。席替えや指名の対象から外れます。</li>
                         </ul>
                     </details>
@@ -789,7 +789,7 @@
                         <summary>タイマー</summary>
                         <ul>
                             <li>画面上部の時計をタップすると、タイマーのパネルが開きます。</li>
-                            <li>プリセット・手動の追加ボタン・分と秒の入力で時間をセットし、「▶ スタート」を押します。</li>
+                            <li>プリセット・手動の追加ボタン・分と秒の入力で時間をセットし、「スタート」を押します。</li>
                             <li>「時刻を指定して鳴らす」では目覚ましのように「10:45」と決めると、10:45:00ちょうどに鳴ります。それまでの残り時間もカウントダウンで見られます。</li>
                             <li>「ステップタイマー」は、名前と時間の組み合わせを保存して、いつでも呼び出せます。「作成・編集」で作ります。時間になったら自動で次へ進むか、ボタンで進めるかを選べます。</li>
                             <li>「巨大表示」で、大きく映せます。アラーム音の種類と音量は、「アラームとチャイム」で変えられます。</li>
@@ -839,7 +839,7 @@
                             <li>「スプレッドシート連携」で、GASのURLを入れて「GASに接続・更新」を押すとクラウドの名簿を取り込みます。「GASに接続」は、接続できるかを確かめるだけで、座席表は変わりません。</li>
                             <li>「名簿の入力・書き出し」には次のものもあります。
                                 <ul>
-                                    <li>「📤 名簿を書き出す」を押すと出るメニューで、CSVかTXTを選んで、今の名簿をファイルに保存できます。保存したファイルはそのまま読み込み直せます。「名簿を作る・直す」の画面からも同じ書き出しができます。</li>
+                                    <li>「名簿を書き出す」を押すと出るメニューで、CSVかTXTを選んで、今の名簿をファイルに保存できます。保存したファイルはそのまま読み込み直せます。「名簿を作る・直す」の画面からも同じ書き出しができます。</li>
                                     <li data-plugin="furigana">「ふりがなの設定」で、名前ごとにふりがなを入れると、座席表・発表モード・プレビュー・印刷／画像保存で、名前の上に小さく表示されます。「名前,ふりがな」を1行ずつ貼り付けて、まとめて入れることもできます。GASの名簿にあるC列のフリガナは、読み込む時に自動で取り込まれ、手で直したものは上書きされません。表示は「他の操作」の「ふりがなを表示する」で、すぐに切り替えられます。大きさは「ふりがなの設定」で、小さめ・普通・大きめから選べます。</li>
                                 </ul>
                             </li>
@@ -887,7 +887,7 @@
                             <li>「演出を一覧で試す」を押すと画面の下に、37種類の演出が一覧で出ます。押すとその演出を試せ、選ぶとそのまま使えます。星を押すとお気に入りに入れられます。</li>
                             <li>「席替え時の演出」は、全部で37種類あります。どの演出も始まってから終わるまで最長で5秒以内に収まります。人数が多い時は順番はそのままで間隔を縮めて5秒に合わせます。ただし「自分で止めるスロット」だけは自分で止める時間をとるため、最長30秒です。</li>
                             <li>「自分で止めるスロット」は、列ごとにバラバラの速さで回り続けます。座席表の下の赤いボタンを押した列だけが止まります。押さなくても、30秒以内に残りの列が左から自動で止まります。キーボードで列の文字キーを押しても止められます。この演出は「毎回ランダム」には入りません。</li>
-                            <li>「▶ 席順を変えずに演出を試す」を押すと席順を変えずに選んだ演出だけを確かめられます。演出の効果音は「演出に効果音を付ける」で切り替えられます。「完全サイレントモード」がONの間は鳴りません。選んだ演出は次に開いた時も覚えています。</li>
+                            <li>「席順を変えずに演出を試す」を押すと席順を変えずに選んだ演出だけを確かめられます。演出の効果音は「演出に効果音を付ける」で切り替えられます。「完全サイレントモード」がONの間は鳴りません。選んだ演出は次に開いた時も覚えています。</li>
                             <li>「席替えの演出」の「詳しい設定」で、「お気に入り」に演出を入れると「毎回ランダム」が「お気に入りからランダム」に変わります。「マイ演出」には演出・速さ・効果音をまとめて、名前を付けて保存できます。</li>
                             <li>「毎回ランダムで選ぶ範囲」で、「基本・定番だけ」「激しい・ダイナミックだけ」「個性的・特殊だけ」を選べます。</li>
                             <li>「毎回ランダム」は、前回と同じ演出が続けて出ません。端末の「視差効果を減らす」設定がONの場合はどの演出も短いフェードになります。</li>
@@ -992,9 +992,9 @@
             <span id="backupReminderMsg"></span>
         </div>
         <div class="backup-reminder-actions">
-            <button type="button" id="backupReminderPrimaryBtn" class="br-btn br-primary" onclick="backupReminderBackupNow()">💾 バックアップする</button>
-            <button type="button" class="br-btn" onclick="backupReminderLater()">⏳ 後で</button>
-            <button type="button" class="br-link" onclick="backupReminderStop()">🔕 お知らせをしない</button>
+            <button type="button" id="backupReminderPrimaryBtn" class="br-btn br-primary" onclick="backupReminderBackupNow()"><span class="pico" data-pico="save" aria-hidden="true"></span> バックアップする</button>
+            <button type="button" class="br-btn" onclick="backupReminderLater()"><span class="pico" data-pico="clock" aria-hidden="true"></span> 後で</button>
+            <button type="button" class="br-link" onclick="backupReminderStop()"><span class="pico" data-pico="bellOff" aria-hidden="true"></span> お知らせをしない</button>
         </div>
     </div>
 
@@ -1002,7 +1002,7 @@
         <span class="nom-progress-label">指名の進み具合</span>
         <span class="nom-progress-count" id="nomProgressCount"></span>
         <span class="nom-progress-bar"><i id="nomProgressFill"></i></span>
-        <button type="button" class="nom-progress-reset" onclick="resetNominatedHistory()">🔁 最初から数える</button>
+        <button type="button" class="nom-progress-reset" onclick="resetNominatedHistory()"><span class="pico" data-pico="repeat" aria-hidden="true"></span> 最初から数える</button>
     </div>
 
     <div data-plugin="compare" id="compareSummary" class="compare-summary" style="display: none;"></div>
@@ -1035,7 +1035,7 @@
                 <label for="modalStudentSelect" class="input-label">② 生徒を配置：</label>
                 <div style="display: flex; gap: 8px; margin-bottom: 8px;">
                     <input type="text" id="modalStudentQuickInput" placeholder="番号 or 名前で検索" style="flex: 1;">
-                    <button onclick="findStudentInModalByQuery()" class="btn-secondary" style="width: auto; flex-shrink: 0; padding: 10px 14px;">🔍 検索</button>
+                    <button onclick="findStudentInModalByQuery()" class="btn-secondary" style="width: auto; flex-shrink: 0; padding: 10px 14px;"><span class="pico" data-pico="search" aria-hidden="true"></span> 検索</button>
                 </div>
                 <select id="modalStudentSelect"></select>
             </div>
@@ -1069,10 +1069,10 @@
                 <label for="modalReasonInput" class="input-label" style="color: var(--lbl-orange);">固定する理由のメモ：</label>
                 <input type="text" id="modalReasonInput" placeholder="例: 視力が悪いため前列">
                 <div class="custom-chip-row" style="margin-top: 8px;">
-                    <button type="button" class="btn-secondary btn-compact" onclick="fillReasonChip('視力のため')">👓 視力</button>
-                    <button type="button" class="btn-secondary btn-compact" onclick="fillReasonChip('身長のため')">📏 身長</button>
-                    <button type="button" class="btn-secondary btn-compact" onclick="fillReasonChip('聞こえにくいため')">👂 聴覚</button>
-                    <button type="button" class="btn-secondary btn-compact" onclick="fillReasonChip('体調のため')">🤒 体調</button>
+                    <button type="button" class="btn-secondary btn-compact" onclick="fillReasonChip('視力のため')"><span class="pico" data-pico="glasses" aria-hidden="true"></span> 視力</button>
+                    <button type="button" class="btn-secondary btn-compact" onclick="fillReasonChip('身長のため')"><span class="pico" data-pico="ruler" aria-hidden="true"></span> 身長</button>
+                    <button type="button" class="btn-secondary btn-compact" onclick="fillReasonChip('聞こえにくいため')"><span class="pico" data-pico="ear" aria-hidden="true"></span> 聴覚</button>
+                    <button type="button" class="btn-secondary btn-compact" onclick="fillReasonChip('体調のため')"><span class="pico" data-pico="thermo" aria-hidden="true"></span> 体調</button>
                 </div>
             </div>
             <div id="modalGroupSection" style="border-top: 1px solid var(--seat-border); padding-top: 12px; margin-bottom: 16px; display: none;">
@@ -1080,7 +1080,7 @@
                 <select id="modalGroupSelect"></select>
             </div>
             <div id="modalAbsentSection" style="border-top: 1px solid var(--seat-border); padding-top: 12px; margin-bottom: 16px;">
-                <label class="chart-opt"><input type="checkbox" id="modalAbsentToggle"><span style="color: var(--text-sub); font-weight: bold; font-size: 13px;">😷 この生徒を欠席にする</span></label>
+                <label class="chart-opt"><input type="checkbox" id="modalAbsentToggle"><span style="color: var(--text-sub); font-weight: bold; font-size: 13px;"><span class="pico" data-pico="thermo" aria-hidden="true"></span> この生徒を欠席にする</span></label>
             </div>
             <div class="modal-btn-row">
                 <button onclick="closeSeatModal()" class="btn-secondary">閉じる</button>
@@ -1111,7 +1111,7 @@
             <input type="text" id="stepSetNameInput" placeholder="例: 授業の流れ">
             <label class="input-label" style="margin-top: 10px;">上から順に進むステップ：</label>
             <div id="stepRowsContainer" class="step-rows"></div>
-            <button type="button" class="btn-secondary btn-rounded-box" onclick="addStepRow()" style="width: 100%; margin: 6px 0 12px;">➕ ステップを追加</button>
+            <button type="button" class="btn-secondary btn-rounded-box" onclick="addStepRow()" style="width: 100%; margin: 6px 0 12px;"><span class="pico" data-pico="plus" aria-hidden="true"></span> ステップを追加</button>
             <div class="modal-btn-row">
                 <button type="button" onclick="deleteStepSet()" class="btn-delete-mini" id="stepSetDeleteBtn">削除</button>
                 <button type="button" onclick="closeStepSetModal()" class="btn-secondary">閉じる</button>
@@ -1128,10 +1128,10 @@
             <div id="previewInfo" class="preview-info"></div>
             <div id="previewGrid" class="preview-grid"></div>
             <div class="modal-btn-row">
-                <button type="button" onclick="regenerateShufflePreview()" class="btn-secondary">🔄 作り直す</button>
+                <button type="button" onclick="regenerateShufflePreview()" class="btn-secondary"><span class="pico" data-pico="refresh" aria-hidden="true"></span> 作り直す</button>
                 <button type="button" onclick="closeShufflePreview()" class="btn-secondary">閉じる</button>
-                <button type="button" onclick="applyShufflePreview(true)" class="btn-secondary">📣 この案で発表</button>
-                <button type="button" onclick="applyShufflePreview()" class="btn-save">✅ この案にする</button>
+                <button type="button" onclick="applyShufflePreview(true)" class="btn-secondary"><span class="pico" data-pico="megaphone" aria-hidden="true"></span> この案で発表</button>
+                <button type="button" onclick="applyShufflePreview()" class="btn-save"><span class="pico" data-pico="check" aria-hidden="true"></span> この案にする</button>
             </div>
         </div>
     </div>
@@ -1186,8 +1186,8 @@
             <div class="chart-export-preview"><img id="chartExportImg" alt="座席表のプレビュー"></div>
             <div class="modal-btn-row">
                 <button type="button" onclick="closeChartExportModal()" class="btn-secondary">閉じる</button>
-                <button type="button" onclick="saveChartAsPng()" class="btn-save">🖼️ PNG画像で保存</button>
-                <button type="button" onclick="printSeatChart()" class="btn-connect">🖨️ 印刷</button>
+                <button type="button" onclick="saveChartAsPng()" class="btn-save"><span class="pico" data-pico="image" aria-hidden="true"></span> PNG画像で保存</button>
+                <button type="button" onclick="printSeatChart()" class="btn-connect"><span class="pico" data-pico="printer" aria-hidden="true"></span> 印刷</button>
             </div>
         </div>
     </div>
@@ -1199,9 +1199,9 @@
             <div id="absentGrid" class="absent-grid"></div>
             <div id="absentCount" class="absent-count"></div>
             <div class="modal-btn-row">
-                <button type="button" onclick="clearAbsentDraft()" class="btn-secondary">🙋 全員出席にする</button>
+                <button type="button" onclick="clearAbsentDraft()" class="btn-secondary"><span class="pico" data-pico="hand" aria-hidden="true"></span> 全員出席にする</button>
                 <button type="button" onclick="closeAbsentModal()" class="btn-secondary">閉じる</button>
-                <button type="button" onclick="applyAbsentModal()" class="btn-save">✅ 反映する</button>
+                <button type="button" onclick="applyAbsentModal()" class="btn-save"><span class="pico" data-pico="check" aria-hidden="true"></span> 反映する</button>
             </div>
         </div>
     </div>
@@ -1211,7 +1211,7 @@
             <h4 style="color: #7c3aed;">ふりがなの設定</h4>
             <p style="font-size: 12px; color: var(--text-sub); margin: -8px 0 12px; line-height: 1.6;">名前の上にふりがなを小さく表示できます。座席表、発表モード、プレビュー、印刷・画像保存に出ます。</p>
             <p style="font-size: 12px; color: var(--text-sub); margin: -4px 0 10px; line-height: 1.6;">GASのスプレッドシートの名簿にあるC列のフリガナは、読み込む時に自動で取り込みます。ここで手で直したものは、そのまま残ります。</p>
-            <button type="button" onclick="reapplyFuriganaFromRoster()" class="btn-secondary btn-compact" style="width: auto; padding: 6px 12px; font-size: 12px; margin-bottom: 8px;">🔤 名簿のフリガナで入れ直す</button>
+            <button type="button" onclick="reapplyFuriganaFromRoster()" class="btn-secondary btn-compact" style="width: auto; padding: 6px 12px; font-size: 12px; margin-bottom: 8px;"><span class="pico" data-pico="type" aria-hidden="true"></span> 名簿のフリガナで入れ直す</button>
             <label class="chart-opt" style="margin-top: 6px;"><input type="checkbox" id="furiganaShowToggle"><span style="font-weight: bold; font-size: 13px;">ふりがなを表示する</span></label>
             <div class="furi-size-row" style="display: flex; align-items: center; gap: 10px; margin-top: 10px;"><span style="font-weight: bold; font-size: 13px; white-space: nowrap;">ふりがなの大きさ</span><select id="furiganaSizeSelect" onchange="setFuriganaSize(this.value)" style="width: auto !important; flex: 0 0 auto; padding: 6px 28px 6px 10px;"><option value="s">小さめ</option><option value="m">普通</option><option value="l">大きめ</option></select></div>
             <div id="furiganaCount" class="absent-count" style="margin-top: 10px;"></div>
@@ -1220,7 +1220,7 @@
                 <summary>まとめて貼り付ける</summary>
                 <p style="font-size: 12px; color: var(--text-sub); margin: 6px 0; line-height: 1.5;">1行に1人ずつ、「田中太郎,たなかたろう」のように名前とふりがなを「,」か空白で区切って貼り付けてください。</p>
                 <textarea id="furiganaBulkInput" rows="4" placeholder="田中太郎,たなかたろう&#10;佐藤花子,さとうはなこ"></textarea>
-                <button type="button" onclick="applyFuriganaBulk()" class="btn-secondary btn-compact" style="width: auto; padding: 6px 12px; font-size: 12px;">⬆️ 上の一覧に入れる</button>
+                <button type="button" onclick="applyFuriganaBulk()" class="btn-secondary btn-compact" style="width: auto; padding: 6px 12px; font-size: 12px;"><span class="pico" data-pico="arrowup" aria-hidden="true"></span> 上の一覧に入れる</button>
             </details>
             <div class="modal-btn-row">
                 <button type="button" onclick="closeFuriganaModal()" class="btn-secondary">閉じる</button>
@@ -1264,22 +1264,22 @@
                     <div>前回の自動保存：<strong id="autoBackupLastText">まだありません</strong></div>
                     <div id="autoBackupCheckResult" class="backup-health" hidden></div>
                     <div class="backup-auto-btns">
-                        <button type="button" class="btn-secondary btn-compact" onclick="chooseAutoBackupFolder()">📁 保存先のフォルダを選ぶ</button>
-                        <button type="button" class="btn-secondary btn-compact" onclick="autoBackupNowFromModal()">💾 今すぐ自動保存する</button>
-                        <button type="button" class="btn-secondary btn-compact" onclick="checkAutoBackupFolder()">🔎 保存先を確認する</button>
-                        <button type="button" class="btn-secondary btn-compact" id="autoBackupReleaseBtn" onclick="releaseAutoBackupFolder()" hidden>🔓 保存先を解除する</button>
+                        <button type="button" class="btn-secondary btn-compact" onclick="chooseAutoBackupFolder()"><span class="pico" data-pico="folder" aria-hidden="true"></span> 保存先のフォルダを選ぶ</button>
+                        <button type="button" class="btn-secondary btn-compact" onclick="autoBackupNowFromModal()"><span class="pico" data-pico="save" aria-hidden="true"></span> 今すぐ自動保存する</button>
+                        <button type="button" class="btn-secondary btn-compact" onclick="checkAutoBackupFolder()"><span class="pico" data-pico="search" aria-hidden="true"></span> 保存先を確認する</button>
+                        <button type="button" class="btn-secondary btn-compact" id="autoBackupReleaseBtn" onclick="releaseAutoBackupFolder()" hidden><span class="pico" data-pico="unlock" aria-hidden="true"></span> 保存先を解除する</button>
                     </div>
                     <p class="backup-auto-note">アプリを開いている時に、決めた間隔で保存します。ファイル名は「seat-shuffler-auto-backup_日付.json」で、新しい10個だけを残します。復元する時はここで選んで読み込めます。GASのURLは含めません。</p>
                 </div>
             </div>
             <label class="chart-opt" style="margin: 0 0 6px;"><input type="checkbox" id="backupIncludeGas"> GASのURLも含める</label>
             <p style="font-size: 12px; color: var(--text-sub); margin: 0 0 10px; line-height: 1.5;">URLを知っている人は、シートに接続できてしまいます。ファイルの扱いにご注意ください。ロックの暗証番号と座席表の自動保存は含まれません。</p>
-            <button type="button" onclick="exportBackup()" class="btn-save" style="width: 100%; margin: 0 0 14px;">📤 バックアップを書き出す</button>
+            <button type="button" onclick="exportBackup()" class="btn-save" style="width: 100%; margin: 0 0 14px;"><span class="pico" data-pico="export" aria-hidden="true"></span> バックアップを書き出す</button>
             <div style="border-top: 1px solid var(--seat-border); padding-top: 12px;">
                 <label class="input-label" style="margin-top: 0;">バックアップから復元：</label>
                 <input type="file" id="backupFileInput" accept=".json,application/json" onchange="onBackupFileChosen(this)">
                 <div id="backupImportInfo" style="font-size: 12px; color: var(--text-main); line-height: 1.7; margin-top: 8px;"></div>
-                <button type="button" id="backupApplyBtn" onclick="applyBackupImport()" class="btn-connect" style="display: none; width: 100%; margin: 10px 0 0;">♻️ この内容で復元する</button>
+                <button type="button" id="backupApplyBtn" onclick="applyBackupImport()" class="btn-connect" style="display: none; width: 100%; margin: 10px 0 0;"><span class="pico" data-pico="refresh" aria-hidden="true"></span> この内容で復元する</button>
             </div>
             <div class="modal-btn-row">
                 <button type="button" onclick="closeBackupModal()" class="btn-secondary">閉じる</button>
@@ -1318,7 +1318,7 @@
             <p id="lockModalError" style="color: #dc2626; font-size: 12px; min-height: 18px; margin: 10px 0 0; line-height: 1.5;"></p>
             <div class="modal-btn-row">
                 <button type="button" onclick="closeLockModal()" class="btn-secondary">キャンセル</button>
-                <button type="button" id="lockModalOkBtn" onclick="submitLockModal()" class="btn-save">🔓 解除する</button>
+                <button type="button" id="lockModalOkBtn" onclick="submitLockModal()" class="btn-save"><span class="pico" data-pico="unlock" aria-hidden="true"></span> 解除する</button>
             </div>
         </div>
     </div>
@@ -1341,18 +1341,18 @@
                 <option value="number">番号順</option>
             </select>
             <select id="announceStyle" onchange="announceRestart()" title="発表のしかた">
-                <option value="normal">📣 普通に発表</option>
-                <option value="weather">☁️ 天気予報風に発表</option>
+                <option value="normal" data-ico="megaphone">普通に発表</option>
+                <option value="weather" data-ico="cloud">天気予報風に発表</option>
             </select>
             <div class="announce-sound">
                 <label class="switch"><input type="checkbox" id="announceSound" checked onchange="announceRestart()"><span class="slider"></span></label>
                 <span>効果音</span>
             </div>
-            <button type="button" id="announcePrevBtn" class="announce-btn" onmousedown="event.preventDefault()" onclick="announcePrev(event)">◀ 戻る</button>
-            <button type="button" id="announceNextBtn" class="announce-btn announce-btn-main" onmousedown="event.preventDefault()" onclick="announceNext(event)">▶ 発表スタート</button>
-            <button type="button" class="announce-btn" onmousedown="event.preventDefault()" onclick="announceRevealAll(event)">👁️ 全員見せる</button>
-            <button type="button" id="announceLuckyBtn" class="announce-btn" onmousedown="event.preventDefault()" onclick="announceLucky(event)" disabled title="全員の発表が終わると押せます">🍀 ラッキー席</button>
-            <button type="button" class="announce-btn" onmousedown="event.preventDefault()" onclick="announceReset(event)">⏮️ 最初から</button>
+            <button type="button" id="announcePrevBtn" class="announce-btn" onmousedown="event.preventDefault()" onclick="announcePrev(event)"><span class="pico" data-pico="back" aria-hidden="true"></span> 戻る</button>
+            <button type="button" id="announceNextBtn" class="announce-btn announce-btn-main" onmousedown="event.preventDefault()" onclick="announceNext(event)"><span class="pico" data-pico="play" aria-hidden="true"></span> 発表スタート</button>
+            <button type="button" class="announce-btn" onmousedown="event.preventDefault()" onclick="announceRevealAll(event)"><span class="pico" data-pico="eye" aria-hidden="true"></span> 全員見せる</button>
+            <button type="button" id="announceLuckyBtn" class="announce-btn" onmousedown="event.preventDefault()" onclick="announceLucky(event)" disabled title="全員の発表が終わると押せます"><span class="pico" data-pico="star" aria-hidden="true"></span> ラッキー席</button>
+            <button type="button" class="announce-btn" onmousedown="event.preventDefault()" onclick="announceReset(event)"><span class="pico" data-pico="skipback" aria-hidden="true"></span> 最初から</button>
         </div>
     </div>
 
@@ -1360,7 +1360,7 @@
 
     <div id="wagamamaModalOverlay" class="modal-overlay" style="display: none;">
         <div data-plugin="reasons" class="modal-content" style="max-width: 480px; width: 95%;">
-            <h4 style="color: #0ea5e9; border-bottom-color: rgba(14, 165, 233, 0.2);">📋 エリアを限定したわがまま指定の一覧</h4>
+            <h4 style="color: #0ea5e9; border-bottom-color: rgba(14, 165, 233, 0.2);"><span class="pico" data-pico="clipboard" aria-hidden="true"></span> エリアを限定したわがまま指定の一覧</h4>
             <div style="max-height: 300px; overflow-y: auto; margin-bottom: 16px; border-radius: 8px; border: 1px solid #e2e8f0;">
                 <table class="wagamama-table">
                     <thead><tr><th>生徒名</th><th>指定エリア</th><th>操作</th></tr></thead>
@@ -1389,8 +1389,8 @@
             <h4 style="color: #0891b2;">編集内容を復元しました</h4>
             <div id="workRestoredBody"></div>
             <div class="modal-btn-row">
-                <button type="button" onclick="discardWorkState()" class="btn-delete">✋ 復元をやめる</button>
-                <button type="button" onclick="closeWorkRestoredModal()" class="btn-save">✅ このまま使う</button>
+                <button type="button" onclick="discardWorkState()" class="btn-delete"><span class="pico" data-pico="hand" aria-hidden="true"></span> 復元をやめる</button>
+                <button type="button" onclick="closeWorkRestoredModal()" class="btn-save"><span class="pico" data-pico="check" aria-hidden="true"></span> このまま使う</button>
             </div>
         </div>
     </div>
@@ -1412,12 +1412,12 @@
             <p style="font-size: 12px; color: var(--text-sub); margin: -8px 0 12px; line-height: 1.5;">指名回数とよく座る座席の記録です。指名回数と座席は席替え・指名のたびに自動で記録されます。</p>
             <p id="statsClassNote" class="stats-class-note"></p>
             <div class="stats-tabs">
-                <button type="button" id="statsTabBtn_table" class="stats-tab is-active" onclick="setStatsTab('table')">📋 表</button>
-                <button type="button" id="statsTabBtn_chart" class="stats-tab" onclick="setStatsTab('chart')">📊 グラフ</button>
-                <button type="button" id="statsTabBtn_trend" class="stats-tab" onclick="setStatsTab('trend')">📈 傾向</button>
+                <button type="button" id="statsTabBtn_table" class="stats-tab is-active" onclick="setStatsTab('table')"><span class="pico" data-pico="clipboard" aria-hidden="true"></span> 表</button>
+                <button type="button" id="statsTabBtn_chart" class="stats-tab" onclick="setStatsTab('chart')"><span class="pico" data-pico="barchart" aria-hidden="true"></span> グラフ</button>
+                <button type="button" id="statsTabBtn_trend" class="stats-tab" onclick="setStatsTab('trend')"><span class="pico" data-pico="trend" aria-hidden="true"></span> 傾向</button>
                 <i data-plugin-slot="stats-tabs" hidden></i>
-                <button type="button" id="statsTabBtn_archive" class="stats-tab" onclick="setStatsTab('archive')">🗄️ 学期アーカイブ</button>
-                <button type="button" id="statsTabBtn_timeline" class="stats-tab" onclick="setStatsTab('timeline')">🕘 席替え履歴</button>
+                <button type="button" id="statsTabBtn_archive" class="stats-tab" onclick="setStatsTab('archive')"><span class="pico" data-pico="archive" aria-hidden="true"></span> 学期アーカイブ</button>
+                <button type="button" id="statsTabBtn_timeline" class="stats-tab" onclick="setStatsTab('timeline')"><span class="pico" data-pico="clock" aria-hidden="true"></span> 席替え履歴</button>
             </div>
             <div id="statsSourceRow" style="margin-bottom: 12px;">
                 <label for="statsSourceSelect" class="input-label">表示する記録：</label>
@@ -1452,7 +1452,7 @@
             <div id="statsPane_archive" style="display: none;">
                 <p style="font-size: 12px; color: var(--text-sub); margin: 0 0 10px; line-height: 1.6;">指名回数と座席の履歴を、名前を付けて保存します。学期の終わりに保存すると、新しい学期の記録を白紙から始められます。</p>
                 <input type="text" id="statsArchiveName" placeholder="例: 2026年度 2学期" style="margin-bottom: 10px;">
-                <button type="button" onclick="saveStatsArchive()" class="btn-connect" style="width: 100%; margin-bottom: 10px;">🗄️ 今の記録をアーカイブ</button>
+                <button type="button" onclick="saveStatsArchive()" class="btn-connect" style="width: 100%; margin-bottom: 10px;"><span class="pico" data-pico="archive" aria-hidden="true"></span> 今の記録をアーカイブ</button>
                 <label class="chart-opt" style="margin-bottom: 14px;"><input type="checkbox" id="statsArchiveResetToggle" checked><span style="font-size: 13px;">保存後に現在の記録をリセット</span></label>
                 <div id="statsArchiveList" class="stats-archive-list"></div>
             </div>
@@ -1463,12 +1463,12 @@
                 <select id="timelineFilterSelect" onchange="setTimelineFilter(this.value)" style="margin-bottom: 8px;"></select>
                 <div id="timelineSummary" class="timeline-summary"></div>
                 <div id="timelineList" class="timeline-list"></div>
-                <button type="button" id="timelineClearBtn" onclick="clearSeatTimeline()" class="btn-delete-mini btn-compact" style="margin-top: 10px;">🗑️ 席替えの履歴を全て消す</button>
+                <button type="button" id="timelineClearBtn" onclick="clearSeatTimeline()" class="btn-delete-mini btn-compact" style="margin-top: 10px;"><span class="pico" data-pico="trash" aria-hidden="true"></span> 席替えの履歴を全て消す</button>
             </div>
 
             <div class="modal-btn-row">
-                <button type="button" onclick="downloadStatsCsv()" class="btn-secondary">📥 CSV</button>
-                <button type="button" id="statsResetBtn" onclick="resetHistoryLogs()" class="btn-delete">🔄 記録をリセット</button>
+                <button type="button" onclick="downloadStatsCsv()" class="btn-secondary"><span class="pico" data-pico="import" aria-hidden="true"></span> CSV</button>
+                <button type="button" id="statsResetBtn" onclick="resetHistoryLogs()" class="btn-delete"><span class="pico" data-pico="refresh" aria-hidden="true"></span> 記録をリセット</button>
                 <button type="button" onclick="closeStatsModal()" class="btn-secondary">閉じる</button>
             </div>
         </div>
@@ -1476,7 +1476,7 @@
 
     <div data-plugin="seatcheck" id="seatCheckModalOverlay" class="modal-overlay" style="display: none;">
         <div class="modal-content" style="max-width: 520px; width: 95%;">
-            <h4 style="color: #059669;">✅ 席替え結果のチェック</h4>
+            <h4 style="color: #059669;"><span class="pico" data-pico="check" aria-hidden="true"></span> 席替え結果のチェック</h4>
             <p style="font-size: 12px; color: var(--text-sub); margin: -8px 0 12px; line-height: 1.6;">今の座席表を前回までの席替えや、各種の設定と照らし合わせました。気になる時だけ、席替えをやり直してください。</p>
             <div id="seatCheckSummary" class="seatcheck-summary"></div>
             <div id="seatCheckPrioRow" style="display: none; margin: 8px 0;">
@@ -1485,7 +1485,7 @@
             </div>
             <div id="seatCheckBody" class="seatcheck-list"></div>
             <div class="modal-btn-row">
-                <button type="button" id="seatCheckAgainBtn" onclick="reshuffleFromCheck()" class="btn-connect">🎲 もう一度席替えする</button>
+                <button type="button" id="seatCheckAgainBtn" onclick="reshuffleFromCheck()" class="btn-connect"><span class="pico" data-pico="dice" aria-hidden="true"></span> もう一度席替えする</button>
                 <button type="button" onclick="closeSeatCheck()" class="btn-secondary">閉じる</button>
             </div>
         </div>
@@ -1526,7 +1526,7 @@
             <div id="updateInfoTools" class="upd-tools"></div>
             <div id="updateInfoBody" class="upd-body"></div>
             <div data-plugin="updateinfo" class="modal-btn-row">
-                <button onclick="openLatestVersionPage()" class="btn-connect">🆕 最新バージョンはこちら</button>
+                <button onclick="openLatestVersionPage()" class="btn-connect"><span class="pico" data-pico="sparkle" aria-hidden="true"></span> 最新バージョンはこちら</button>
                 <button onclick="closeUpdateInfoModal()" class="btn-secondary">閉じる</button>
             </div>
         </div>
@@ -1542,10 +1542,10 @@
             <div id="newUpdateNotes" class="upd-notes-scroll"></div>
             <div id="newUpdateHowto"></div>
             <div class="modal-btn-row">
-                <button onclick="openLatestVersionPage()" class="btn-connect">🆕 最新バージョンはこちら</button>
-                <button onclick="closeNewUpdateModal(); openUpdateInfoModal(true);" class="btn-secondary">📜 更新履歴を見る</button>
+                <button onclick="openLatestVersionPage()" class="btn-connect"><span class="pico" data-pico="sparkle" aria-hidden="true"></span> 最新バージョンはこちら</button>
+                <button onclick="closeNewUpdateModal(); openUpdateInfoModal(true);" class="btn-secondary"><span class="pico" data-pico="clock" aria-hidden="true"></span> 更新履歴を見る</button>
                 <button onclick="updSnoozeAsk()" class="btn-secondary">後で</button>
-                <button onclick="ignoreThisUpdateVersion()" class="btn-secondary">🙈 このバージョンを無視する</button>
+                <button onclick="ignoreThisUpdateVersion()" class="btn-secondary"><span class="pico" data-pico="ban" aria-hidden="true"></span> このバージョンを無視する</button>
                 <button onclick="closeNewUpdateModal()" class="btn-save">閉じる</button>
             </div>
         </div>
@@ -1558,7 +1558,7 @@
             <label class="input-label" for="seatPickerSelect">座席を選んで設定：</label>
             <div style="display: flex; gap: 8px; margin-bottom: 14px;">
                 <select id="seatPickerSelect" style="flex: 1; min-width: 0;"></select>
-                <button onclick="openSeatModalFromPicker()" class="btn-secondary btn-compact" style="width: auto; padding: 6px 8px; font-size: 13px;">📂 開く</button>
+                <button onclick="openSeatModalFromPicker()" class="btn-secondary btn-compact" style="width: auto; padding: 6px 8px; font-size: 13px;"><span class="pico" data-pico="folder" aria-hidden="true"></span> 開く</button>
             </div>
 
             <div style="border-top: 1px solid var(--seat-border); padding-top: 14px;">
@@ -1574,14 +1574,14 @@
             <p style="font-size: 12px; color: var(--text-sub); margin: 0 0 14px; line-height: 1.6;">ONにすると八百長モード中でも座席メニューや名簿で席を指定した生徒を、その指定席に座らせて「固定済み」として表示します。</p>
             <p data-plugin="yaocho" id="yaochoStatusText" style="font-size: 13px; color: var(--text-main); font-weight: bold; margin: 0 0 8px;">仕込み結果：未保存</p>
             <p style="font-size: 12px; color: var(--text-sub); margin: 0 0 14px; line-height: 1.6;">今、座席表に表示されている配置をそのまま仕込み結果として保存します。先に座席をクリックするなどして、仕込みたい配置に整えてから押してください。</p>
-            <button data-plugin="yaocho" onclick="saveYaochoResult()" class="btn-secondary btn-tint-amber" style="width: 100%; padding: 10px 16px; font-size: 13px; border-radius: 8px; margin: 0 0 8px; background-color: #d97706; color: white;">💾 今の配置を仕込み結果として保存</button>
-            <button data-plugin="yaocho" onclick="clearYaochoResult()" class="btn-delete" style="width: 100%; padding: 10px 16px; font-size: 13px; border-radius: 8px; margin: 0 0 14px;">🗑️ 仕込み結果を削除</button>
+            <button data-plugin="yaocho" onclick="saveYaochoResult()" class="btn-secondary btn-tint-amber" style="width: 100%; padding: 10px 16px; font-size: 13px; border-radius: 8px; margin: 0 0 8px; background-color: #d97706; color: white;"><span class="pico" data-pico="save" aria-hidden="true"></span> 今の配置を仕込み結果として保存</button>
+            <button data-plugin="yaocho" onclick="clearYaochoResult()" class="btn-delete" style="width: 100%; padding: 10px 16px; font-size: 13px; border-radius: 8px; margin: 0 0 14px;"><span class="pico" data-pico="trash" aria-hidden="true"></span> 仕込み結果を削除</button>
             </div>
 
             <div data-plugin="reasons" style="border-top: 1px solid var(--seat-border); padding-top: 14px; margin-bottom: 14px;">
                 <label style="font-size: 12px; font-weight: bold; color: #d97706; display: block; margin-bottom: 6px;">固定理由メモ</label>
                 <p style="font-size: 12px; color: var(--text-sub); margin: 0 0 10px; line-height: 1.6;">座席の固定やわがまま指定に付けたメモを、まとめて確認・編集できます。</p>
-                <button type="button" onclick="openMemoListModal()" class="btn-secondary btn-compact" style="width: auto; padding: 6px 12px; font-size: 12px; background-color: #d97706;">📒 メモの一覧を開く</button>
+                <button type="button" onclick="openMemoListModal()" class="btn-secondary btn-compact" style="width: auto; padding: 6px 12px; font-size: 12px; background-color: #d97706;"><span class="pico" data-pico="file" aria-hidden="true"></span> メモの一覧を開く</button>
             </div>
 
             <div style="border-top: 1px solid var(--seat-border); padding-top: 14px;">
@@ -1589,10 +1589,10 @@
                 <p style="font-size: 12px; color: var(--text-sub); margin: 0 0 10px; line-height: 1.6;">席替えのたびにこの2人が斜めも含めて隣や同じ班にならないよう自動で調整します。</p>
                 <div style="display: flex; gap: 6px; align-items: center; margin-bottom: 6px;">
                     <select id="separationSelectA" style="flex: 1; min-width: 0;"></select>
-                    <span style="flex-shrink: 0; font-size: 12px; color: var(--text-sub);">↔</span>
+                    <span style="flex-shrink: 0; font-size: 12px; color: var(--text-sub);">⇔</span>
                     <select id="separationSelectB" style="flex: 1; min-width: 0;"></select>
                 </div>
-                <button onclick="addSeparationPair()" class="btn-secondary btn-compact" style="width: auto; padding: 6px 12px; font-size: 12px; background-color: #f43f5e;">➕ 追加</button>
+                <button onclick="addSeparationPair()" class="btn-secondary btn-compact" style="width: auto; padding: 6px 12px; font-size: 12px; background-color: #f43f5e;"><span class="pico" data-pico="plus" aria-hidden="true"></span> 追加</button>
                 <div id="separationListBody" style="margin-top: 10px; max-height: 220px; overflow-y: auto;"></div>
             </div>
 
@@ -1601,10 +1601,10 @@
                 <p style="font-size: 12px; color: var(--text-sub); margin: 0 0 10px; line-height: 1.6;">席替えのたびにこの2人が斜めも含めて隣になるよう自動で調整します。支援が必要な子と頼れる子、見えにくい子と前の席の子などに使えます。席の指定がある人は動かせないので、近くにできないこともあります。</p>
                 <div style="display: flex; gap: 6px; align-items: center; margin-bottom: 6px;">
                     <select id="nearSelectA" style="flex: 1; min-width: 0;"></select>
-                    <span style="flex-shrink: 0; font-size: 12px; color: var(--text-sub);">↔</span>
+                    <span style="flex-shrink: 0; font-size: 12px; color: var(--text-sub);">⇔</span>
                     <select id="nearSelectB" style="flex: 1; min-width: 0;"></select>
                 </div>
-                <button onclick="addNearPair()" class="btn-secondary btn-compact" style="width: auto; padding: 6px 12px; font-size: 12px; background-color: #16a34a;">➕ 追加</button>
+                <button onclick="addNearPair()" class="btn-secondary btn-compact" style="width: auto; padding: 6px 12px; font-size: 12px; background-color: #16a34a;"><span class="pico" data-pico="plus" aria-hidden="true"></span> 追加</button>
                 <div id="nearListBody" style="margin-top: 10px; max-height: 220px; overflow-y: auto;"></div>
             </div>
 
@@ -1629,7 +1629,7 @@
                     </select>
                 </div>
                 <p id="avoidLayoutInfo" style="font-size: 12px; color: var(--text-sub); margin: 8px 0 8px; line-height: 1.6;"></p>
-                <button type="button" onclick="clearSeatLayoutLog(true)" class="btn-delete-mini btn-compact" style="width: auto; padding: 6px 12px; font-size: 12px;">🗑️ 席替えの履歴を消す</button>
+                <button type="button" onclick="clearSeatLayoutLog(true)" class="btn-delete-mini btn-compact" style="width: auto; padding: 6px 12px; font-size: 12px;"><span class="pico" data-pico="trash" aria-hidden="true"></span> 席替えの履歴を消す</button>
             </div>
 
             <div style="border-top: 1px solid var(--seat-border); padding-top: 14px; margin-top: 14px;">
@@ -1655,7 +1655,7 @@
             <p style="font-size: 12px; color: var(--text-sub); margin: -8px 0 14px; line-height: 1.6;">使いたい機能だけをオンにできます。切り替えは再読み込みの後に反映されます。</p>
             <div id="pluginList"></div>
             <div id="pluginMissing"></div>
-            <p class="config-note" id="pluginReloadNote" hidden>切り替えを反映するには、再読み込みが必要です。<button type="button" class="btn-secondary" onclick="SekigaeApp.reloadNow()" style="margin-top: 6px;">🔄 今すぐ再読み込みする</button></p>
+            <p class="config-note" id="pluginReloadNote" hidden>切り替えを反映するには、再読み込みが必要です。<button type="button" class="btn-secondary" onclick="SekigaeApp.reloadNow()" style="margin-top: 6px;"><span class="pico" data-pico="refresh" aria-hidden="true"></span> 今すぐ再読み込みする</button></p>
             <div class="modal-btn-row">
                 <button onclick="closePluginModal()" class="btn-secondary">閉じる</button>
             </div>
@@ -1675,7 +1675,7 @@
             <p class="config-note" data-keep="1">この名簿にすると今の名簿は置き換わります。</p>
             <div class="modal-btn-row">
                 <button type="button" onclick="closeRosterMapModal()" class="btn-secondary">キャンセル</button>
-                <button type="button" onclick="applyRosterMap()" class="btn-connect-mini" id="btnRosterMapGo" disabled>✅ この名簿にする</button>
+                <button type="button" onclick="applyRosterMap()" class="btn-connect-mini" id="btnRosterMapGo" disabled><span class="pico" data-pico="check" aria-hidden="true"></span> この名簿にする</button>
             </div>
         </div>
     </div>
@@ -1687,11 +1687,11 @@
             <div data-plugin="roster" class="re-tools">
                 <button type="button" class="btn-secondary btn-compact" id="reUndoBtn" onclick="undoRosterEditor()" disabled>元に戻す</button>
                 <button type="button" class="btn-secondary btn-compact" id="reRedoBtn" onclick="redoRosterEditor()" disabled>やり直す</button>
-                <button type="button" class="btn-secondary btn-compact" onclick="addEditorRows(1)">➕ 1行足す</button>
-                <button type="button" class="btn-secondary btn-compact" onclick="addEditorRows(10)">➕ 10行足す</button>
-                <button type="button" class="btn-secondary btn-compact" onclick="renumberEditorRows()">🔢 番号をつけ直す</button>
-                <button type="button" class="btn-secondary btn-compact" onclick="sortEditorRowsByReading()">🔤 ふりがな順に並べる</button>
-                <button type="button" class="btn-secondary btn-compact" onclick="clearEditorRows()">🧽 表を空にする</button>
+                <button type="button" class="btn-secondary btn-compact" onclick="addEditorRows(1)"><span class="pico" data-pico="plus" aria-hidden="true"></span> 1行足す</button>
+                <button type="button" class="btn-secondary btn-compact" onclick="addEditorRows(10)"><span class="pico" data-pico="plus" aria-hidden="true"></span> 10行足す</button>
+                <button type="button" class="btn-secondary btn-compact" onclick="renumberEditorRows()"><span class="pico" data-pico="hash" aria-hidden="true"></span> 番号をつけ直す</button>
+                <button type="button" class="btn-secondary btn-compact" onclick="sortEditorRowsByReading()"><span class="pico" data-pico="type" aria-hidden="true"></span> ふりがな順に並べる</button>
+                <button type="button" class="btn-secondary btn-compact" onclick="clearEditorRows()"><span class="pico" data-pico="reset" aria-hidden="true"></span> 表を空にする</button>
             </div>
             <div class="re-head"><span>番号</span><span>名前</span><span>ふりがな</span><span></span></div>
             <div data-plugin="roster" id="reRows" class="re-rows"></div>
@@ -1699,7 +1699,7 @@
             <ul data-plugin="roster" id="reIssues" class="rp-issues"></ul>
             <p data-plugin="roster" class="config-note" data-keep="1">書き出しは表に入れた内容がそのまま保存されます。「この名簿にする」を押すと今の名簿は置き換わります。</p>
             <div class="re-files">
-                <button data-plugin="roster" type="button" class="btn-secondary btn-compact" onclick="downloadRosterTemplate()">📥 ひな形をダウンロード</button>
+                <button data-plugin="roster" type="button" class="btn-secondary btn-compact" onclick="downloadRosterTemplate()"><span class="pico" data-pico="import" aria-hidden="true"></span> ひな形をダウンロード</button>
                 <div class="pop-wrap">
                     <button type="button" class="btn-secondary btn-compact" id="btnRosterEditorExportMenu" aria-haspopup="true" aria-expanded="false" onclick="togglePopMenu('rosterEditorExportMenu', event)">名簿を書き出す ▾</button>
                     <div class="pop-menu pop-menu-up" id="rosterEditorExportMenu" hidden>
@@ -1710,7 +1710,7 @@
             </div>
             <div data-plugin="roster" class="modal-btn-row">
                 <button type="button" onclick="closeRosterEditor()" class="btn-secondary">キャンセル</button>
-                <button type="button" onclick="applyRosterEditor()" class="btn-connect-mini" id="btnRosterEditorGo" disabled>✅ この名簿にする</button>
+                <button type="button" onclick="applyRosterEditor()" class="btn-connect-mini" id="btnRosterEditorGo" disabled><span class="pico" data-pico="check" aria-hidden="true"></span> この名簿にする</button>
             </div>
         </div>
     </div>
@@ -1726,7 +1726,7 @@
             <p class="config-note" data-keep="1">この名簿にすると今の名簿は置き換わります。</p>
             <div class="modal-btn-row">
                 <button type="button" onclick="closeRosterPasteModal()" class="btn-secondary">キャンセル</button>
-                <button type="button" onclick="applyRosterPaste()" class="btn-connect-mini" id="btnRosterPasteGo" disabled>✅ この名簿にする</button>
+                <button type="button" onclick="applyRosterPaste()" class="btn-connect-mini" id="btnRosterPasteGo" disabled><span class="pico" data-pico="check" aria-hidden="true"></span> この名簿にする</button>
             </div>
         </div>
     </div>
@@ -1745,14 +1745,14 @@
             <p class="config-note" data-keep="1">どちらも新しいクラスの記録はまっさらから始まります。席の履歴、指名の記録、統計の保存は前のクラスに残ります。お休みの印と指名から外す設定は外します。座席の列数と行数、班の設定は引き継ぎます。「クラス替えがある」を選ぶと離す設定、近くに置く設定、班の手動の色分けも消えます。離す設定と近くに置く設定は、クラスごとに分けて持っていないので、前のクラスに戻っても消えたままです。</p>
             <div class="modal-btn-row">
                 <button onclick="closePromoteModal()" class="btn-secondary">キャンセル</button>
-                <button onclick="confirmPromote()" class="btn-connect-mini" id="btnPromoteGo">🎓 進級させる</button>
+                <button onclick="confirmPromote()" class="btn-connect-mini" id="btnPromoteGo"><span class="pico" data-pico="cap" aria-hidden="true"></span> 進級させる</button>
             </div>
         </div>
     </div>
 
     <div id="deleteModalOverlay" class="modal-overlay" style="display: none;">
         <div class="modal-content">
-            <h4 style="color: #f43f5e; border-bottom-color: rgba(244, 63, 94, 0.2);">⚠️ 削除確認</h4>
+            <h4 style="color: #f43f5e; border-bottom-color: rgba(244, 63, 94, 0.2);"><span class="pico" data-pico="alert" aria-hidden="true"></span> 削除確認</h4>
             <p id="deleteModalMessage" style="font-size: 14px; margin: 15px 0; color: #334155; line-height: 1.5;"></p>
             <div class="modal-btn-row">
                 <button onclick="closeDeleteModal()" class="btn-secondary">キャンセル</button>
@@ -1763,7 +1763,7 @@
 
     <div id="secretModalOverlay" class="modal-overlay" style="display: none;">
         <div class="modal-content">
-            <h4>🤫 秘密の指定席コマンド</h4>
+            <h4><span class="pico" data-pico="lock" aria-hidden="true"></span> 秘密の指定席コマンド</h4>
             <p style="font-size: 13px; color: var(--text-sub); margin-bottom: 16px; line-height: 1.5;">
                 座席 <span id="secretTargetLabel" style="font-size: 15px; color: var(--text-main);"></span> にこっそり座らせたい生徒の「名前」または「番号」を入力してください。
             </p>

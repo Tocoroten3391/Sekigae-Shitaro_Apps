@@ -80,7 +80,7 @@ function closeEnvDraw() {
 function envShowSetup() {
     const saved = lsGet(ENV_ORDER_KEY, "number") === "random" ? "random" : "number";
     $id("envBody").innerHTML =
-        '<div class="env-setup"><div class="env-big">🎁</div>' +
+        '<div class="env-setup"><div class="env-big"><span class="pico ico-em" data-pico="gift" aria-hidden="true"></span></div>' +
         '<div style="font-size:20px;font-weight:700">' + envDraw.people.length + '人が封筒を1つずつ選びます</div>' +
         '<label>呼ぶ順番　<select id="envOrderSelect"><option value="number">出席番号順</option><option value="random">ランダム</option></select></label>' +
         '<button type="button" class="env-go" onclick="envStart()">はじめる</button>' +
@@ -147,7 +147,7 @@ function envReveal(p) {
     const rowText = p.row === 1 ? "一番前の列です" : "前から" + p.row + "列目です";
     $id("envReveal").innerHTML = '<div class="env-paper"><div class="env-who">' + envEsc(envWho(p)) + ' さんの席は</div>' +
         '<div class="env-seat">' + envEsc(p.label) + '</div><div class="env-row">' + rowText + '</div>' + envMapHtml(p) +
-        '<button type="button" class="env-next" id="envNextBtn">' + (last ? "おわり 🎉" : "次の人へ ▶") + '</button></div>';
+        '<button type="button" class="env-next" id="envNextBtn">' + (last ? "おわり" : "次の人へ") + '</button></div>';
     $id("envReveal").style.display = "flex";
     $id("envNextBtn").onclick = envNext;
     $id("envNextBtn").focus();
@@ -172,13 +172,13 @@ function envShowEnd() {
     let map = '<div class="env-map" style="grid-template-columns: repeat(' + cols + ', 1fr); max-width: 640px;">';
     for (let i = 0; i < cols * rows; i++) map += byIdx[i] ? '<div class="env-cell">' + envEsc(byIdx[i].name.slice(0, 4)) + '</div>' : '<div class="env-cell is-none"></div>';
     map += '</div>';
-    $id("envBody").innerHTML = '<div class="env-end"><div class="env-big" style="font-size:56px">🎉</div><div style="font-size:24px;font-weight:700">みんなの席が決まりました！</div>' + map +
+    $id("envBody").innerHTML = '<div class="env-end"><div class="env-big" style="font-size:56px"><span class="pico ico-em" data-pico="fireworks" aria-hidden="true"></span></div><div style="font-size:24px;font-weight:700">みんなの席が決まりました！</div>' + map +
         '<button type="button" class="env-go" onclick="closeEnvDraw()">とじる</button></div>';
 }
 
 const ENV_HTML = `
 <div id="envOverlay" class="env-overlay">
-    <div class="env-head"><h3>🎁 封筒くじ</h3><button type="button" class="env-quit" onclick="closeEnvDraw()">やめる</button></div>
+    <div class="env-head"><h3><span class="pico" data-pico="gift" aria-hidden="true"></span> 封筒くじ</h3><button type="button" class="env-quit" onclick="closeEnvDraw()">やめる</button></div>
     <div id="envBody" style="width:100%; display:flex; flex-direction:column; align-items:center;"></div>
 </div>
 <div id="envReveal" class="env-reveal"></div>`;
@@ -186,7 +186,7 @@ const ENV_HTML = `
 SekigaeApp.registerPlugin({
     id: "envelope",
     name: "封筒くじ",
-    version: "1.0",
+    version: "1.1",
     description: "席替えの結果を封筒を選んで開く形で、1人ずつ発表します。結果は席替えで先に決まっていて、どの封筒を選んでも呼ばれた人の席が出ます。",
     backupKeys: [ENV_ORDER_KEY],
     searchWords: "封筒 くじ くじ引き 発表 ふうとう 抽選 盛り上がる",

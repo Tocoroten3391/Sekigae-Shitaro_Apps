@@ -4,7 +4,7 @@ run("ロックと復旧コード", async ({ open, ok }) => {
     const p = await open();
     const locked = () => p.evaluate(() => isAppLocked()), err = () => p.text("#lockModalError");
     const ask = async () => { await p.evaluate(() => { closeLockModal(); if (!isAppLocked()) lockApp(); onLockButton(); }); await p.waitForTimeout(200); };
-    const submit = async f => { for (const k of Object.keys(f)) await p.fill("#" + k, f[k]); await p.click("#lockModalOkBtn"); await p.waitForTimeout(900); };
+    const submit = async f => { await p.waitForTimeout(150); /* 開いた直後に、入力欄へ移る動き（50ミリ秒後）を待ちます */ for (const k of Object.keys(f)) await p.fill("#" + k, f[k]); await p.click("#lockModalOkBtn"); await p.waitForTimeout(900); };
     const recover = (c, n) => submit({ lockRecoveryInput: c, lockNewPinInput: n, lockConfirmPinInput: n });
     const done = async () => { await p.check("#lockCodeSaved"); await p.click("#lockCodeDoneBtn"); await p.waitForTimeout(300); };
     await p.evaluate(() => onLockButton()); await submit({ lockNewPinInput: "4321", lockConfirmPinInput: "4321" });

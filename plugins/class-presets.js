@@ -267,7 +267,7 @@ function updatePresetRadioButtons() {
         pin.setAttribute("aria-pressed", p.pinned ? "true" : "false");
         pin.setAttribute("aria-label", p.pinned ? `「${name}」の固定をはずす` : `「${name}」を一覧の上に固定する`);
         pin.title = p.pinned ? "固定をはずす" : "一覧の上に固定する";
-        pin.innerHTML = '<span class="pico" data-pico="star" aria-hidden="true">⭐</span>';
+        pin.innerHTML = '<span class="pico" data-pico="star" aria-hidden="true"></span>';
         pin.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); togglePresetPin(name); });
         label.appendChild(pin);
         return label;

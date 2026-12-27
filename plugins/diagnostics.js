@@ -180,13 +180,13 @@ const DIAG_CSS = `
 const DIAG_HTML = `
 <div id="diagModalOverlay" class="modal-overlay" style="display: none;">
     <div class="modal-content" style="max-width: 600px; width: 95%; max-height: 92vh; overflow-y: auto;">
-        <h4 style="color: #0f766e;">🩺 動作の診断 <span data-diagtip="この端末での、起動の時間、計算の速さ、描画の速さ、メモリの使用量を測ります。測っている間（2秒程）は、画面を触らないでください。結果をもとに軽量モードなどの対処を勧めます。目安なのでその時の、他のアプリの使い方でも、変わります。"></span></h4>
+        <h4 style="color: #0f766e;"><span class="pico" data-pico="pulse" aria-hidden="true"></span> 動作の診断 <span data-diagtip="この端末での、起動の時間、計算の速さ、描画の速さ、メモリの使用量を測ります。測っている間（2秒程）は、画面を触らないでください。結果をもとに軽量モードなどの対処を勧めます。目安なのでその時の、他のアプリの使い方でも、変わります。"></span></h4>
         <div class="modal-btn-row" style="justify-content: flex-start; margin: 4px 0 8px;">
-            <button type="button" id="diagRunBtn" class="btn-save" onclick="diagRun()">▶️ 診断する</button>
+            <button type="button" id="diagRunBtn" class="btn-save" onclick="diagRun()"><span class="pico" data-pico="play" aria-hidden="true"></span> 診断する</button>
         </div>
         <div id="diagBody"></div>
         <div class="modal-btn-row">
-            <button type="button" id="diagCopyBtn" onclick="diagCopy()" class="btn-secondary">📋 結果をコピー</button>
+            <button type="button" id="diagCopyBtn" onclick="diagCopy()" class="btn-secondary"><span class="pico" data-pico="clipboard" aria-hidden="true"></span> 結果をコピー</button>
             <button type="button" onclick="closeDiagnostics()" class="btn-secondary">閉じる</button>
         </div>
     </div>

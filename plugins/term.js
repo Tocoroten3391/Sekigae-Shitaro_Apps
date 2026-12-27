@@ -111,7 +111,7 @@ SekigaeApp.registerPlugin({
     description: "記録・統計の画面に、「まとめ」のタブを出します。学期の終わりに指名や席が偏っていなかったかを確かめられます。",
     statsTabs: [{
         id: "summary",
-        label: "🧾 まとめ",
+        label: "まとめ",
         hideReset: true,
         hideCsv: true,
         paneHtml: "            <p style=\"font-size: 12px; color: var(--text-sub); margin: 0 0 10px; line-height: 1.6;\">学期の終わりに指名や席が偏っていなかったかを確かめます。席の集計は席替えの履歴から数えています。</p>\n            <div style=\"margin-bottom: 10px;\">\n                <label for=\"statsSummaryPeriod\" class=\"input-label\">席を集計する期間：</label>\n                <select id=\"statsSummaryPeriod\" onchange=\"setStatsSummaryPeriod(this.value)\"></select>\n            </div>\n            <div id=\"statsSummaryBody\" class=\"stats-summary-body\"></div>\n        ",

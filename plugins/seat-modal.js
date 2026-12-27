@@ -59,7 +59,7 @@ function openSeatModalFromPicker() {
     const btn = $id("configMenuBtn");
     if (container && container.classList.contains("open")) {
         container.classList.remove("open");
-        if (btn) { btn.textContent = "⚙️ 設定"; btn.classList.remove("is-open"); }
+        if (btn) { btn.textContent = "設定"; btn.classList.remove("is-open"); }
     }
     closeSeatSettingsModal();
     handleSeatClick(label);
@@ -153,7 +153,7 @@ function handleSeatClick(label) {
             else if (st.match(/\[自由行列:/)) currentAreaVal = "customRC"; 
             else if (st.match(/\[自由席:/)) currentAreaVal = "customSeats"; 
         }
-        areaSelect.innerHTML = `<option value="none">🔄 どこかの席でランダム</option><option value="fixed">📌 この席 ${label} で絶対固定</option><option value="row">${rowStr}行目の中でランダム</option><option value="col">${colStr}列目の中でランダム</option><option value="priority">優先席：視力・身長などのための前列・後列</option><option value="customRC">カスタム：行・列を複数選んでランダム</option><option value="customSeats">カスタム：座席を個別に選んでランダム</option>`;
+        areaSelect.innerHTML = `<option value="none">どこかの席でランダム</option><option value="fixed">この席 ${label} で絶対固定</option><option value="row">${rowStr}行目の中でランダム</option><option value="col">${colStr}列目の中でランダム</option><option value="priority">優先席：視力・身長などのための前列・後列</option><option value="customRC">カスタム：行・列を複数選んでランダム</option><option value="customSeats">カスタム：座席を個別に選んでランダム</option>`;
         areaSelect.value = currentAreaVal; 
         areaSelect.disabled = isEmpty || selectedIdx === -1;
         syncModalRangeSection(label, selectedIdx !== -1 ? lastRawList[selectedIdx] : "");
@@ -318,9 +318,9 @@ function applyStudentFromModal() {
             lastRawList[targetIdx] = `${cleanName} ${customTag}${reasonTag}`; 
             const customVal = customTag.replace(/^\[自由(?:行列|席):/, (areaRule === "customSeats" ? "席:" : "")).replace(/\]$/, "");
             if (areaRule === "priority") {
-                showToast(`${displayName} を ${getCustomRuleText(customVal).replace(/^\S+ /, "").replace("の優先席", "")} の優先席にし${isAbsent?'、欠席にし':''}ました。`, "success"); 
+                showToast(`${displayName} を ${getCustomRuleText(customVal).replace("の優先席", "")} の優先席にし${isAbsent?'、欠席にし':''}ました。`, "success"); 
             } else {
-                showToast(`${displayName} を ${getCustomRuleText(customVal).replace(/^\S+ /, "")} でランダム指定${isAbsent?'し、欠席にし':'し'}ました。`, "success"); 
+                showToast(`${displayName} を ${getCustomRuleText(customVal)} でランダム指定${isAbsent?'し、欠席にし':'し'}ました。`, "success"); 
             }
         } else { 
             lastRawList[targetIdx] = cleanName; 

@@ -5,11 +5,11 @@
 // ==========================================
 const SKIN_KEY = "seat_skin";
 const SKINS = [
-    { id: "none", icon: "▢", name: "普通", desc: "いつもの席です" },
-    { id: "cinema", icon: "🎬", name: "映画館", desc: "赤いビロードの席です" },
-    { id: "train", icon: "🚃", name: "電車", desc: "青い座席シートです" },
-    { id: "sushi", icon: "🍣", name: "回転寿司", desc: "お皿がならびます" },
-    { id: "map", icon: "📍", name: "地図", desc: "席が地図のピンになります" }
+    { id: "none", icon: "chair", name: "普通", desc: "いつもの席です" },
+    { id: "cinema", icon: "film", name: "映画館", desc: "赤いビロードの席です" },
+    { id: "train", icon: "train", name: "電車", desc: "青い座席シートです" },
+    { id: "sushi", icon: "disc", name: "回転寿司", desc: "お皿がならびます" },
+    { id: "map", icon: "map", name: "地図", desc: "席が地図のピンになります" }
 ];
 // 地図のピン（赤いしずく形）。席の下にならべます
 const SKIN_PIN = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 50'%3E%3Cpath d='M18 49C18 49 3 31 3 17.5A15 15 0 1 1 33 17.5C33 31 18 49 18 49Z' fill='%23ea4335' stroke='%23a52714' stroke-width='1.5'/%3E%3Ccircle cx='18' cy='17.5' r='6' fill='%238c1c13'/%3E%3C/svg%3E\")";
@@ -88,7 +88,7 @@ function skinRenderList() {
     const cur = skinCurrent();
     $id("skinList").innerHTML = SKINS.map(s => {
         const sample = '<div class="skin-sample sk-' + s.id + '"><div class="seat"><span class="seat-no">5</span><span class="seat-name">山田</span></div><div class="seat group-2"><span class="seat-no">12</span><span class="seat-name">佐藤</span></div></div>';
-        return '<div class="skin-card' + (s.id === cur ? " is-on" : "") + '" data-skin="' + s.id + '" role="button" tabindex="0"><b>' + s.icon + ' ' + s.name + '</b>' + sample + '<small>' + s.desc + '</small></div>';
+        return '<div class="skin-card' + (s.id === cur ? " is-on" : "") + '" data-skin="' + s.id + '" role="button" tabindex="0"><b>' + ico(s.icon) + ' ' + s.name + '</b>' + sample + '<small>' + s.desc + '</small></div>';
     }).join("");
     $id("skinList").querySelectorAll(".skin-card").forEach(c => {
         c.onclick = () => setSeatSkin(c.dataset.skin);
@@ -106,7 +106,7 @@ function closeSeatSkin() { $id("skinOverlay").style.display = "none"; }
 const SKIN_HTML = `
 <div id="skinOverlay" class="skin-overlay" onclick="if(event.target===this)closeSeatSkin()">
     <div class="skin-box">
-        <div class="skin-head"><h3>🚃 座席表の着せ替え</h3><button type="button" class="skin-x" onclick="closeSeatSkin()">とじる</button></div>
+        <div class="skin-head"><h3><span class="pico" data-pico="train" aria-hidden="true"></span> 座席表の着せ替え</h3><button type="button" class="skin-x" onclick="closeSeatSkin()">とじる</button></div>
         <div class="skin-list" id="skinList"></div>
         <p style="font-size:12px; color:#64748b; margin:10px 0 0;">班の色を付けた席や、黒板モードはそのままの見た目です。印刷と共有の画像は普通の見た目になります。</p>
     </div>
@@ -115,7 +115,7 @@ const SKIN_HTML = `
 SekigaeApp.registerPlugin({
     id: "seatskin",
     name: "座席表の着せ替え",
-    version: "1.1",
+    version: "1.2",
     description: "座席表の席を映画館・電車・回転寿司の見た目に変えます。画面に出ている座席表だけが変わり、印刷や共有の画像にはふくまれません。",
     backupKeys: [SKIN_KEY],
     searchWords: "着せ替え スキン 見た目 映画館 電車 回転寿司 デザイン テーマ",

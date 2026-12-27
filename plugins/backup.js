@@ -432,7 +432,7 @@ function showBackupReminder(reason) {
     else if (last) msg.textContent = `前回のバックアップから${Math.floor((Date.now() - last) / DAY_MS)}日たちました。記録を守るためにファイルに書き出しておきませんか。`;
     else msg.textContent = "バックアップをまだ取っていません。記録はこのブラウザの中にだけ保存されています。ファイルに書き出しておくと安心です。";
     bar.dataset.reason = reason || "";
-    if (btn) btn.textContent = reason === "autoPermission" ? "💾 今すぐ保存する" : (reason === "autoFail" ? "📁 保存先を選び直す" : "💾 バックアップする");
+    if (btn) btn.textContent = reason === "autoPermission" ? "今すぐ保存する" : (reason === "autoFail" ? "保存先を選び直す" : "バックアップする");
     bar.hidden = false;
     document.body.classList.add("has-backup-bar"); // 座席表の大きさを、残りの広さに合わせ直すきっかけにします
 }
@@ -560,7 +560,7 @@ function buildRestorePreviewHtml(items, data, when, n) {
     return `<strong>${when ? escapeStatsHtml(when) + " のバックアップ" : "バックアップ"}　${n}件${ver}</strong>`
         + (rows.length ? `<table class="rp-table"><thead><tr><th></th><th>バックアップ</th><th>今の端末</th></tr></thead><tbody>${rows.join("")}</tbody></table>` : "")
         + (notes.length ? `<ul class="rp-notes">${notes.join("")}</ul>` : "")
-        + `<button type="button" class="btn-secondary btn-compact" onclick="exportBackup()" style="width: auto; margin-top: 6px; padding: 6px 12px; font-size: 12px;">📤 復元の前に、今の内容を書き出す</button>`
+        + `<button type="button" class="btn-secondary btn-compact" onclick="exportBackup()" style="width: auto; margin-top: 6px; padding: 6px 12px; font-size: 12px;"><span class="pico" data-pico="export" aria-hidden="true"></span> 復元の前に、今の内容を書き出す</button>`
         + buildRestoreGroupsHtml(items)
         + `<br><span style="color:#dc2626;">復元すると選んだ内容はこのバックアップの内容で上書きされます。</span>`;
 }
@@ -634,7 +634,7 @@ function applyBackupImport() {
 SekigaeApp.registerPlugin({
     id: "backup",
     name: "バックアップと復元",
-    version: "1.0",
+    version: "1.1",
     required: true,
     description: "設定・記録の書き出し、自動バックアップ、復元、バックアップのお知らせです。"
 });

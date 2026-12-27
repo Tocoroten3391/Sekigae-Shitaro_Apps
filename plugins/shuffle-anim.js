@@ -765,7 +765,7 @@ function runSlotSeatAnimation(onDone, finalOverride) {
     let lockedPrev = 0;
     const finish = () => {
         if (classroom) classroom.classList.remove("slot-spinning");
-        if (sevens.jackpot) { playSlotJackpotSound(); launchConfetti(120); showToast("🎰 ラッキーセブン！7がそろいました！", "success"); }
+        if (sevens.jackpot) { playSlotJackpotSound(); launchConfetti(120); showToast("ラッキーセブン！7がそろいました！", "success"); }
         else if (sevens.reach) { playSlotFinishSound(); launchConfetti(36); showToast("リーチ！7が2つ並びました。", "success"); }
         else playSlotFinishSound();
         endShuffleAnim();
@@ -854,7 +854,7 @@ SekigaeApp.registerPlugin({
     mount(app) {
         // 演出の一覧に、「1席ずつ止まるスロット」を足します
         const group = document.querySelector('#animationSelect optgroup[data-scope="basic"]');
-        if (group && !group.querySelector('option[value="slotseat"]')) group.insertAdjacentHTML("beforeend", '<option value="slotseat">🎰 38. 1席ずつ止まるスロット</option>');
+        if (group && !group.querySelector('option[value="slotseat"]')) group.insertAdjacentHTML("beforeend", '<option value="slotseat" data-ico="slot">38. 1席ずつ止まるスロット</option>');
         app.insertInto("guide-faq", "<li><strong>1席ずつ止まるスロットで、紙吹雪を出したい</strong>：席替えの演出で「1席ずつ止まるスロット」を選びます。座席表の左上から、1席ずつ名前が止まります。出席番号が7・17・27…の人が同じ行か同じ列に3人そろうと、「ラッキーセブン」で紙吹雪が出ます。隣り合う2人は「リーチ」で、小さな紙吹雪です。</li>");
     }
 });

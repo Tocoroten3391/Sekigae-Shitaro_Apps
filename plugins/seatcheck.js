@@ -163,7 +163,7 @@ function buildSeatCheckReport() {
             if (p.type === "fixed" || p.type === "secret") { ok = label === p.fixedLabel; text = p.type === "secret" ? "ひみつの固定席" : `${p.fixedLabel}に固定`; }
             else if (p.type === "row") { ok = seat.row === String(p.areaVal); text = `${p.areaVal}行目`; }
             else if (p.type === "col") { ok = seat.col === p.areaVal; text = `${p.areaVal}列目`; }
-            else if (p.type === "custom") { ok = isSeatInCustom(seat, p.areaVal, rows); text = getCustomRuleText(p.areaVal).replace(/^\S+ /, ""); }
+            else if (p.type === "custom") { ok = isSeatInCustom(seat, p.areaVal, rows); text = getCustomRuleText(p.areaVal); }
             if (!ok) ng.push(`${k}　${text}`);
         });
         if (ng.length > 0) add("warn", "わがまま指定を守れていない人がいます", ng, "指定した席や範囲を他の人と取り合っていないか、名簿を確認してください。");
@@ -202,7 +202,7 @@ function updateSeatCheckButton() {
     if (hasSeats) {
         const r = buildSeatCheckReport();
         warn = r.warn;
-        btn.textContent = warn > 0 ? `⚠️ 結果のチェック　注意${warn}件` : "結果のチェック";
+        btn.textContent = warn > 0 ? `結果のチェック　注意${warn}件` : "結果のチェック";
         btn.classList.toggle("has-warn", warn > 0);
     }
     // 「ほかの操作」のメニューを閉じていても、注意があることが分かるように、ボタンに印を付けます
@@ -232,9 +232,9 @@ function openSeatCheck() {
         sum.textContent = r.warn > 0 ? `注意が${r.warn}件あります。` : "気になる点はありませんでした。";
         sum.className = "seatcheck-summary " + (r.warn > 0 ? "is-warn" : "is-ok");
     }
-    const mark = { ok: "✅", warn: "⚠️", info: "ℹ️" };
+    const mark = { ok: "check", warn: "alert", info: "info" };
     body.innerHTML = r.items.map(it =>
-        `<div class="seatcheck-item is-${it.level}"><span class="seatcheck-mark">${mark[it.level]}</span><div class="seatcheck-main"><div class="seatcheck-title">${escapeStatsHtml(it.title)}</div>` +
+        `<div class="seatcheck-item is-${it.level}"><span class="seatcheck-mark">${ico(mark[it.level], true)}</span><div class="seatcheck-main"><div class="seatcheck-title">${escapeStatsHtml(it.title)}</div>` +
         it.lines.map(l => `<div class="seatcheck-line">${escapeStatsHtml(l)}</div>`).join("") +
         (it.hint ? `<div class="seatcheck-hint">${escapeStatsHtml(it.hint)}</div>` : "") + `</div></div>`
     ).join("");
@@ -272,7 +272,7 @@ function reshuffleFromCheck() {
 SekigaeApp.registerPlugin({
     id: "seatcheck",
     name: "結果のチェック",
-    version: "1.0",
+    version: "1.1",
     description: "席替えの結果に気になる点がないかを確かめます。",
     stubs: ["syncSeatToolsRow", "updateSeatCheckButton"]
 });

@@ -14,7 +14,7 @@ function updateCompareButton() {
     const hasList = lastRawList && lastRawList.length > 0;
     const isBlackboard = document.body.classList.contains("blackboard-active");
     btn.style.display = (hasList && !isBlackboard && seatLayoutLog.length >= 2) ? "block" : "none";
-    btn.textContent = compareOn ? "🙈 比較を閉じる" : "前回と比べる";
+    btn.textContent = compareOn ? "比較を閉じる" : "前回と比べる";
     syncSeatToolsRow();
 }
 function toggleCompare() {

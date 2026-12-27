@@ -138,7 +138,7 @@ function renderFortuneResult() {
     const tops = list.filter(x => x.f.stars === best);
     const t = new Date();
     const teacher = fortuneFor("先生", fortuneToday());
-    $id("fortuneBest").innerHTML = `<div class="fortune-best-title">🌟 今日のベスト席（${fortuneStarText(best)}）</div>` +
+    $id("fortuneBest").innerHTML = `<div class="fortune-best-title"><span class="pico" data-pico="star" aria-hidden="true"></span> 今日のベスト席（${fortuneStarText(best)}）</div>` +
         `<div>${tops.slice(0, 4).map(x => `<b>${fortuneEsc(x.label)}</b> ${fortuneEsc(x.name)}`).join("　")}${tops.length > 4 ? "　ほか" + (tops.length - 4) + "人" : ""}</div>` +
         `<div class="fortune-teacher">先生のラッキーアイテムは「${fortuneEsc(teacher.item)}」、ラッキーカラーは「${fortuneEsc(teacher.color.n)}」です。</div>`;
     const rows = list.slice().sort((a, b) => b.f.stars - a.f.stars || a.idx - b.idx);
@@ -154,9 +154,9 @@ function renderFortuneResult() {
 const FORTUNE_HTML = `
 <div id="fortuneModalOverlay" class="modal-overlay" style="display: none;">
     <div class="modal-content" style="max-width: 640px; width: 95%;">
-        <h4 style="color: #7c3aed;">🔮 席替え占い</h4>
+        <h4 style="color: #7c3aed;"><span class="pico" data-pico="sparkle" aria-hidden="true"></span> 席替え占い</h4>
         <p id="fortuneDate" class="config-note" data-keep="1" style="margin: -6px 0 8px;"></p>
-        <div id="fortuneBall" class="fortune-ball" style="display: none;">🔮<div>占っています…</div></div>
+        <div id="fortuneBall" class="fortune-ball" style="display: none;"><span class="pico ico-em" data-pico="sparkle" aria-hidden="true"></span><div>占っています…</div></div>
         <div id="fortuneResult" style="display: none;">
             <div id="fortuneBest" class="fortune-best"></div>
             <div id="fortuneRows" class="fortune-rows"></div>
@@ -166,7 +166,7 @@ const FORTUNE_HTML = `
             <span class="switch-label">座席表に星の数を出す<span data-ftip="占いの結果は今日の日付と生徒と席から決まります。同じ日の同じ席なら、何度見ても同じ結果です。席替えをすると結果も変わります。占いは遊びです。"></span></span>
         </div>
         <div class="modal-btn-row">
-            <button id="fortuneAgainBtn" onclick="fortuneStartReading()" class="btn-secondary">🔮 もう一度、占う</button>
+            <button id="fortuneAgainBtn" onclick="fortuneStartReading()" class="btn-secondary"><span class="pico" data-pico="sparkle" aria-hidden="true"></span> もう一度、占う</button>
             <button onclick="closeFortuneModal()" class="btn-secondary">閉じる</button>
         </div>
     </div>
@@ -176,7 +176,7 @@ const FORTUNE_HTML = `
 SekigaeApp.registerPlugin({
     id: "fortune",
     name: "席替え占い",
-    version: "1.0",
+    version: "1.1",
     description: "席替えの後に生徒ごとの「今日の運勢」を出します。星の数、ラッキーアイテム、ラッキーカラー、ひとことが出ます。座席表に星を出すこともできます。",
     backupKeys: [FORTUNE_BADGE_KEY],
     searchWords: "占い 運勢 星 ラッキー おみくじ 席替え占い",

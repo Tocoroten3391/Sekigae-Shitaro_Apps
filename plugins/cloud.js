@@ -62,7 +62,7 @@ function openHistoryModal() {
         body.innerHTML = res.items.map(item => `
             <div class="history-row">
                 <span>${formatRelativeTime(item.savedAt)}<br><small style="color: var(--text-sub);">${new Date(item.savedAt).toLocaleString('ja-JP')}</small></span>
-                <button onclick="restoreHistoryItem('${item.historyId}')" class="btn-secondary btn-compact" style="width: auto; padding: 6px 12px; font-size: 12px;">↩️ この状態に戻す</button>
+                <button onclick="restoreHistoryItem('${item.historyId}')" class="btn-secondary btn-compact" style="width: auto; padding: 6px 12px; font-size: 12px;"><span class="pico" data-pico="undo" aria-hidden="true"></span> この状態に戻す</button>
             </div>
         `).join("");
     });
@@ -112,8 +112,8 @@ function renderSpecialSlots() {
                     ${slot.occupied ? `<br><small style="color: var(--text-sub);">${formatRelativeTime(slot.savedAt)}保存</small>` : ""}
                 </span>
                 <span style="display: flex; gap: 6px; flex-shrink: 0;">
-                    ${slot.occupied ? `<button onclick="restoreSpecialSlot(${slot.slotIndex})" class="btn-secondary btn-compact" style="width: auto; padding: 6px 10px; font-size: 12px;">♻️ 復元</button>` : ""}
-                    <button onclick="saveToSpecialSlot(${slot.slotIndex})" class="btn-secondary btn-compact" style="width: auto; padding: 6px 10px; font-size: 12px; background-color: #d97706;">💾 保存</button>
+                    ${slot.occupied ? `<button onclick="restoreSpecialSlot(${slot.slotIndex})" class="btn-secondary btn-compact" style="width: auto; padding: 6px 10px; font-size: 12px;"><span class="pico" data-pico="refresh" aria-hidden="true"></span> 復元</button>` : ""}
+                    <button onclick="saveToSpecialSlot(${slot.slotIndex})" class="btn-secondary btn-compact" style="width: auto; padding: 6px 10px; font-size: 12px; background-color: #d97706;"><span class="pico" data-pico="save" aria-hidden="true"></span> 保存</button>
                 </span>
             </div>
         `).join("");

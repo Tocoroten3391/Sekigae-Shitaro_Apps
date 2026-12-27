@@ -121,7 +121,7 @@ function renderGroupColorPalette() {
     const eraser = document.createElement("button");
     eraser.type = "button";
     eraser.className = "group-color-swatch is-eraser" + (selectedGroupColorTarget === 0 ? " is-selected" : "");
-    eraser.textContent = "🧹 無色に戻す";
+    setIco(eraser, "broom", "無色に戻す");
     eraser.onclick = () => selectGroupColorTarget(0);
     container.appendChild(eraser);
 

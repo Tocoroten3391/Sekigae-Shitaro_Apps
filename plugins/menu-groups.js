@@ -11,7 +11,7 @@ function mgSetOpen(open) {
     if (!box || !head) return;
     box.hidden = !open;
     head.setAttribute("aria-expanded", String(open));
-    head.textContent = open ? "🎭 演出 ▴" : "演出 ▾";
+    head.textContent = open ? "演出 ▴" : "演出 ▾";
     lsSet(MG_OPEN_KEY, open ? "1" : "0");
 }
 

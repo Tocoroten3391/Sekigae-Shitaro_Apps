@@ -151,7 +151,7 @@ function wishDecorate() {
         if (!e || !(e.w || e.a || e.n || e.t)) return;
         const tag = document.createElement("span");
         tag.className = "seat-wish";
-        tag.textContent = "🙋";
+        tag.innerHTML = ico("hand", true);
         tag.title = [e.w ? wishZoneLabel(e.w) + "を希望" : "", e.a ? wishZoneLabel(e.a) + "は避けたい" : "", e.n ? e.n + "さんの近くを希望" : "", e.t || ""].filter(Boolean).join("　");
         el.appendChild(tag);
     });
@@ -320,7 +320,7 @@ const WISH_HTML = `
         <div class="modal-btn-row">
             <button type="button" class="btn-secondary" onclick="clearWishAll()">全て消す</button>
             <button type="button" class="btn-secondary" onclick="closeWishModal()">キャンセル</button>
-            <button type="button" class="btn-save" onclick="saveWishModal()">✅ 保存</button>
+            <button type="button" class="btn-save" onclick="saveWishModal()"><span class="pico" data-pico="check" aria-hidden="true"></span> 保存</button>
         </div>
     </div>
 </div>`;

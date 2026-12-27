@@ -301,7 +301,7 @@ function renderStatsArchiveList(archives) {
     }
     box.innerHTML = archives.slice().reverse().map(a => {
         const total = Object.values(a.nom || {}).reduce((sum, v) => sum + (v.count || 0), 0);
-        return `<div class="stats-archive-item"><div class="stats-archive-info"><strong>${escapeStatsHtml(a.name)}</strong><span>${formatStatsDate(a.savedAt)} 保存・指名 ${total}回</span></div><div class="stats-archive-actions"><button type="button" class="btn-secondary btn-compact" onclick="viewStatsArchive('${a.id}')">👀 見る</button><button type="button" class="btn-delete-mini btn-compact" onclick="deleteStatsArchive('${a.id}')">🗑️ 削除</button></div></div>`;
+        return `<div class="stats-archive-item"><div class="stats-archive-info"><strong>${escapeStatsHtml(a.name)}</strong><span>${formatStatsDate(a.savedAt)} 保存・指名 ${total}回</span></div><div class="stats-archive-actions"><button type="button" class="btn-secondary btn-compact" onclick="viewStatsArchive('${a.id}')"><span class="pico" data-pico="eye" aria-hidden="true"></span> 見る</button><button type="button" class="btn-delete-mini btn-compact" onclick="deleteStatsArchive('${a.id}')"><span class="pico" data-pico="trash" aria-hidden="true"></span> 削除</button></div></div>`;
     }).join("");
 }
 

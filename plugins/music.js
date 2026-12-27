@@ -766,7 +766,7 @@ function musicSetStatus(text) { const e = $id("musicStatus"); if (e) e.textConte
 function musicUpdateBatchBtn() {
     const b = $id("musicBatchBtn");
     if (!b) return;
-    b.textContent = musicBatchBusy ? "⏹ 調べるのを止める" : "まとめて調べる";
+    b.textContent = musicBatchBusy ? "調べるのを止める" : "まとめて調べる";
 }
 async function musicLookupBatch(list, auto) {
     if (musicBatchBusy) { musicBatchStop = true; return; }
@@ -921,7 +921,7 @@ async function musicAlbSearch() {
         if (!musicAlb) return;
         if (!list.length) { msg.textContent = "見つかりませんでした。アルバム名や歌手名を直して、もう一度調べてみてください。"; return; }
         msg.textContent = "このアルバムだ、と思うものを選んでください。";
-        box.innerHTML = list.map((c, k) => `<button type="button" class="music-cand" data-k="${k}"><span class="music-cand-img">${c.thumb ? `<img src="${musicEsc(c.thumb)}" alt="" loading="lazy">` : "💿"}</span><span class="music-cand-text"><b>${musicEsc(c.name)}</b><small>${musicEsc(c.artist)}${c.year ? " ・ " + musicEsc(c.year) : ""}${c.count ? " ・ " + c.count + "曲" : ""}</small></span></button>`).join("");
+        box.innerHTML = list.map((c, k) => `<button type="button" class="music-cand" data-k="${k}"><span class="music-cand-img">${c.thumb ? `<img src="${musicEsc(c.thumb)}" alt="" loading="lazy">` : ico("disc", true)}</span><span class="music-cand-text"><b>${musicEsc(c.name)}</b><small>${musicEsc(c.artist)}${c.year ? " ・ " + musicEsc(c.year) : ""}${c.count ? " ・ " + c.count + "曲" : ""}</small></span></button>`).join("");
         box._cands = list;
     } catch (e) {
         msg.textContent = e && (e.status === 403 || e.status === 429) ? "調べすぎでしばらく使えません。少し待ってから、もう一度やってください。" : "ネットにつながりませんでした。つながってから、もう一度やってください。";
@@ -1613,7 +1613,7 @@ function musicRenderList() {
                 let gsub = "";
                 if (mode === "album") gsub = [...new Set(members.map(x => x.meta && x.meta.artist).filter(Boolean))].slice(0, 2).join("、");
                 else { const n = new Set(members.map(x => x.meta && x.meta.album).filter(Boolean)).size; gsub = n ? "アルバム " + n + "枚" : ""; }
-                head = `<li class="music-group" data-gi="${i}"><span class="music-group-text"><b>${musicEsc(g.label)}</b>${gsub ? `<small>${musicEsc(gsub)}</small>` : ""}</span><span class="music-group-count">${members.length}曲</span>${mode === "album" ? `<button type="button" class="music-group-btn" data-album-gi="${i}" title="このアルバムの情報をまとめて調べる" aria-label="「${musicEsc(g.label)}」の情報をまとめて調べる">💿</button>` : ""}</li>`;
+                head = `<li class="music-group" data-gi="${i}"><span class="music-group-text"><b>${musicEsc(g.label)}</b>${gsub ? `<small>${musicEsc(gsub)}</small>` : ""}</span><span class="music-group-count">${members.length}曲</span>${mode === "album" ? `<button type="button" class="music-group-btn" data-album-gi="${i}" title="このアルバムの情報をまとめて調べる" aria-label="「${musicEsc(g.label)}」の情報をまとめて調べる">${ico("disc")}</button>` : ""}</li>`;
             }
         }
         return head + `<li class="music-item${cur ? " is-current" : ""}" data-i="${i}" data-n="${pos}"><button type="button" class="music-item-play" data-i="${i}" title="${musicEsc(title + (sub ? "　" + sub : ""))}"><span class="music-item-mark">${cur && musicIsPlaying() ? "♪" : pos}</span><span class="music-item-text"><span class="music-item-name">${musicEsc(title)}</span>${sub ? `<span class="music-item-sub">${musicEsc(sub)}</span>` : ""}</span></button><button type="button" class="music-item-edit" data-edit="${i}" aria-label="「${musicEsc(title)}」の情報を見る・直す" title="曲の情報を見る・直す">✎</button><button type="button" class="music-item-del" data-del="${i}" aria-label="「${musicEsc(title)}」を消す" title="消す">✕</button></li>`;
@@ -1653,13 +1653,13 @@ function musicRenderNow() {
 function musicUpdateUi() {
     const playing = musicIsPlaying();
     const play = $id("musicPlayBtn");
-    if (play) { play.textContent = playing ? "⏸" : "▶"; play.setAttribute("aria-label", playing ? "一時停止" : "再生"); }
+    if (play) { setIco(play, playing ? "pause" : "play"); play.setAttribute("aria-label", playing ? "一時停止" : "再生"); }
     const shuf = $id("musicShuffleBtn");
     if (shuf) { shuf.classList.toggle("is-on", musicShuffleOn()); shuf.setAttribute("aria-pressed", String(musicShuffleOn())); shuf.title = musicShuffleOn() ? "シャッフル：オン" : "シャッフル：オフ"; }
     const rep = $id("musicRepeatBtn");
     if (rep) {
         const m = musicRepeatMode();
-        rep.textContent = m === "one" ? "🔂" : "🔁";
+        setIco(rep, m === "one" ? "repeat1" : "repeat");
         rep.classList.toggle("is-on", m !== "off");
         rep.title = m === "one" ? "くり返し：1曲" : (m === "all" ? "くり返し：全部" : "くり返し：しない");
         rep.setAttribute("aria-label", rep.title);
@@ -1859,6 +1859,7 @@ body.config-wide:has(#configContainer.open) #musicPlayerBtn, body.config-wide:ha
 #musicPanel .music-spad-edit:hover { background: rgba(0, 0, 0, 0.55); }
 #musicPanel .music-emoji-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
 #musicPanel .music-emoji-btn { width: 34px; height: 34px; padding: 0; border: 1px solid var(--seat-border); border-radius: 10px; background: transparent; font-size: 18px; cursor: pointer; }
+#musicPanel .music-emoji-btn.is-sel { outline: 3px solid #6366f1; outline-offset: 1px; }
 #musicPanel .music-emoji-btn:hover { background: rgba(127, 127, 127, 0.18); }
 #musicPanel .music-swatch { width: 30px; height: 30px; padding: 0; border: 3px solid transparent; border-radius: 50%; background: var(--pc); cursor: pointer; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2); }
 #musicPanel .music-swatch.is-sel { border-color: var(--card-bg); box-shadow: 0 0 0 3px var(--text-main); }
@@ -2280,7 +2281,7 @@ function musicStopBuild() {
     o.setAttribute("role", "dialog");
     o.setAttribute("aria-modal", "true");
     o.setAttribute("aria-label", "ストップ指名");
-    o.innerHTML = `<div class="music-stop-inner"><div class="music-stop-hint" id="musicStopHint" aria-live="polite"></div><div class="music-stop-name" id="musicStopName">　</div><button type="button" class="music-stop-btn" id="musicStopBtn">STOP!</button><div class="music-stop-actions"><button type="button" id="musicStopAgain" hidden>🔁 もう一回</button><button type="button" id="musicStopClose">とじる</button></div></div>`;
+    o.innerHTML = `<div class="music-stop-inner"><div class="music-stop-hint" id="musicStopHint" aria-live="polite"></div><div class="music-stop-name" id="musicStopName">　</div><button type="button" class="music-stop-btn" id="musicStopBtn">STOP!</button><div class="music-stop-actions"><button type="button" id="musicStopAgain" hidden><span class="pico" data-pico="repeat" aria-hidden="true"></span> もう一回</button><button type="button" id="musicStopClose">とじる</button></div></div>`;
     document.body.appendChild(o);
     $id("musicStopBtn").addEventListener("click", musicStopPress);
     $id("musicStopAgain").addEventListener("click", musicStopRound);
@@ -2314,7 +2315,7 @@ function musicStopPress() {
     s.last = s.shown;
     $id("musicStopName").textContent = s.shown;
     $id("musicStopName").className = "music-stop-name is-decided";
-    $id("musicStopHint").textContent = "🎯 当たったのは…";
+    setIco($id("musicStopHint"), "target", "当たったのは…");
     $id("musicStopBtn").hidden = true; $id("musicStopAgain").hidden = false;
     if (musicIsPlaying()) musicSpinStop();
     musicPad("fanfare");
@@ -2433,7 +2434,10 @@ const MUSIC_PAD_MAX = 40;
 const MUSIC_PAD_MAX_BYTES = 10 * 1024 * 1024;     // 1つの効果音の大きさの上限
 const MUSIC_PAD_MAX_SEC = 120;                    // 1つの効果音の長さの上限
 const MUSIC_PAD_COLORS = ["#3b82f6", "#ef4444", "#f59e0b", "#22c55e", "#a855f7", "#ec4899", "#14b8a6", "#64748b"];
-const MUSIC_PAD_EMOJI = ["🔔", "🥁", "🎺", "👏", "🎉", "😂", "😱", "✨", "🚨", "🎵", "🐶", "🐱"];
+const MUSIC_PAD_ICONS = { bell: "ベル", drum: "太鼓", trumpet: "ラッパ", hand: "手", fireworks: "花火", smile: "笑顔", shock: "驚き", sparkle: "きらめき", siren: "サイレン", music: "音符", paw: "足あと", star: "星" };
+// 前の版では絵文字で保存していました。読み込む時に、近いアイコンに直します
+const MUSIC_PAD_OLD = { 0x1F514: "bell", 0x1F941: "drum", 0x1F3BA: "trumpet", 0x1F44F: "hand", 0x1F389: "fireworks", 0x1F602: "smile", 0x1F631: "shock", 0x2728: "sparkle", 0x1F6A8: "siren", 0x1F3B5: "music", 0x1F436: "paw", 0x1F431: "paw" };
+function musicPadIcon(v) { const s = String(v || ""); return Object.prototype.hasOwnProperty.call(MUSIC_PAD_ICONS, s) ? s : (MUSIC_PAD_OLD[s.codePointAt(0)] || "music"); }
 const MUSIC_PAD_KEYCHARS = "1234567890";
 let musicPads = [];              // { id, name, size, blob, order, emoji, color, vol, mode, buf, voices }
 let musicPadEditing = null;
@@ -2444,7 +2448,7 @@ function musicPadRecord(p) { return { id: p.id, name: p.name, size: p.size, blob
 function musicPadFromRecord(r) {
     const mode = r.mode === "overlap" || r.mode === "loop" ? r.mode : "once";
     const vol = Number(r.vol);
-    return { id: String(r.id), name: String(r.name || "効果音").slice(0, 30), size: Number(r.size) || 0, blob: r.blob, order: Number(r.order) || 0, emoji: String(r.emoji || "🔔").slice(0, 4), color: MUSIC_PAD_COLORS.includes(r.color) ? r.color : MUSIC_PAD_COLORS[0], vol: isFinite(vol) ? Math.max(0, Math.min(200, vol)) : 100, mode, buf: null, voices: new Set(), decoding: null };
+    return { id: String(r.id), name: String(r.name || "効果音").slice(0, 30), size: Number(r.size) || 0, blob: r.blob, order: Number(r.order) || 0, emoji: musicPadIcon(r.emoji || "bell"), color: MUSIC_PAD_COLORS.includes(r.color) ? r.color : MUSIC_PAD_COLORS[0], vol: isFinite(vol) ? Math.max(0, Math.min(200, vol)) : 100, mode, buf: null, voices: new Set(), decoding: null };
 }
 function musicPadDbRun(mode, fn) {
     return musicOpenDb().then(db => new Promise(resolve => {
@@ -2486,7 +2490,7 @@ function musicPadRender() {
     if (!g) return;
     const keys = musicPadKeysOn();
     if (!musicPads.length) g.innerHTML = '<div class="music-empty music-padgrid-empty">効果音はまだありません。「効果音を追加」から、音のファイルを入れてください。</div>';
-    else g.innerHTML = musicPads.map((p, i) => `<div class="music-spad-wrap"><button type="button" class="music-spad${p.voices.size ? " is-ringing" : ""}" data-spad="${musicEsc(p.id)}" style="--pc:${p.color}" title="${musicEsc(p.name)}" aria-label="${musicEsc(p.name)}を鳴らす"><span class="music-spad-emoji" aria-hidden="true">${musicEsc(p.emoji)}</span><span class="music-spad-name">${musicEsc(p.name)}</span>${keys && i < 10 ? `<kbd>${MUSIC_PAD_KEYCHARS[i]}</kbd>` : ""}</button><button type="button" class="music-spad-edit" data-spad-edit="${musicEsc(p.id)}" aria-label="「${musicEsc(p.name)}」を直す" title="直す">✎</button></div>`).join("");
+    else g.innerHTML = musicPads.map((p, i) => `<div class="music-spad-wrap"><button type="button" class="music-spad${p.voices.size ? " is-ringing" : ""}" data-spad="${musicEsc(p.id)}" style="--pc:${p.color}" title="${musicEsc(p.name)}" aria-label="${musicEsc(p.name)}を鳴らす"><span class="music-spad-emoji" aria-hidden="true">${ico(p.emoji, true)}</span><span class="music-spad-name">${musicEsc(p.name)}</span>${keys && i < 10 ? `<kbd>${MUSIC_PAD_KEYCHARS[i]}</kbd>` : ""}</button><button type="button" class="music-spad-edit" data-spad-edit="${musicEsc(p.id)}" aria-label="「${musicEsc(p.name)}」を直す" title="直す">✎</button></div>`).join("");
     musicPadUiUpdate();
 }
 async function musicPadBuffer(p) {
@@ -2557,7 +2561,7 @@ async function musicPadAdd(fileList) {
         if (f.size > MUSIC_PAD_MAX_BYTES) { big++; continue; }
         const name = musicTrackName(f).slice(0, 30);
         if (musicPads.some(p => p.name === name && p.size === f.size)) { dup++; continue; }
-        const p = musicPadFromRecord({ id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), name, size: f.size, blob: f, order: Date.now() + added, emoji: MUSIC_PAD_EMOJI[musicPads.length % MUSIC_PAD_EMOJI.length], color: MUSIC_PAD_COLORS[musicPads.length % MUSIC_PAD_COLORS.length], vol: 100, mode: "once" });
+        const p = musicPadFromRecord({ id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), name, size: f.size, blob: f, order: Date.now() + added, emoji: Object.keys(MUSIC_PAD_ICONS)[musicPads.length % Object.keys(MUSIC_PAD_ICONS).length], color: MUSIC_PAD_COLORS[musicPads.length % MUSIC_PAD_COLORS.length], vol: 100, mode: "once" });
         musicPads.push(p);
         added++;
         await musicPadSave(p);
@@ -2585,11 +2589,13 @@ function musicPadClearAll() {
     showToast("効果音を全て消しました。", "success");
 }
 // ---- 効果音を直す
-function musicPadEditFill() {
+function musicPadEditFill(iconOnly) {
     const ed = musicPadEditing, p = ed && musicPadFind(ed.id);
     if (!p) return;
     $id("musicPadEditFile").textContent = `${p.name}　${(p.size / 1024 < 1024 ? Math.round(p.size / 1024) + " KB" : (p.size / 1048576).toFixed(1) + " MB")}${p.buf ? "　" + p.buf.duration.toFixed(1) + "秒" : ""}`;
-    $id("musicPadName").value = ed.name; $id("musicPadEmoji").value = ed.emoji;
+    document.querySelectorAll("#musicPadEmojiQuick .music-emoji-btn").forEach(b => { const on = b.dataset.emoji === ed.emoji; b.classList.toggle("is-sel", on); b.setAttribute("aria-pressed", String(on)); });
+    if (iconOnly) return;
+    $id("musicPadName").value = ed.name;
     $id("musicPadVolEach").value = String(ed.vol); $id("musicPadVolEachVal").textContent = ed.vol + "%";
     $id("musicPadMode").value = ed.mode;
     document.querySelectorAll("#musicPadColors .music-swatch").forEach(b => { const on = b.dataset.color === ed.color; b.classList.toggle("is-sel", on); b.setAttribute("aria-pressed", String(on)); });
@@ -2610,7 +2616,7 @@ async function musicPadEditSave() {
     const ed = musicPadEditing, p = ed && musicPadFind(ed.id);
     if (!p) { musicClosePadEdit(); return; }
     p.name = ($id("musicPadName").value.trim() || p.name).slice(0, 30);
-    p.emoji = ($id("musicPadEmoji").value.trim() || "🔔").slice(0, 4);
+    p.emoji = musicPadIcon(ed.emoji);
     p.color = ed.color; p.vol = ed.vol; p.mode = ed.mode;
     await musicPadSave(p);
     musicClosePadEdit();
@@ -2660,10 +2666,9 @@ function musicPadBind() {
     $id("musicPadDuckOn").addEventListener("change", e => { musicSet(MUSIC_PAD_DUCK_KEY, e.target.checked ? "1" : "0"); musicPadDuckUpdate(); });
     $id("musicPadKeysOn").checked = musicPadKeysOn();
     $id("musicPadKeysOn").addEventListener("change", e => { musicSet(MUSIC_PAD_KEYS_KEY, e.target.checked ? "1" : "0"); musicPadRender(); });
-    $id("musicPadEmojiQuick").innerHTML = MUSIC_PAD_EMOJI.map(m => `<button type="button" class="music-emoji-btn" data-emoji="${m}" aria-label="${m}">${m}</button>`).join("");
+    $id("musicPadEmojiQuick").innerHTML = Object.keys(MUSIC_PAD_ICONS).map(m => `<button type="button" class="music-emoji-btn" data-emoji="${m}" aria-label="${MUSIC_PAD_ICONS[m]}" title="${MUSIC_PAD_ICONS[m]}">${ico(m, true)}</button>`).join("");
     $id("musicPadColors").innerHTML = MUSIC_PAD_COLORS.map((c, k) => `<button type="button" class="music-swatch" data-color="${c}" style="--pc:${c}" aria-label="色${k + 1}" aria-pressed="false"></button>`).join("");
-    $id("musicPadEmojiQuick").addEventListener("click", e => { const b = e.target.closest("[data-emoji]"); if (b && musicPadEditing) { musicPadEditing.emoji = b.dataset.emoji; $id("musicPadEmoji").value = b.dataset.emoji; } });
-    $id("musicPadEmoji").addEventListener("input", e => { if (musicPadEditing) musicPadEditing.emoji = e.target.value.trim().slice(0, 4) || "🔔"; });
+    $id("musicPadEmojiQuick").addEventListener("click", e => { const b = e.target.closest("[data-emoji]"); if (b && musicPadEditing) { musicPadEditing.emoji = b.dataset.emoji; musicPadEditFill(true); } });
     $id("musicPadName").addEventListener("input", e => { if (musicPadEditing) musicPadEditing.name = e.target.value; });
     $id("musicPadColors").addEventListener("click", e => { const b = e.target.closest("[data-color]"); if (b && musicPadEditing) { musicPadEditing.color = b.dataset.color; musicPadEditFill(); } });
     $id("musicPadVolEach").addEventListener("input", e => { if (musicPadEditing) { musicPadEditing.vol = Number(e.target.value); $id("musicPadVolEachVal").textContent = e.target.value + "%"; } });
@@ -2717,7 +2722,7 @@ function musicBuild() {
     btn.type = "button";
     btn.id = "musicPlayerBtn";
     btn.className = "btn-config-toggle btn-music-toggle";
-    btn.textContent = "🎵 音楽";
+    btn.textContent = "音楽";
     btn.setAttribute("aria-expanded", "false");
     btn.setAttribute("aria-controls", "musicPanel");
     btn.addEventListener("click", musicTogglePanel);
@@ -2735,13 +2740,13 @@ function musicBuild() {
         <div class="music-nowbox"><div class="music-cover" id="musicCover" aria-hidden="true">♪</div><div class="music-nowtext"><div class="music-now" id="musicNow">曲を追加してください</div><div class="music-sub" id="musicNowSub" hidden></div><div class="music-sub" id="musicNowComp" hidden></div></div></div>
         <div class="music-seek"><span id="musicCur">0:00</span><input type="range" id="musicSeek" min="0" max="1000" value="0" aria-label="再生の位置"><span id="musicDur">0:00</span></div>
         <div class="music-ctrl">
-            <button type="button" id="musicShuffleBtn" aria-label="シャッフル">🔀</button>
-            <button type="button" id="musicPrevBtn" aria-label="前の曲">⏮</button>
-            <button type="button" id="musicPlayBtn" class="music-play" aria-label="再生">▶</button>
-            <button type="button" id="musicNextBtn" aria-label="次の曲">⏭</button>
-            <button type="button" id="musicRepeatBtn" aria-label="くり返し">🔁</button>
+            <button type="button" id="musicShuffleBtn" aria-label="シャッフル"><span class="pico" data-pico="shuffle" aria-hidden="true"></span></button>
+            <button type="button" id="musicPrevBtn" aria-label="前の曲"><span class="pico" data-pico="skipback" aria-hidden="true"></span></button>
+            <button type="button" id="musicPlayBtn" class="music-play" aria-label="再生"><span class="pico" data-pico="play" aria-hidden="true"></span></button>
+            <button type="button" id="musicNextBtn" aria-label="次の曲"><span class="pico" data-pico="skipfwd" aria-hidden="true"></span></button>
+            <button type="button" id="musicRepeatBtn" aria-label="くり返し"><span class="pico" data-pico="repeat" aria-hidden="true"></span></button>
         </div>
-        <div class="music-vol"><span aria-hidden="true">🔈</span><input type="range" id="musicVol" min="0" max="100" aria-label="音量"><span aria-hidden="true">🔊</span></div>
+        <div class="music-vol"><span aria-hidden="true"><span class="pico" data-pico="speaker" aria-hidden="true"></span></span><input type="range" id="musicVol" min="0" max="100" aria-label="音量"><span aria-hidden="true"><span class="pico" data-pico="volume" aria-hidden="true"></span></span></div>
         <div class="music-tabs" id="musicTabs" role="tablist" aria-label="表示の切り替え"><button type="button" role="tab" data-tab="main" class="is-sel" aria-selected="true">曲</button><button type="button" role="tab" data-tab="eq" aria-selected="false">EQ</button><button type="button" role="tab" data-tab="dj" aria-selected="false">DJ</button><button type="button" role="tab" data-tab="pad" aria-selected="false">効果音</button><button type="button" role="tab" data-tab="link" aria-selected="false">連動</button></div>
         <div id="musicLibrary">
         <div class="music-scenes" id="musicScenes" aria-label="場面"></div>
@@ -2804,7 +2809,7 @@ function musicBuild() {
             <p class="music-note" id="musicPadNote">音のファイルはここにドラッグしても追加できます。</p>
         </div>
         <div id="musicLinkView" hidden>
-            <section class="music-dj-sec"><h4 id="musicSeatHead">🪑 席替えの演出と連動</h4>
+            <section class="music-dj-sec"><h4 id="musicSeatHead"><span class="pico" data-pico="chair" aria-hidden="true"></span> 席替えの演出と連動</h4>
                 <label class="music-eq-on"><input type="checkbox" id="musicSeatOn"><span>席替えに合わせて、曲を流す</span></label>
                 <div class="music-form">
                     <label for="musicSeatStart">席替えを始めた時に流す曲</label><select id="musicSeatStart"></select>
@@ -2814,7 +2819,7 @@ function musicBuild() {
                 </div>
                 <div class="music-dj-row" style="margin-top:8px"><button type="button" class="music-btn" id="musicSeatTest">試してみる</button></div>
 </section>
-            <section class="music-dj-sec"><h4 id="musicStopHead">🎯 ストップ指名</h4>
+            <section class="music-dj-sec"><h4 id="musicStopHead"><span class="pico" data-pico="target" aria-hidden="true"></span> ストップ指名</h4>
                 <div class="music-form"><label for="musicStopStart">始める時に流す曲</label><select id="musicStopStart"></select></div>
                 <label class="music-alb-over"><input type="checkbox" id="musicStopNoRepeat"><span>前回の人は続けて出さない</span></label>
                 <div class="music-edit-actions" style="margin-top:8px"><button type="button" class="music-btn primary" id="musicStopOpen">ストップ指名をはじめる</button></div></section>
@@ -2825,15 +2830,15 @@ function musicBuild() {
             <div class="music-edit-file" id="musicPadEditFile"></div>
             <div class="music-form">
                 <label for="musicPadName">名前</label><input type="text" id="musicPadName" maxlength="30">
-                <label for="musicPadEmoji">絵文字</label><input type="text" id="musicPadEmoji" maxlength="4">
             </div>
+            <div class="music-form"><label>アイコン</label></div>
             <div class="music-emoji-row" id="musicPadEmojiQuick"></div>
             <div class="music-form"><label>色</label></div>
             <div class="music-emoji-row" id="musicPadColors"></div>
             <div class="music-form"><label for="musicPadVolEach">この効果音の音量</label></div>
             <div class="music-dj-row"><input type="range" id="musicPadVolEach" min="0" max="200" step="5" value="100" aria-label="この効果音の音量"><span class="music-dj-val" id="musicPadVolEachVal">100%</span></div>
             <div class="music-form"><label for="musicPadMode">鳴らし方</label><select id="musicPadMode"><option value="once">1回だけ。もう一度押すと最初から</option><option value="overlap">押すたびに重ねて鳴らす</option><option value="loop">くり返す。もう一度押すと止まる</option></select></div>
-            <div class="music-edit-actions" style="margin-top:8px"><button type="button" class="music-btn" id="musicPadTest">試しに鳴らす</button><button type="button" class="music-btn" id="musicPadPrev">前へ</button><button type="button" class="music-btn" id="musicPadNext">後ろへ ▶</button></div>
+            <div class="music-edit-actions" style="margin-top:8px"><button type="button" class="music-btn" id="musicPadTest">試しに鳴らす</button><button type="button" class="music-btn" id="musicPadPrev">前へ</button><button type="button" class="music-btn" id="musicPadNext">後ろへ</button></div>
             <div class="music-edit-actions" style="margin-top:8px"><button type="button" class="music-btn primary" id="musicPadSaveBtn">保存</button><button type="button" class="music-btn" id="musicPadCancel">キャンセル</button><button type="button" class="music-btn" id="musicPadDelete">この効果音を消す</button></div>
         </div>
         <div id="musicPlEdit" hidden>
@@ -3021,13 +3026,13 @@ async function musicLoadSaved() {
 SekigaeApp.registerPlugin({
     id: "music",
     name: "音楽プレーヤー",
-    version: "1.6",
+    version: "1.7",
     description: "授業中の音楽を流します。自分のパソコンの音楽ファイルを追加して、再生・一時停止・前へ・次へ・シャッフル・くり返しができます。曲名・歌手・作曲者・表紙を、ファイルから読み取って表示し、足りない情報はネットで自動検索もできます。アルバムごと・歌手ごとに並べたり、アルバム単位でまとめて調べたりもできます。イコライザーと、DJ機能（曲の重ね・速さ・フィルター・エコー・ループ・効果音）も使えます。席替えの演出に合わせて曲を流したり、名前が止まった人を指名する「ストップ指名」、場面ごとの曲の組み合わせ、曲ごとの音量そろえ、バックアップの書き出し・読み込みもできます。外から取り込んだ効果音を、ぽちぽち押して鳴らす効果音パッドもあります。曲はこのパソコンのブラウザに残ります。",
     backupKeys: [MUSIC_VOL_KEY, MUSIC_SHUFFLE_KEY, MUSIC_REPEAT_KEY, MUSIC_AUTO_KEY, MUSIC_GROUP_KEY, MUSIC_EQ_ON_KEY, MUSIC_EQ_GAINS_KEY, MUSIC_EQ_PRE_KEY, MUSIC_XFADE_KEY, MUSIC_NORM_KEY, MUSIC_SEAT_ON_KEY, MUSIC_SEAT_START_KEY, MUSIC_SEAT_RESULT_KEY, MUSIC_SEAT_AFTER_KEY, MUSIC_SEAT_DELAY_KEY, MUSIC_STOP_START_KEY, MUSIC_STOP_NOREPEAT_KEY, MUSIC_PAD_VOL_KEY, MUSIC_PAD_DUCK_KEY, MUSIC_PAD_KEYS_KEY],
     searchWords: "音楽 BGM 曲 プレーヤー 再生 音量 シャッフル 曲名 歌手 アーティスト 作曲 作曲者 アルバム 表紙 ジャケット 検索 タグ 並べ方 グループ 分ける イコライザー イコライザ 音質 低音 高音 DJ ディージェー クロスフェード エコー ループ キュー 効果音 ファンファーレ ドラムロール 速さ テンポ 効果音 パッド サウンドボード 取り込み ぽちぽち SE 鳴らす 席替え 連動 ストップ 指名 名前 止める 場面 プレイリスト 朝の会 帰りの会 音量 そろえる ノーマライズ バックアップ 書き出し 読み込み 引っ越し 移行 保存",
     mount(app) {
         musicBuild();
-        app.insertInto("guide-faq", "<li><strong>授業中に音楽を流したい</strong>：画面の左にある「音楽」を押して、「曲を追加」から、音楽のファイルを入れます。再生・一時停止・前へ・次へ・シャッフル・くり返し・音量が使えます。曲はこのパソコンのブラウザに残るので、次に開いた時もそのまま使えます。</li><li><strong>曲名や作曲者を出したい</strong>：曲を追加するとファイルに入っている曲名・歌手・アルバム・作曲者・表紙を、自動で読み取って表示します。足りない時は曲の横の「✎」で直せます。「まとめて調べる」を押すとネットで探して、空いている所を埋めます（曲名と歌手名だけを、Appleの検索に送ります）。作曲者は検索では出ないことが多いので、直接入れてください。</li><li><strong>アルバムや歌手ごとに分けたい</strong>：「音楽」の「並べ方」を、「アルバムごと」か「歌手ごと」にすると見出しを付けて分けます。再生の順番もその並びになります。アルバムごとの見出しの「💿」を押すとそのアルバムの曲をまとめて調べて、曲名・歌手・年・表紙・曲の順番を入れられます。</li><li><strong>音の聞こえ方を変えたい</strong>：「音楽」の「🎚 イコライザー」で、低い音・高い音の大きさを、10本のつまみで変えられます。「教室向け」「声をはっきり」などの、できあいの設定もあります。</li><li><strong>DJのように音楽を流したい</strong>：「音楽」の「DJ」で、速さ・フィルター・エコー・レコードストップ・ループ・キュー・曲のつなぎ目を重ねる機能・効果音パッド（ファンファーレ、ドラムロールなど）が使えます。</li><li><strong>席替えの演出に合わせて曲を流したい</strong>：「音楽」の「連動」で「席替えに合わせて、曲を流す」をオンにします。席替えを始めると曲が流れ、結果が出た時に効果音（ファンファーレなど）が鳴ります。スロットなどは演出が終わった時に、他の演出は決めた秒数の後に鳴ります。</li><li><strong>曲を流しながら、くじのように人を指名したい</strong>：「連動」の「ストップ指名をはじめる」を押すと曲が流れて、名前が高速で入れ替わります。「STOP！」か、Spaceキーを押した時に出ていた人が指名されます。休みの人は出ません。</li><li><strong>場面ごとに曲を分けたい（朝の会・そうじ・帰りの会など）</strong>：「音楽」の「曲」の画面の上にある「＋ 場面を作る」で、場面の名前を付けて、曲を選びます。場面のボタンを押すとその場面の曲だけが流れます。「全て」で、もとにもどります。</li><li><strong>曲によって音の大きさがバラバラ</strong>：「曲ごとの音量をそろえる」をオンにすると大きすぎる曲だけを小さくします。小さい曲を大きくはしません。最初に調べる時間が少しかかります。</li><li><strong>効果音を取り込んでぽちぽち押して鳴らしたい</strong>：「音楽」の「効果音」で、「効果音を追加」から、音のファイルを入れます。四角いボタンを押すとすぐに鳴ります。ボタンの「✎」で、名前・絵文字・色・音量・鳴らし方を変えられます。鳴らし方は、1回だけ、重ねて鳴らす、くり返す、から選べます。席替えの結果の効果音にも使えます。</li><li><strong>曲ごと別のパソコンに移したい</strong>：「バックアップを書き出す」で、曲・効果音・曲の情報・場面・設定を、一つのZIPファイルにします。別のパソコンの「バックアップを読み込む」で、そのファイルを選ぶと同じ状態にもどります。</li>");
+        app.insertInto("guide-faq", "<li><strong>授業中に音楽を流したい</strong>：画面の左にある「音楽」を押して、「曲を追加」から、音楽のファイルを入れます。再生・一時停止・前へ・次へ・シャッフル・くり返し・音量が使えます。曲はこのパソコンのブラウザに残るので、次に開いた時もそのまま使えます。</li><li><strong>曲名や作曲者を出したい</strong>：曲を追加するとファイルに入っている曲名・歌手・アルバム・作曲者・表紙を、自動で読み取って表示します。足りない時は曲の横の「✎」で直せます。「まとめて調べる」を押すとネットで探して、空いている所を埋めます（曲名と歌手名だけを、Appleの検索に送ります）。作曲者は検索では出ないことが多いので、直接入れてください。</li><li><strong>アルバムや歌手ごとに分けたい</strong>：「音楽」の「並べ方」を、「アルバムごと」か「歌手ごと」にすると見出しを付けて分けます。再生の順番もその並びになります。アルバムごとの見出しの丸い盤のボタンを押すとそのアルバムの曲をまとめて調べて、曲名・歌手・年・表紙・曲の順番を入れられます。</li><li><strong>音の聞こえ方を変えたい</strong>：「音楽」の「イコライザー」で、低い音・高い音の大きさを、10本のつまみで変えられます。「教室向け」「声をはっきり」などの、できあいの設定もあります。</li><li><strong>DJのように音楽を流したい</strong>：「音楽」の「DJ」で、速さ・フィルター・エコー・レコードストップ・ループ・キュー・曲のつなぎ目を重ねる機能・効果音パッド（ファンファーレ、ドラムロールなど）が使えます。</li><li><strong>席替えの演出に合わせて曲を流したい</strong>：「音楽」の「連動」で「席替えに合わせて、曲を流す」をオンにします。席替えを始めると曲が流れ、結果が出た時に効果音（ファンファーレなど）が鳴ります。スロットなどは演出が終わった時に、他の演出は決めた秒数の後に鳴ります。</li><li><strong>曲を流しながら、くじのように人を指名したい</strong>：「連動」の「ストップ指名をはじめる」を押すと曲が流れて、名前が高速で入れ替わります。「STOP！」か、Spaceキーを押した時に出ていた人が指名されます。休みの人は出ません。</li><li><strong>場面ごとに曲を分けたい（朝の会・そうじ・帰りの会など）</strong>：「音楽」の「曲」の画面の上にある「＋ 場面を作る」で、場面の名前を付けて、曲を選びます。場面のボタンを押すとその場面の曲だけが流れます。「全て」で、もとにもどります。</li><li><strong>曲によって音の大きさがバラバラ</strong>：「曲ごとの音量をそろえる」をオンにすると大きすぎる曲だけを小さくします。小さい曲を大きくはしません。最初に調べる時間が少しかかります。</li><li><strong>効果音を取り込んでぽちぽち押して鳴らしたい</strong>：「音楽」の「効果音」で、「効果音を追加」から、音のファイルを入れます。四角いボタンを押すとすぐに鳴ります。ボタンの「✎」で、名前・絵文字・色・音量・鳴らし方を変えられます。鳴らし方は、1回だけ、重ねて鳴らす、くり返す、から選べます。席替えの結果の効果音にも使えます。</li><li><strong>曲ごと別のパソコンに移したい</strong>：「バックアップを書き出す」で、曲・効果音・曲の情報・場面・設定を、一つのZIPファイルにします。別のパソコンの「バックアップを読み込む」で、そのファイルを選ぶと同じ状態にもどります。</li>");
     },
     ready() {
         musicLoadSaved();

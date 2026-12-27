@@ -2,7 +2,7 @@ const $id = id => document.getElementById(id);
 
 // アプリのバージョン。ここを更新すれば設定メニューの表示にも自動で反映される。
 // SemVer（メジャー.マイナー.パッチ）方式：メジャー=大きな仕様変更、マイナー=新機能、パッチ=不具合修正。
-const APP_VERSION = "4.78.0";
+const APP_VERSION = "4.79.0";
 const LATEST_VERSION_URL = "https://github.com/Tocoroten3391/Sekigae-Shitaro_Apps/releases/latest";
 // 更新情報を配信するURL（GitHub Pages の changelog.json）。空の間は、アプリの中の履歴を出します。
 const CHANGELOG_JSON_URL = "https://tocoroten3391.github.io/Sekigae-Shitaro_Updates-info/changelog.json";
@@ -77,12 +77,12 @@ const PLUGIN_CATALOG_BUILTIN = [
     ["schedule.js", false, "席替えの予約。次の席替え日とくりかえし（毎週・2週間ごと・毎月）を決めておくとその日と前の日に画面の上で知らせます（起動した時と開いたままの時）。席替えをすると次の日付に進みます"],
     ["seat-wishes.js", false, "座席の希望・配慮メモ。生徒ごとに前の席・後ろの席・窓側・廊下側の希望と避けたい場所、近くがいい人、配慮メモを書けます。席替えでできるだけ守り、守れているかは「結果のチェック」で確かめられます。席に希望のしるしを出すこともできます"],
     ["tour.js", false, "案内ツアー。はじめて使う人に席替えから、結果の確認、保存まで画面の上で順に案内します。はじめて開いた時と「簡単」に切りかえた時にたずねます。設定の「しくみ」から、もう一度見られます"],
-    ["ui-styles.js", false, "画面スタイル。画面全体の見た目を設定の「画面スタイル」で、「シンプル」「黒板」から選べます。幅900px以上の画面では、UI改良案と同じ並びにします。Aは左のツールバー、上の帯の時計とクラス、操作バー、「黒板」つきの座席カード、下の帯、Bは黒板の上の帯とチョーク受け、机の座席です。指名中は、Aは右に名前のパネルと指名済みの一覧、Bは大きな黒板に名前を出します。ボタンの絵文字は案と同じ線のアイコンか、文字だけに置き換えます。設定は全画面で開き、左の分類を選ぶと右にカードが2列で並びます。上には「よく使う」を置きます。シンプルの色は選んだテーマに合わせて変わります（黒板はこの案の色のままです）。上のクラス名を押すとクラスを切り替えられます。タイマー・電卓・音楽プレーヤーも、選んだ画面スタイルの色と形にそろえます。設定のクレジットは設定を開いている間だけ表示します。シンプルではタイマーの残り時間を左の「タイマー」ボタンを囲む円で見せ、タイマーの画面は左のバーの横に出る横長のリボンになります。「他の操作」などのメニュー、中央に出る入力の画面、タイマーの巨大表示もシンプルと黒板の色づかいにそろえます。黒板でもタイマーの残り時間がボタンを囲む枠で見え、タイマーの画面がチョーク受けの下に横長で開きます。音楽プレーヤーもタイマーと同じように横長のリボンで開き、流れている間は「音楽」ボタンを囲む枠で曲の進みが見えます。通知も新しいデザインになります。幅900px未満では左のバーが下の操作バーに変わります。設定を開いている間は指名の画面を引っ込めて、設定に被らないようにします。案内ツアー、サンプルで試し中の帯、全画面表示の「通常モードに戻る」ボタン、入力の画面に残っていた古い色、ルーレット画面のボタンの形、付箋モードの帯、固定した席、数字キーパッド、全画面表示の座席も新しいデザインにそろえます。ふりがなは名前の大きさに合わせて大きく、濃く表示します。拡張画面の暗い表示のふりがな、ロック中のボタン、教室の配置の編集画面、キーボードで選んだ場所の枠も、新しいデザインにそろえます。タッチ操作の画面では小さなボタンを押しやすい大きさにし、幅480px以下で横にはみ出ていた余白も直します。プラグイン設定や、時間割・公平性レポート・座席の旅などのボタンや目印の色は、ここで決めた色の変数を読んで変わります。画面の見出しの色もどの画面でも同じ色にそろえます。席替えや指名のしくみは変わりません。文字だけの指名はこれまでの見た目のままです。見出しの絵文字（座席の旅、封筒くじ、着せ替え、付箋メモなど）と、席の理由チップ、トースト通知の印（成功、エラー、注意、お知らせ）も、線のアイコンにします。バックアップのお知らせ、音楽の再生ボタンと音量、付箋モードの帯、席替えの予約、教室の配置、進級、共有、運の貯金の取り消し、座席の旅、指名のやり直し、部品を消すボタンも線のアイコンにします。"],
     ["ui-parts.js", true, "「i」の補足説明、「★ よく使う設定」の星、ポップアップメニュー"],
     ["settings-menu.js", true, "設定メニューの開け閉め、さがす、拡大表示、Enterキー"],
     ["appearance.js", true, "テーマ、季節の飾り、画面の大きさ、タイトル、見やすさ"],
     ["seat-style.js", true, "座席表の文字の大きさ、番号だけの表示、班の印"],
     ["sound.js", true, "音を鳴らすしくみ"],
+    ["ui-styles.js", true, "画面スタイル。画面全体の見た目を設定の「画面スタイル」で、「シンプル」「黒板」から選べます。幅900px以上の画面では、UI改良案と同じ並びにします。Aは左のツールバー、上の帯の時計とクラス、操作バー、「黒板」つきの座席カード、下の帯、Bは黒板の上の帯とチョーク受け、机の座席です。指名中は、Aは右に名前のパネルと指名済みの一覧、Bは大きな黒板に名前を出します。ボタンの絵文字は案と同じ線のアイコンか、文字だけに置き換えます。設定は全画面で開き、左の分類を選ぶと右にカードが2列で並びます。上には「よく使う」を置きます。シンプルの色は選んだテーマに合わせて変わります（黒板はこの案の色のままです）。上のクラス名を押すとクラスを切り替えられます。タイマー・電卓・音楽プレーヤーも、選んだ画面スタイルの色と形にそろえます。設定のクレジットは設定を開いている間だけ表示します。シンプルではタイマーの残り時間を左の「タイマー」ボタンを囲む円で見せ、タイマーの画面は左のバーの横に出る横長のリボンになります。「他の操作」などのメニュー、中央に出る入力の画面、タイマーの巨大表示もシンプルと黒板の色づかいにそろえます。黒板でもタイマーの残り時間がボタンを囲む枠で見え、タイマーの画面がチョーク受けの下に横長で開きます。音楽プレーヤーもタイマーと同じように横長のリボンで開き、流れている間は「音楽」ボタンを囲む枠で曲の進みが見えます。通知も新しいデザインになります。幅900px未満では左のバーが下の操作バーに変わります。設定を開いている間は指名の画面を引っ込めて、設定に被らないようにします。案内ツアー、サンプルで試し中の帯、全画面表示の「通常モードに戻る」ボタン、入力の画面に残っていた古い色、ルーレット画面のボタンの形、付箋モードの帯、固定した席、数字キーパッド、全画面表示の座席も新しいデザインにそろえます。ふりがなは名前の大きさに合わせて大きく、濃く表示します。拡張画面の暗い表示のふりがな、ロック中のボタン、教室の配置の編集画面、キーボードで選んだ場所の枠も、新しいデザインにそろえます。タッチ操作の画面では小さなボタンを押しやすい大きさにし、幅480px以下で横にはみ出ていた余白も直します。プラグイン設定や、時間割・公平性レポート・座席の旅などのボタンや目印の色は、ここで決めた色の変数を読んで変わります。画面の見出しの色もどの画面でも同じ色にそろえます。席替えや指名のしくみは変わりません。文字だけの指名はこれまでの見た目のままです。見出しの絵文字（座席の旅、封筒くじ、着せ替え、付箋メモなど）と、席の理由チップ、トースト通知の印（成功、エラー、注意、お知らせ）も、線のアイコンにします。バックアップのお知らせ、音楽の再生ボタンと音量、付箋モードの帯、席替えの予約、教室の配置、進級、共有、運の貯金の取り消し、座席の旅、指名のやり直し、部品を消すボタンも線のアイコンにします。線のアイコンの表示も、このファイルが受け持ちます"],
     ["lock.js", true, "ロック"],
     ["backup.js", true, "バックアップ、自動バックアップ、復元、お知らせ"],
     ["work-state.js", true, "作業の自動保存と、閉じてしまった時の復元"],
@@ -102,6 +102,14 @@ const PLUGIN_CATALOG_BUILTIN = [
     ["stats.js", true, "記録・統計"]
 ];
 
+// 線のアイコン。形は、画面スタイルのプラグイン（plugins/ui-styles.js の UIS_PICO）にあります。em を付けると、文字と同じ大きさになります
+function ico(key, em) { return key ? '<span class="pico' + (em ? " ico-em" : "") + '" data-pico="' + key + '" aria-hidden="true"></span>' : ""; }
+// ボタンなどの中身を、アイコンと文字に入れ替えます
+function setIco(el, key, text) {
+    if (!el) return;
+    el.textContent = text ? (key ? " " : "") + text : "";
+    if (key) el.insertAdjacentHTML("afterbegin", ico(key));
+}
 const SekigaeApp = {
     version: APP_VERSION,
     plugins: [],
@@ -299,7 +307,7 @@ const SekigaeApp = {
         }).join("");
         html += groupHtml("そのほか", "#64748b", optional.filter(p => !used.has(p.id)));
         if (required.length) {
-            html += '<details class="plugin-required-box"><summary>🔒 必須のプラグイン（' + required.length + '）</summary><p class="config-note" data-keep="1">アプリの土台になる部分です。オフにはできません。</p>' +
+            html += '<details class="plugin-required-box"><summary>必須のプラグイン（' + required.length + '）</summary><p class="config-note" data-keep="1">アプリの土台になる部分です。オフにはできません。</p>' +
                 required.map(p => '<div class="switch-container plugin-required-item"><label class="switch" title="必須なので切り替えられません"><input type="checkbox" checked disabled aria-label="' + esc(p.name || p.id) + '（必須）"><span class="slider"></span></label>' +
                     '<span class="switch-label" data-plugin-label="' + esc(p.id) + '">' + esc(p.name || p.id) + (p.version ? " " + esc(p.version) : "") + '</span></div>').join("") + '</details>';
         }
@@ -363,10 +371,10 @@ const SekigaeApp = {
         const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
         const src = cat.source === "readme" ? "plugins/README.md から読み込みました。" : "README.md を直接は読めないので、本体に入れてある一覧を使いました。";
         if (!missing.length) {
-            box.innerHTML = '<p class="config-note plugin-missing-none" data-keep="1">📦 入っていないプラグインは、ありません。全て入っています。</p>';
+            box.innerHTML = '<p class="config-note plugin-missing-none" data-keep="1">入っていないプラグインは、ありません。全て入っています。</p>';
             return;
         }
-        box.innerHTML = '<details class="plugin-missing-box"><summary>📦 入っていないプラグイン（' + missing.length + '）</summary>' +
+        box.innerHTML = '<details class="plugin-missing-box"><summary>入っていないプラグイン（' + missing.length + '）</summary>' +
             '<p class="config-note" data-keep="1">使うにはファイルを plugins フォルダに入れて、index.html に &lt;script src="plugins/ファイル名"&gt;&lt;/script&gt; の行を足します。' + esc(src) + '</p>' +
             missing.map(r => '<div class="plugin-missing-item"><code>' + esc(r.file) + '</code>' + (r.required ? '<span class="plugin-missing-req">必須</span>' : '') + '<span class="plugin-missing-desc">' + esc(r.desc) + '</span></div>').join("") + '</details>';
     },
@@ -548,7 +556,6 @@ window.onload = function() {
         loadFurigana();
         loadShuffleAnimationSettings();
         loadRandomScope();
-        setupEmojiA11y();
         setupSoftKeypad();
         SekigaeApp.readyPlugins();
         loadYaochoState();
@@ -748,7 +755,7 @@ function updateClock() {
     const clockEl = $id("realtimeClock");
     if (!clockEl) return;
     const p = getClockParts(new Date());
-    clockEl.innerHTML = `🕒 ${p.dateStr} ${p.timeStr}`;
+    clockEl.innerHTML = `${ico("clock")} ${p.dateStr} ${p.timeStr}`;
 }
 function toggle12HourClock() {
     const tog = $id("clock12hToggle");

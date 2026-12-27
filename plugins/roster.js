@@ -90,8 +90,8 @@ function renderRosterEditor() {
         const furi = mk("re-furi", row.furi, "ふりがな", `${i + 1}行目のふりがな`, v => { row.furi = v; });
         const ops = document.createElement("div");
         ops.className = "re-ops";
-        const btn = (txt, title, fn) => { const b = document.createElement("button"); b.type = "button"; b.textContent = txt; b.title = title; b.setAttribute("aria-label", title); b.addEventListener("click", fn); return b; };
-        ops.append(btn("⬆️ 上へ", "上へ動かす", () => moveEditorRow(i, -1)), btn("⬇️ 下へ", "下へ動かす", () => moveEditorRow(i, 1)), btn("🗑️ 消す", "この行を消す", () => deleteEditorRow(i)));
+        const btn = (icon, txt, title, fn) => { const b = document.createElement("button"); b.type = "button"; setIco(b, icon, txt); b.title = title; b.setAttribute("aria-label", title); b.addEventListener("click", fn); return b; };
+        ops.append(btn("arrowup", "上へ", "上へ動かす", () => moveEditorRow(i, -1)), btn("arrowdown", "下へ", "下へ動かす", () => moveEditorRow(i, 1)), btn("trash", "消す", "この行を消す", () => deleteEditorRow(i)));
         div.append(no, name, furi, ops);
         box.appendChild(div);
     });
@@ -683,7 +683,7 @@ SekigaeApp.registerPlugin({
     id: "roster",
     suggests: ["furigana", "announce"],   // あわせて使うと便利なプラグイン
     name: "名簿の作成・取り込み",
-    version: "1.1",
+    version: "1.2",
     description: "名簿を表の形で作ったり、貼り付けたり、ファイルの列を指定して取り込めます。",
     stubs: ["analyzeRosterStrings", "decodeRosterFileBuffer", "detectRosterTable", "openRosterMapModal", "parseRosterFileText"]
 });

@@ -124,12 +124,12 @@ function buildWelcomeCardHtml() {
         <p class="welcome-lead">名簿を用意すると席替えと指名が使えます。まずは試してみましょう。</p>
         <div class="welcome-quick">
             <input type="number" id="welcomeCountInput" min="1" max="100" placeholder="人数" aria-label="人数" onkeydown="if(event.key==='Enter'){welcomeStartWithCount();}">
-            <button type="button" class="welcome-btn welcome-btn-primary" onclick="welcomeStartWithCount()">👥 人数だけで始める</button>
+            <button type="button" class="welcome-btn welcome-btn-primary" onclick="welcomeStartWithCount()"><span class="pico" data-pico="users" aria-hidden="true"></span> 人数だけで始める</button>
         </div>
         <div class="welcome-actions">
-            <button type="button" class="welcome-btn" onclick="welcomeStartSample()">🧪 サンプルのクラスで試す</button>
-            <button type="button" class="welcome-btn" onclick="welcomeImportFile()">📄 名簿ファイルを読み込む</button>
-            <button type="button" class="welcome-btn" onclick="welcomeOpenRoster()">📝 名簿を作る・直す</button>
+            <button type="button" class="welcome-btn" onclick="welcomeStartSample()"><span class="pico" data-pico="flask" aria-hidden="true"></span> サンプルのクラスで試す</button>
+            <button type="button" class="welcome-btn" onclick="welcomeImportFile()"><span class="pico" data-pico="file" aria-hidden="true"></span> 名簿ファイルを読み込む</button>
+            <button type="button" class="welcome-btn" onclick="welcomeOpenRoster()"><span class="pico" data-pico="edit" aria-hidden="true"></span> 名簿を作る・直す</button>
         </div>
         <ol class="welcome-steps">
             <li><strong>名簿を用意します。</strong>上のボタンですぐに始められます。</li>

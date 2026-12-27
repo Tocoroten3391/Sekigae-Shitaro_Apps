@@ -237,7 +237,7 @@ function finishRoulette(winnerIndex) {
     
     pushNominationUndo("roulette", winnerFull, nominatedHistoryList.slice(), recordNominationHistory(winnerFull));
     updateNominationProgress();
-    showToast(`🎯 ルーレット当選：【 ${winnerClean} 】 さんです。`, "success");
+    showToast(`ルーレット当選：【 ${winnerClean} 】 さんです。`, "success");
 
 }
 // 円盤の物理は、画面の更新の速さに関係なく、同じ時間で止まるようにします（1/60秒を1コマとして、経過した時間の分だけ進めます）
@@ -289,7 +289,7 @@ function toggleRouletteSound() {
 }
 function rouletteUpdateSoundButton() {
     const b = $id("btnRouletteSound");
-    if (b) b.textContent = lsGet(ROULETTE_SOUND_KEY, "1") === "1" ? "音：あり" : "🔇 音：なし";
+    if (b) b.textContent = lsGet(ROULETTE_SOUND_KEY, "1") === "1" ? "音：あり" : "音：なし";
 }
 // 名前や区切りが、まん中を通るたびに、「カチッ」と鳴ります。ゆっくりになるほど、低く、重くなります
 let rTickKey = null, rTickAt = 0;
@@ -508,7 +508,7 @@ function rouletteApplyStyle() {
     o.classList.toggle("is-reel", reel);
     o.classList.toggle("is-marble", marble);
     const b = $id("btnRouletteStyle");
-    if (b) b.textContent = reel ? "🎡 円盤にする" : marble ? "🥋 縦スクロールにする" : "ビー玉にする";
+    if (b) b.textContent = reel ? "円盤にする" : marble ? "縦スクロールにする" : "ビー玉にする";
     document.querySelectorAll("#rouletteOptions [data-wheel-only]").forEach(e => { e.style.display = (reel || marble) ? "none" : ""; });
     if (reel) {
         if (rReelPos >= rItems.length || rReelPos < 0) rReelPos = 0;

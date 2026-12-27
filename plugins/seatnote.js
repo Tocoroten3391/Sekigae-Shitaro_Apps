@@ -55,9 +55,9 @@ function stickyDecorate() {
 }
 function stickyUpdateLabels() {
     const m = $id("btnStickyMode");
-    if (m) m.textContent = stickyMode ? "📝 付箋モードをやめる" : "付箋モードにする";
+    if (m) m.textContent = stickyMode ? "付箋モードをやめる" : "付箋モードにする";
     const h = $id("btnStickyHide");
-    if (h) h.textContent = document.body.classList.contains("sticky-hidden") ? "👁️ 付箋を出す" : "付箋を隠す";
+    if (h) h.textContent = document.body.classList.contains("sticky-hidden") ? "付箋を出す" : "付箋を隠す";
     const bar = $id("stickyModeBar");
     if (bar) bar.style.display = stickyMode ? "flex" : "none";
 }
@@ -158,8 +158,8 @@ function renderStickyList() {
         const n = notes[k];
         return `<div class="sticky-list-row"><span class="sticky-dot sn-${stickyEsc(n.c || "yellow")}"></span>` +
             `<span class="sticky-list-text"><b>${stickyEsc(stickyNameOf(k))}</b><br>${stickyEsc(n.t)}</span>` +
-            `<button type="button" class="btn-secondary btn-compact" data-edit="${stickyEsc(k)}">✏️ 直す</button>` +
-            `<button type="button" class="btn-delete-mini btn-compact" data-del="${stickyEsc(k)}">🗑️</button></div>`;
+            `<button type="button" class="btn-secondary btn-compact" data-edit="${stickyEsc(k)}"><span class="pico" data-pico="edit" aria-hidden="true"></span> 直す</button>` +
+            `<button type="button" class="btn-delete-mini btn-compact" data-del="${stickyEsc(k)}"><span class="pico" data-pico="trash" aria-hidden="true"></span></button></div>`;
     }).join("");
     body.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => stickyOpenEditorFor(b.dataset.edit, stickyNameOf(b.dataset.edit)));
     body.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
@@ -177,7 +177,7 @@ function clearAllStickyNotes() {
 const STICKY_HTML = `
 <div id="stickyModalOverlay" class="modal-overlay" style="display: none;">
     <div class="modal-content" style="max-width: 420px; width: 95%;">
-        <h4 style="color: #d97706;">📝 付箋メモ</h4>
+        <h4 style="color: #d97706;"><span class="pico" data-pico="edit" aria-hidden="true"></span> 付箋メモ</h4>
         <p id="stickyWho" style="font-weight: bold; margin: -6px 0 10px; color: var(--text-main);"></p>
         <textarea id="stickyText" rows="3" maxlength="80" placeholder="例：前の席がいい、見えにくい、係の仕事あり" oninput="stickyCountText()" style="width: 100%; box-sizing: border-box;"></textarea>
         <div style="text-align: right; font-size: 11px; color: var(--text-sub); margin: 2px 0 10px;" id="stickyCount"></div>
@@ -191,18 +191,18 @@ const STICKY_HTML = `
         <p class="config-note" style="margin: 10px 0 0;">付箋は席ではなく生徒についていきます。席替えをしてもそのまま動きます。</p>
         <div class="modal-btn-row">
             <button onclick="closeStickyEditor()" class="btn-secondary">キャンセル</button>
-            <button id="stickyDeleteBtn" onclick="deleteStickyNote()" class="btn-delete">🗑️ 消す</button>
+            <button id="stickyDeleteBtn" onclick="deleteStickyNote()" class="btn-delete"><span class="pico" data-pico="trash" aria-hidden="true"></span> 消す</button>
             <button onclick="saveStickyNote()" class="btn-save">保存</button>
         </div>
     </div>
 </div>
 <div id="stickyListOverlay" class="modal-overlay" style="display: none;">
     <div class="modal-content" style="max-width: 480px; width: 95%;">
-        <h4 style="color: #d97706;">📝 付箋メモの一覧</h4>
+        <h4 style="color: #d97706;"><span class="pico" data-pico="edit" aria-hidden="true"></span> 付箋メモの一覧</h4>
         <p id="stickyListClass" class="config-note" style="margin: -6px 0 10px;"></p>
         <div id="stickyListBody" class="sticky-list"></div>
         <div class="modal-btn-row">
-            <button id="stickyClearAllBtn" onclick="clearAllStickyNotes()" class="btn-delete">🗑️ 全て消す</button>
+            <button id="stickyClearAllBtn" onclick="clearAllStickyNotes()" class="btn-delete"><span class="pico" data-pico="trash" aria-hidden="true"></span> 全て消す</button>
             <button onclick="closeStickyList()" class="btn-secondary">閉じる</button>
         </div>
     </div>
@@ -219,7 +219,7 @@ SekigaeApp.registerPlugin({
     stubs: [],
     mount(app) {
         document.body.insertAdjacentHTML("beforeend", STICKY_HTML);
-        const bar = '<div id="stickyModeBar" class="sticky-mode-bar" style="display: none;">📝 付箋モード：席を押すと付箋を書けます<button type="button" onclick="toggleStickyMode()">やめる</button></div>';
+        const bar = '<div id="stickyModeBar" class="sticky-mode-bar" style="display: none;"><span class="pico" data-pico="edit" aria-hidden="true"></span> 付箋モード：席を押すと付箋を書けます<button type="button" onclick="toggleStickyMode()">やめる</button></div>';
         const room = $id("classroom");
         if (room) room.insertAdjacentHTML("beforebegin", bar);
         app.insertInto("settings-seatview",

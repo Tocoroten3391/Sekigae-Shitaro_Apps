@@ -7,7 +7,7 @@ const UIS_KEY = "ui_style";
 const UIS_CHOICES = [
     { v: "a", label: "シンプル（白とブルーの、落ち着いた画面）" },
     { v: "b", label: "黒板（黒板と机の、教室らしい画面）" },
-    { v: "classic", label: "クラシック（もとの画面。絵文字は線のアイコンになります）" }
+    { v: "classic", label: "クラシック（もとの画面）" }
 ];
 const UIS_NOTES = {
     classic: "このプラグインを入れる前の、もとの画面です。広い画面の指名は、左に座席、右に名前を並べます。ボタンや見出しの絵文字は、線のアイコンになります。広い画面でも上の帯と設定の1列表示はそのままです。",
@@ -322,7 +322,6 @@ ${S} select.uis-bs option { display: flex; align-items: center; gap: 8px; paddin
 ${S} select.uis-bs option:hover, ${S} select.uis-bs option:focus-visible { background: ${t.soft2} !important; }
 ${S} select.uis-bs option:checked { background: ${t.spec} !important; color: ${t.specText} !important; font-weight: 700; }
 ${S} select.uis-bs option::checkmark { display: none; }
-${S} select.uis-bs .uis-emo { display: none; }
 ${S} select.uis-bs optgroup > legend { display: flex; align-items: center; gap: 6px; padding: 8px 10px 4px; font-size: 12px; font-weight: 700; color: ${a ? t.sub : "#6B5A3E"}; }
 ${S} select.uis-bs .pico { flex: none; }
 ${S} button.calc-tool { white-space: nowrap; padding-left: 4px !important; padding-right: 4px !important; font-size: 11px !important; gap: 2px; }
@@ -437,8 +436,26 @@ ${S} #classStatusBar.is-trial .class-status-btn:hover { filter: brightness(1.08)
 }
 
 // 形の指定。「通常の画面」だけに効かせます（指名モードは、これまでの見た目のままです）
-// ---------- 構成ボタンなどの絵文字：シンプルと黒板のとき、線のアイコンに置きかえます（プラグインが .pico で目印をつけた絵文字）
+// ---------- 線のアイコンの形。使う所では、ico("名前") か、data-pico="名前" と書きます
 const UIS_PICO = {
+    aisle: "<path d='M5 3v18M19 3v18M12 4v16M9 7l3-3 3 3M9 17l3 3 3-3'/>",
+    sun: "<circle cx='12' cy='12' r='4'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2'/>",
+    suncloud: "<path d='M9 3v1.5M3.5 5.5l1 1M2 11h1.5M14.5 5.5l-1 1M5.5 13A4 4 0 1 1 12.7 9.5'/><path d='M9.5 20a3.5 3.5 0 0 1-.3-7A5 5 0 0 1 18.8 14 3 3 0 0 1 18.5 20z'/>",
+    telescope: "<path d='M3 13l13-7 2.5 4.5-13 6zM16 6l2-1 3.5 5.5-3 .5M10 14.5 7 21M12 13.5l4 7.5'/>",
+    broom: "<path d='M20 3l-8 9M8 11l5 5M8.5 11.5C6 13 4 15 3 20c5 1 8-1 10-4.5M7 20.5l2-3'/>",
+    tag: "<path d='M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z'/><circle cx='8' cy='8' r='1.3'/>",
+    teacher: "<circle cx='7' cy='8' r='2.8'/><path d='M2.5 20v-2.5A4.5 4.5 0 0 1 7 13c2 0 3 .5 4 1.5l4-3.5'/><path d='M11 4h10v11h-6'/>",
+    door: "<path d='M6 21V3h12v18M3 21h18'/><circle cx='14.5' cy='12' r='.8'/>",
+    window: "<rect x='4' y='3' width='16' height='18' rx='1'/><path d='M12 3v18M4 12h16'/>",
+    books: "<rect x='4' y='4' width='4' height='16'/><rect x='8' y='7' width='4' height='13'/><path d='M13.5 7.5l3.8-1 3.4 12.6-3.8 1z'/>",
+    faucet: "<path d='M3 9h9a5 5 0 0 1 5 5v1h-4v-1a1 1 0 0 0-1-1H3zM8 9V5M5 5h6M15 18.5v2'/>",
+    piano: "<rect x='3' y='5' width='18' height='14' rx='1.5'/><path d='M9 12v7M15 12v7M7.5 5v7h3V5M13.5 5v7h3V5'/>",
+    square: "<rect x='5' y='5' width='14' height='14' rx='1.5' fill='black'/>",
+    trumpet: "<path d='M3 11h11c3 0 5-2 7-5v12c-2-3-4-5-7-5H3zM7 11V8M10 11V8M6 13v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2'/>",
+    smile: "<circle cx='12' cy='12' r='9'/><path d='M7.5 13.5a4.8 4.8 0 0 0 9 0zM8 9l1.5 1M16 9l-1.5 1'/>",
+    shock: "<circle cx='12' cy='12' r='9'/><ellipse cx='12' cy='16' rx='2' ry='2.6'/><path d='M8.5 9.5v.01M15.5 9.5v.01'/>",
+    hourglass: "<path d='M6 3h12M6 21h12M7 3v4l5 5 5-5V3M7 21v-4l5-5 5 5v4'/>",
+    stopwatch: "<circle cx='12' cy='14' r='7.5'/><path d='M12 14V9.5M9.5 2.5h5M12 2.5v4M18.5 6.5 20 8'/>",
     cloud: "<path d='M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5 4 4 0 0 1 17.5 18z'/>",
     link: "<path d='M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'/>",
     palette: "<path d='M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-1.2-.9-1.5-.9-2.5 0-.9.7-1.5 1.7-1.5H17a4 4 0 0 0 4-4c0-4.4-4-8.2-9-8.2z'/><circle cx='7.5' cy='11' r='1'/><circle cx='10' cy='7' r='1'/><circle cx='15' cy='7.5' r='1'/>",
@@ -687,20 +704,9 @@ const UIS_BTN_ICO = [
     { sel: "#configContainer button[onclick*=\"openAbsentModal\"]", map: [[/./, "hand"]] },
     { sel: "#configContainer #connectGasBtn", map: [[/./, "cloud"]] },
     { sel: "#configContainer #connectOnlyGasBtn", map: [[/./, "link"]] },
-    { sel: "#backupReminderBar button", map: [[/バックアップ/, "save"], [/後で/, "clock"], [/しない/, "bellOff"]] },
+    { sel: "#backupReminderBar button", map: [[/選び直/, "folder"], [/バックアップ|保存/, "save"], [/後で/, "clock"], [/しない/, "bellOff"]] },
     { sel: "#musicPrevBtn", map: [[/./, "skipback"]] },
-    { sel: "#musicPlayBtn", map: [[/⏸/, "pause"], [/./, "play"]] },
     { sel: "#musicNextBtn", map: [[/./, "skipfwd"]] },
-    { sel: ".music-vol > span", map: [[/🔈/, "speaker"], [/🔊/, "volume"]] },
-    { sel: "#stickyModeBar", map: [[/^📝/, "edit"]] },
-    { sel: ".sched-head", map: [[/^📅/, "calendar"]] },
-    { sel: ".room-panel-head", map: [[/^🏫/, "school"]] },
-    { sel: "#btnPromoteGo", map: [[/^🎓/, "cap"]] },
-    { sel: "#shareNativeBtn", map: [[/^📲/, "share"]] },
-    { sel: "#luckUndoBtn", map: [[/^↩/, "undo"]] },
-    { sel: "#sjPlay", map: [[/^▶/, "play"]] },
-    { sel: ".nom-progress-reset", map: [[/^🔁/, "repeat"]] },
-    { sel: ".room-del", map: [[/^🗑/, "trash"]] },
     { sel: ".btn-giant-mode", map: [[/./, "expand"]] },
     { sel: "#timerStartBtn, #giantTimerStartBtn", map: [[/一時停止/, "pause"], [/./, "play"]] },
     { sel: "#timerPanel .btn-delete, #giantTimeOverlay .btn-delete", map: [[/リセット/, "reset"]] },
@@ -710,30 +716,17 @@ const UIS_BTN_ICO = [
     { sel: "#timerPanel .btn-secondary", map: [[/作成・編集/, "edit"]] },
     { sel: "#stepNextBtn", map: [[/./, "next"]] },
     { sel: ".btn-close-giant", map: [[/./, "close"]] },
-    { sel: "#giantClockDisplay", at: /🕒\s*/, map: [[/./, "clock"]] },
     { sel: ".btn-clock-mode", map: [[/./, "clock"]] },
     { sel: "#giantTimeOverlay h4", map: [[/ラップ/, "flag"]] },
-    { sel: "#giantEndTimeDisplay, #compactEndTimeDisplay", at: /🏁\s*/, map: [[/./, "flag"]] },
     { sel: "#btnSpinRoulette", map: [[/./, "spin"]] },
     { sel: "#btnRouletteStyle", map: [[/./, "disc"]] },
     { sel: "#btnRouletteUndo", map: [[/./, "undo"]] },
     { sel: "#btnRouletteSound", map: [[/なし/, "mute"], [/./, "volume"]] },
     { sel: "#rouletteOverlay .btn-secondary, #rouletteEditModal .btn-secondary", map: [[/^[＋+]\s*ボタンを追加/, "plus"]] }
 ];
-// 文字の先頭に付いている、絵文字や記号（アイコンにするので取り除きます）
-const UIS_BTN_LEAD = /^[\s★✖✕⏱⏳⏸▶⏮⏭🔈🔊💾🔕📝📅🏫🎓📲↩🗑🔁\ufe0f🔇🎡🥋🕒＋+]+/u;
-// ボタンの先頭の絵文字と、線のアイコンの対応
-const UIS_ICO_MAP = {
-    "👥": "users", "🧪": "flask", "📄": "file", "📝": "edit", "🔍": "search", "🔎": "search", "➕": "plus", "🔄": "refresh", "♻": "refresh",
-    "📣": "megaphone", "✅": "check", "🖼": "image", "🖨": "printer", "🙋": "hand", "✋": "hand", "🔤": "type", "⬆": "arrowup",
-    "📁": "folder", "💾": "save", "🔓": "unlock", "📤": "export", "📥": "import", "📋": "clipboard", "📊": "barchart", "📈": "trend",
-    "🧾": "receipt", "🗣": "speech", "🗄": "archive", "🕘": "clock", "🗑": "trash", "🎲": "dice", "🆕": "sparkle", "👁": "eye",
-    "🍀": "star", "⏮": "skipback", "▶": "play", "◀": "back", "🔀": "shuffle", "🔁": "repeat", "🔂": "repeat1",
-    "👓": "glasses", "📏": "ruler", "👂": "ear", "🤒": "thermo", "😷": "thermo", "↩": "undo", "🔳": "qr", "🎬": "film", "🍣": "disc", "📍": "map", "✨": "sparkle", "⚡": "bolt", "⭐": "star", "🏫": "school", "☁": "cloud", "📣": "megaphone", "🎰": "slot", "🥁": "drum", "🌫": "fog", "🃏": "card", "🚶": "walk", "📡": "radar", "🕹": "joystick", "💥": "burst", "🌀": "cyclone", "🌠": "meteor", "🌪": "tornado", "🎆": "fireworks", "⚽": "ball", "🔖": "bookmark", "🚀": "rocket", "🎭": "masks", "🛬": "plane", "🌌": "galaxy", "🍃": "leaf", "🌊": "wave", "🧱": "brick", "🐚": "shell", "💭": "bubble", "🕰": "pendulum", "🪙": "coin", "🧊": "ice", "🌈": "rainbow", "👾": "glitch", "🍮": "jelly", "🛑": "ban", "💎": "gem", "🌙": "moon", "🌸": "sakura", "🌷": "sprout", "🍂": "leaf", "⛄": "snow", "🎃": "pumpkin", "🎄": "tree", "🖍": "board", "🎮": "gamepad", "🐯": "paw", "🌱": "sprout", "🌲": "tree", "➖": "minus", "⭕": "ring", "💡": "bulb", "🔴": "dot", "⏰": "alarmclock", "🎐": "chime", "🚨": "siren", "🛎": "sbell", "⚠": "alert", "🤫": "lock", "🔔": "bell", "🩺": "pulse", "🔮": "sparkle",
-    "🚃": "train", "🎁": "gift", "🗺": "map", "🪑": "chair", "🎯": "target", "📂": "folder", "📒": "file", "🔢": "hash", "🧽": "reset", "⬇": "arrowdown", "📜": "clock", "🙈": "ban", "🔒": "lock"
-};
-function uisIcoKey(s) { return UIS_ICO_MAP[String(s).replace(/[\uFE0F\u200D]/g, "")] || ""; }
-// ボタンの先頭の絵文字を、線のアイコンに置きかえます
+// 文字の先頭に付いている記号（アイコンにするので取り除きます）
+const UIS_BTN_LEAD = /^[\s★✕＋+]+/u;
+// ボタンに、線のアイコンを付けます
 function uisBtnIconPass() {
     UIS_BTN_ICO.forEach(def => {
         let els;
@@ -742,60 +735,34 @@ function uisBtnIconPass() {
             const text = (el.textContent || "").trim();
             const hit = def.map.find(m => m[0].test(text));
             if (!hit) return;
-            const cur = el.querySelector(".pico[data-uis-btn]");
-            if (cur) { if (cur.dataset.pico === hit[1]) return; cur.remove(); }
-            let t = null;
-            if (def.at) {
-                const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-                let n;
-                while ((n = w.nextNode())) { if (def.at.test(n.nodeValue)) { t = n; break; } }
-                if (!t) return;
-                t.nodeValue = t.nodeValue.replace(def.at, "");
-            } else {
-                t = uisFirstText(el);
-                if (t) { const rem = t.nodeValue.replace(UIS_BTN_LEAD, ""); t.nodeValue = rem.trim() ? " " + rem : rem; }
-            }
-            const sp = document.createElement("span");
-            sp.className = "pico";
-            sp.dataset.pico = hit[1];
+            const cur = el.querySelector(".pico[data-uis-btn]") || el.querySelector(":scope > .pico");
+            if (cur) { if (cur.dataset.pico !== hit[1]) cur.dataset.pico = hit[1]; if (!cur.dataset.uisBtn) cur.dataset.uisBtn = "1"; return; }
+            const t = uisFirstText(el);
+            if (t) { const rem = t.nodeValue.replace(UIS_BTN_LEAD, ""); t.nodeValue = rem.trim() ? " " + rem : rem; }
+            const sp = uisPicoEl(hit[1]);
             sp.dataset.uisBtn = "1";
-            sp.setAttribute("aria-hidden", "true");
-            if (def.at && t) t.parentNode.insertBefore(sp, t); else el.insertBefore(sp, el.firstChild);
+            el.insertBefore(sp, el.firstChild);
         });
     });
 }
-// 見出しの先頭の絵文字と、トースト通知の印を、線のアイコンにします
-const UIS_HEAD_SEL = ".modal-content h2, .modal-content h3, .modal-content h4, .skin-head h3, .env-head h3, .sj-head h3, .music-dj-sec h4";
+function uisPicoEl(key) {
+    const sp = document.createElement("span");
+    sp.className = "pico";
+    sp.dataset.pico = key;
+    sp.setAttribute("aria-hidden", "true");
+    return sp;
+}
+// トースト通知の印を、線のアイコンにします
 const UIS_TOAST_ICO = { success: "check", error: "close", warn: "alert", info: "info" };
-function uisHeadToastPass() {
-    document.querySelectorAll(UIS_HEAD_SEL).forEach(el => {
-        if (el.querySelector(".pico[data-uis-head]")) return;
-        const t = uisFirstText(el);
-        if (!t) return;
-        const m = t.nodeValue.match(UIS_EMO_RE);
-        if (!m) return;
-        const key = uisIcoKey(m[1]);
-        if (!key) return;
-        t.nodeValue = t.nodeValue.replace(UIS_EMO_RE, "");
-        const sp = document.createElement("span");
-        sp.className = "pico";
-        sp.dataset.pico = key;
-        sp.dataset.uisHead = "1";
-        sp.setAttribute("aria-hidden", "true");
-        t.parentNode.insertBefore(sp, t);
-    });
+function uisToastPass() {
     document.querySelectorAll("#toastContainer .toast:not(.uis-ti)").forEach(tn => {
         const ty = (tn.className.match(/toast-(\w+)/) || [])[1];
         tn.classList.add("uis-ti");
-        const sp = document.createElement("span");
-        sp.className = "pico";
-        sp.dataset.pico = UIS_TOAST_ICO[ty] || "check";
-        sp.setAttribute("aria-hidden", "true");
-        tn.insertBefore(sp, tn.firstChild);
+        tn.insertBefore(uisPicoEl(UIS_TOAST_ICO[ty] || "check"), tn.firstChild);
     });
 }
 // プルダウン（select）の項目に、線のアイコンを付けます。
-// Chrome の「appearance: base-select」が使える場合だけ、項目の絵文字を線のアイコンに置きかえます。
+// 項目に data-ico="名前" と書くと、Chrome の「appearance: base-select」が使える場合だけ、アイコンが付きます（使えない場合は、文字だけです）。
 const UIS_SEL_VAL = { modalAreaSelect: { none: "shuffle", fixed: "pin", row: "rows", col: "cols", priority: "glasses", customRC: "grid", customSeats: "target" } };
 function uisSelectPass() {
     if (!(window.CSS && CSS.supports && CSS.supports("appearance", "base-select"))) return;
@@ -805,48 +772,23 @@ function uisSelectPass() {
         const byVal = UIS_SEL_VAL[sel.id];
         sel.querySelectorAll("option").forEach(o => {
             if (o.querySelector(".pico")) { any = true; return; }
+            const key = (byVal && byVal[o.value]) || o.dataset.ico;
             const t = o.firstChild;
-            if (!t || t.nodeType !== 3) return;
-            let m = t.nodeValue.match(UIS_EMO_RE);
-            let key = null;
-            if (byVal && byVal[o.value]) {
-                key = byVal[o.value];
-                if (!m) m = ["", ""];
-            } else {
-                if (!m) return;
-                key = uisIcoKey(m[1]);
-            }
-            if (!key) return;
-            const ico = document.createElement("span");
-            ico.className = "pico";
-            ico.dataset.pico = key;
-            ico.setAttribute("aria-hidden", "true");
-            const emo = document.createElement("span");
-            emo.className = "uis-emo";
-            emo.textContent = m[1];
-            t.nodeValue = t.nodeValue.slice(m[0].length);
-            if (t.nodeValue && !/^\s/.test(t.nodeValue)) t.nodeValue = " " + t.nodeValue;
-            o.insertBefore(emo, t);
-            o.insertBefore(ico, emo);
+            if (!key || !t || t.nodeType !== 3) return;
+            if (!/^\s/.test(t.nodeValue)) t.nodeValue = " " + t.nodeValue;
+            o.insertBefore(uisPicoEl(key), t);
             any = true;
         });
         sel.querySelectorAll("optgroup[label]").forEach(g => {
             if (g.querySelector(":scope > legend")) return;
-            const m = g.label.match(UIS_EMO_RE);
-            if (!m) return;
-            const key = uisIcoKey(m[1]);
-            if (!key) return;
+            if (!g.dataset.ico) return;
             const lg = document.createElement("legend");
-            const ico = document.createElement("span");
-            ico.className = "pico";
-            ico.dataset.pico = key;
-            ico.setAttribute("aria-hidden", "true");
-            lg.appendChild(ico);
-            lg.appendChild(document.createTextNode(" " + g.label.slice(m[0].length).trim()));
+            lg.appendChild(uisPicoEl(g.dataset.ico));
+            lg.appendChild(document.createTextNode(" " + g.label));
             g.insertBefore(lg, g.firstChild);
         });
         if (!any) return;
-        sel.classList.add("uis-bs");
+        if (!sel.classList.contains("uis-bs")) sel.classList.add("uis-bs");   // 同じ値でも書くと、見張りがまた動いて、止まらなくなります
         if (!sel.querySelector(":scope > button > selectedcontent")) {
             const b = document.createElement("button");
             b.type = "button";
@@ -882,7 +824,7 @@ function uisSelectPass() {
         try { if (s.matches(":open") && s.hidePicker) s.hidePicker(); } catch (x) { /* 何もしない */ }
     }, true);
 })();
-// クラシック：上の帯と左の3つのボタンの絵文字（や、絵文字のない主なボタン）に、線のアイコンを付けます。ほかの画面スタイルに替えたら、もとに戻します
+// クラシック：上の帯と左の3つのボタンに、線のアイコンを付けます。ほかの画面スタイルに替えたら、外します
 const UIS_CLASSIC_ICO = [
     ["#configMenuBtn", "config"], ["#calcOpenBtn", "calc"], ["#musicPlayerBtn", "music"],
     ["#btnMainShuffle", "dice"], ["#btnNominateMenu", "target"], ["#btnUndo", "undo"], ["#btnRedo", "redo"],
@@ -892,71 +834,33 @@ function uisClassicPass() {
     UIS_CLASSIC_ICO.forEach(([sel, key]) => {
         const el = document.querySelector(sel);
         if (!el || el.querySelector(":scope > .pico[data-uis-classic]")) return;
-        let emo = "";
-        const wrapped = el.querySelector(":scope > .emo");   // 絵文字が、読み上げ用の枠（.emo）で包まれているとき
-        if (wrapped) { emo = wrapped.textContent.trim(); wrapped.remove(); }
-        else {
-            const t = uisFirstText(el);
-            if (t) {
-                const m = t.nodeValue.match(UIS_EMO_RE);
-                if (m) { emo = m[1]; t.nodeValue = " " + t.nodeValue.replace(UIS_EMO_RE, ""); }
-            }
-        }
-        const sp = document.createElement("span");
-        sp.className = "pico";
-        sp.dataset.pico = key;
+        const own = el.querySelector(":scope > .pico");
+        if (own) return;
+        const t = uisFirstText(el);
+        if (t && !/^\s/.test(t.nodeValue)) t.nodeValue = " " + t.nodeValue;
+        const sp = uisPicoEl(key);
         sp.dataset.uisClassic = "1";
-        if (emo) sp.dataset.emo = emo;
-        sp.setAttribute("aria-hidden", "true");
         el.insertBefore(sp, el.firstChild);
     });
 }
 function uisClassicRestore() {
-    document.querySelectorAll(".pico[data-uis-classic]").forEach(sp => {
-        const emo = sp.dataset.emo;
-        if (emo) {
-            // 絵文字は、あとに文字が続く文字列の頭に戻します（単独の文字列だと、読み上げ用の枠が、絵文字の途中で切れるため）
-            let n = sp.nextSibling;
-            while (n && !(n.nodeType === 3 && n.nodeValue.trim())) n = n.nextSibling;
-            if (n) n.nodeValue = emo + " " + n.nodeValue.replace(/^\s+/, "");
-        }
-        sp.remove();
-    });
+    document.querySelectorAll(".pico[data-uis-classic]").forEach(sp => sp.remove());
 }
 function uisIconPass() {
     if (uisCurrent() === "classic") uisClassicPass();
     uisBtnIconPass();
     try { uisSelectPass(); } catch (e) { /* 何もしない */ }
-    uisHeadToastPass();
-    document.querySelectorAll("#classroom button, .modal-content button, .modal-content label.chart-opt > span, #skinOverlay b, #announceOverlay button, #musicShuffleBtn, #musicRepeatBtn").forEach(el => {
-        if (el.querySelector(":scope > .pico")) return;
-        const t = uisFirstText(el);
-        if (!t) return;
-        const m = t.nodeValue.match(UIS_EMO_RE);
-        if (!m) return;
-        const key = uisIcoKey(m[1]);
-        if (!key) return;
-        const rest = (el.textContent || "").trim().length - m[0].trim().length;
-        const keep = el.id === "musicShuffleBtn" || el.id === "musicRepeatBtn";
-        if (rest <= 0 && !keep) return;
-        if (el.id === "musicPlayBtn" || el.classList.contains("music-play")) return;
-        const rem = t.nodeValue.replace(UIS_EMO_RE, "");
-        t.nodeValue = rem.trim() ? " " + rem : rem;
-        const sp = document.createElement("span");
-        sp.className = "pico";
-        sp.dataset.pico = key;
-        sp.setAttribute("aria-hidden", "true");
-        t.parentNode.insertBefore(sp, t);
-    });
+    uisToastPass();
 }
 function uisPicoCss() {
     const ic = k => `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'>${UIS_PICO[k]}</svg>")`;
     let c = `body:is(.ui-style-a, .ui-style-b, .ui-style-classic) .pico { font-size: 0; }\nbody:is(.ui-style-a, .ui-style-b, .ui-style-classic) .pico::before { content: ""; display: inline-block; width: 16px; height: 16px; margin-right: 2px; vertical-align: -3px; background: currentColor; }\n`;
-    c += `body:is(.ui-style-a, .ui-style-b, .ui-style-classic) #giantTimeOverlay .pico::before { width: 30px; height: 30px; margin-right: 8px; vertical-align: -5px; }\nbody:is(.ui-style-a, .ui-style-b, .ui-style-classic) #giantTimeOverlay #giantClockDisplay .pico::before { width: 56px; height: 56px; margin-right: 14px; vertical-align: 14px; }\nbody:is(.ui-style-a, .ui-style-b, .ui-style-classic) #giantTimeOverlay .btn-close-giant .pico::before { width: 18px; height: 18px; margin-right: 4px; vertical-align: -3px; }\nbody:is(.ui-style-a, .ui-style-b, .ui-style-classic) #giantTimeOverlay #giantEndTimeDisplay .pico::before { width: 44px; height: 44px; margin-right: 12px; vertical-align: -2px; }\nbody:is(.ui-style-a, .ui-style-b, .ui-style-classic) #giantTimeOverlay h4 .pico::before { width: 20px; height: 20px; vertical-align: -3px; }\nbody:is(.ui-style-a, .ui-style-b, .ui-style-classic) #rouletteOverlay .pico::before { width: 22px; height: 22px; margin-right: 6px; vertical-align: -4px; }\n`;
+    c += `body:is(.ui-style-a, .ui-style-b, .ui-style-classic) #giantTimeOverlay .pico::before { width: 30px; height: 30px; margin-right: 8px; vertical-align: -5px; }\nbody:is(.ui-style-a, .ui-style-b, .ui-style-classic) #giantTimeOverlay #giantClockDisplay .pico::before { width: 56px; height: 56px; margin-right: 14px; vertical-align: -8px; }\nbody:is(.ui-style-a, .ui-style-b, .ui-style-classic) #giantTimeOverlay .btn-close-giant .pico::before { width: 18px; height: 18px; margin-right: 4px; vertical-align: -3px; }\nbody:is(.ui-style-a, .ui-style-b, .ui-style-classic) #giantTimeOverlay #giantEndTimeDisplay .pico::before { width: 44px; height: 44px; margin-right: 12px; vertical-align: -2px; }\nbody:is(.ui-style-a, .ui-style-b, .ui-style-classic) #giantTimeOverlay h4 .pico::before { width: 20px; height: 20px; vertical-align: -3px; }\nbody:is(.ui-style-a, .ui-style-b, .ui-style-classic) #rouletteOverlay .pico::before { width: 22px; height: 22px; margin-right: 6px; vertical-align: -4px; }\n`;
     c += `body:is(.ui-style-a, .ui-style-b, .ui-style-classic) #giantTimeOverlay.clock-only #giantClockDisplay .pico::before { width: calc(var(--gu) * 9); height: calc(var(--gu) * 9); margin-right: calc(var(--gu) * 1.5); vertical-align: calc(var(--gu) * 0.6); }\n`;
-    c += `body:is(.ui-style-a, .ui-style-b, .ui-style-classic) .pico[data-uis-head]::before { width: 18px; height: 18px; margin-right: 6px; vertical-align: -3px; }\n`;
+    c += `body:is(.ui-style-a, .ui-style-b, .ui-style-classic) :is(h2, h3, h4) > .pico::before { width: 18px; height: 18px; margin-right: 6px; vertical-align: -3px; }\n`;
     c += `body:is(.ui-style-a, .ui-style-b, .ui-style-classic) .toast > .pico::before { width: 14px; height: 14px; margin: 0; vertical-align: 0; }\n`;
     c += `body:is(.ui-style-a, .ui-style-b, .ui-style-classic) #btnSpinRoulette .pico::before { width: 26px; height: 26px; margin-right: 6px; vertical-align: -5px; }\n`;
+    c += `body:is(.ui-style-a, .ui-style-b, .ui-style-classic) .pico.ico-em { font-size: inherit; line-height: 1; }\nbody:is(.ui-style-a, .ui-style-b, .ui-style-classic) .pico.pico.ico-em::before { width: 1em; height: 1em; margin: 0; vertical-align: -0.12em; }\n`;
     Object.keys(UIS_PICO).forEach(k => { c += `body:is(.ui-style-a, .ui-style-b, .ui-style-classic) .pico[data-pico="${k}"]::before { -webkit-mask: ${ic(k)} center/contain no-repeat; mask: ${ic(k)} center/contain no-repeat; }\n`; });
     return c;
 }
@@ -1701,7 +1605,7 @@ function uisTick() {
     uisLayoutRail();
     uisNomSync();
     uisCfgRebuild();
-    uisEmojiSync();
+    uisIconSync();
 }
 
 // 左の帯とチョーク受けのボタン。元のボタンの働きを呼び出すだけです
@@ -1949,45 +1853,17 @@ function uisNomSync() {
 }
 
 
-// ---------- ボタンの絵文字：広い画面のA・Bでは、取り除きます（いまのデザインに戻すと、もとに戻します）
-const UIS_EMO_RE = /^[\s​]*((?:\p{Extended_Pictographic}|️|‍|⃣)+)[\s​]*/u;
-const UIS_EMO_ROOTS = ["#topBarContainer", ".main-btn-wrapper", "#configContainer", "#nominateDisplayArea", "#calcPanel", "#musicPanel", "#timerPanel", "#rouletteOverlay", "#softKeypad"];
+// ---------- アイコンを付け直す所（中身が変わったら、見に行きます）
+const UIS_ICO_ROOTS = ["#topBarContainer", ".main-btn-wrapper", "#configContainer", "#nominateDisplayArea", "#calcPanel", "#musicPanel", "#timerPanel", "#rouletteOverlay", "#softKeypad"];
 function uisFirstText(el) {
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     let n;
     while ((n = w.nextNode())) { if (n.nodeValue.trim()) return n; }
     return null;
 }
-function uisEmojiActive() { return true; }
-function uisEmojiPass() {
-    if (!uisEmojiActive()) return;
-    UIS_EMO_ROOTS.forEach(sel => {
-        const root = document.querySelector(sel);
-        if (!root) return;
-        root.querySelectorAll("button, h3, summary, .app-title, label, .switch-label, .music-head b, .timer-section-label").forEach(el => {
-            if (el.matches(".fav-star, .config-section-toggle, .btn-icon, .realtime-clock, .cv-del")) return;
-            const t = uisFirstText(el);
-            if (!t) return;
-            const m = t.nodeValue.match(UIS_EMO_RE);
-            if (!m) return;
-            const rest = (el.textContent || "").trim().length - m[0].trim().length;
-            if (rest <= 0) return;
-            el.dataset.uisEmo = m[1];
-            t.nodeValue = t.nodeValue.replace(UIS_EMO_RE, "");
-        });
-    });
-}
-function uisEmojiRestore() {
-    document.querySelectorAll("[data-uis-emo]").forEach(el => {
-        const emo = el.dataset.uisEmo;
-        delete el.dataset.uisEmo;
-        const t = uisFirstText(el);
-        if (t && !t.nodeValue.trim().startsWith(emo)) t.nodeValue = emo + " " + t.nodeValue.replace(/^\s+/, "");
-    });
-}
-function uisEmojiSync() {
+function uisIconSync() {
     if (uisCurrent() !== "classic") uisClassicRestore();
-    if (uisEmojiActive()) { uisEmojiPass(); uisIconPass(); } else uisEmojiRestore();
+    uisIconPass();
 }
 
 // ---------- 設定の画面：左の分類を選ぶと、右にカードが並びます
@@ -2166,7 +2042,7 @@ function uisApply(refit) {
     if (lab) lab.textContent = uisLabelText();
     uisAccentKey = "";
     uisAccent();
-    uisEmojiSync();
+    uisIconSync();
     uisCfgRebuild();
     uisTick();
     uisFit();
@@ -2208,7 +2084,8 @@ function uisMoveFromClassic() {
 SekigaeApp.registerPlugin({
     id: "ui-styles",
     name: "画面スタイル",
-    version: "3.49",
+    version: "3.50",
+    required: true,
     description: "画面全体の見た目を「シンプル」「黒板」「クラシック」から選べます。広い画面では、UI改良案と同じ並びになります。席替えや指名のしくみは変わりません。",
     backupKeys: [UIS_KEY],
     searchWords: "画面 スタイル デザイン 見た目 シンプル すっきり 黒板 チョーク 机 モダン 切り替え 雰囲気",
@@ -2354,18 +2231,18 @@ SekigaeApp.registerPlugin({
             cc.appendChild(fav);
         }
 
-        // 絵文字の取り除きと、設定のカード並びを、変化に合わせて直します
+        // アイコンの付け直しと、設定のカード並びを、変化に合わせて直します
         {
             let q = 0;
-            const run = () => { if (q) return; q = setTimeout(() => { q = 0; try { uisEmojiPass(); uisIconPass(); uisCfgRebuild(); } catch (e) { /* 何もしない */ } }, 40); };
+            const run = () => { if (q) return; q = setTimeout(() => { q = 0; try { uisIconPass(); uisCfgRebuild(); } catch (e) { /* 何もしない */ } }, 40); };
             const mo = window.MutationObserver ? new MutationObserver(run) : null;
-            UIS_EMO_ROOTS.forEach(sel => { const r = document.querySelector(sel); if (r && mo) mo.observe(r, sel === "#configContainer" ? { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "style", "hidden", "data-plugin-off"] } : { childList: true, subtree: true, characterData: true }); });
-            // ダイアログなど、あとから作られるボタンの絵文字も、線のアイコンにします
+            UIS_ICO_ROOTS.forEach(sel => { const r = document.querySelector(sel); if (r && mo) mo.observe(r, sel === "#configContainer" ? { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "style", "hidden", "data-plugin-off"] } : { childList: true, subtree: true, characterData: true }); });
+            // ダイアログなど、あとから作られるボタンにも、線のアイコンを付けます
             if (window.MutationObserver) {
                 let q2 = 0;
                 new MutationObserver(() => { if (q2) return; q2 = requestAnimationFrame(() => { q2 = 0; try { uisIconPass(); } catch (e) { /* 何もしない */ } }); }).observe(document.body, { childList: true, subtree: true });
             }
-            window.addEventListener("resize", () => { uisEmojiSync(); uisCfgRebuild(); uisLayoutRail(); });
+            window.addEventListener("resize", () => { uisIconSync(); uisCfgRebuild(); uisLayoutRail(); });
             const si = $id("configSearchInput");
             if (si) si.addEventListener("input", () => setTimeout(uisCfgRebuild, 60));
         }

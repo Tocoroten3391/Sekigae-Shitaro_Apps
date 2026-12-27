@@ -89,7 +89,7 @@ function nbSetSpeechMode(on) {
     nbSpeechMode = !!on;
     document.body.classList.toggle("nb-speech-mode", nbSpeechMode);
     nbUpdateBar();
-    if (nbSpeechMode) { closeNomBalance(); showToast("🗣️ 発言モードです。座席を押すと発言を1回数えます。", "success"); }
+    if (nbSpeechMode) { closeNomBalance(); showToast("発言モードです。座席を押すと発言を1回数えます。", "success"); }
 }
 // 発言モードの間は、座席を押しても、ふだんの画面は開かず、発言を数えます
 function nbSeatClick(e) {
@@ -102,7 +102,7 @@ function nbSeatClick(e) {
     if (!key) return;
     nbAddSpeech(key, 1);
     const n = nbSpeechMap()[key] || 0;
-    showToast("🗣️ " + key + " さん　発言 " + n + " 回", "success");
+    showToast(key + " さん　発言 " + n + " 回", "success");
 }
 function nbUpdateBar() {
     let bar = $id("nbBar");
@@ -111,7 +111,7 @@ function nbUpdateBar() {
         bar = document.createElement("div");
         bar.id = "nbBar";
         bar.className = "nb-bar";
-        bar.innerHTML = '<span>🗣️ 発言モード：座席を押すと発言を数えます</span><button type="button" class="nb-bar-btn" id="nbBarUndo" onclick="nbUndoLast()">↩️ 取り消す</button><button type="button" class="nb-bar-btn" onclick="nbSetSpeechMode(false)">終わる</button>';
+        bar.innerHTML = '<span><span class="pico" data-pico="speech" aria-hidden="true"></span> 発言モード：座席を押すと発言を数えます</span><button type="button" class="nb-bar-btn" id="nbBarUndo" onclick="nbUndoLast()"><span class="pico" data-pico="undo" aria-hidden="true"></span> 取り消す</button><button type="button" class="nb-bar-btn" onclick="nbSetSpeechMode(false)">終わる</button>';
         document.body.appendChild(bar);
     }
     bar.hidden = false;
@@ -226,7 +226,7 @@ body.nb-speech-mode #classroom .seat { cursor: pointer; outline: 2px dashed rgba
 const NB_HTML = `
 <div id="nbModalOverlay" class="modal-overlay" style="display: none;">
     <div class="modal-content" style="max-width: 640px; width: 95%; max-height: 92vh; overflow-y: auto;">
-        <h4 style="color: #0369a1;">🗣️ 発言・指名のバランス <span data-nbtip="指名された回数と発言した回数を生徒ごとに数えます。「回数が少ない人を優先」にすると指名でまだ当たっていない人が、当たりやすくなります。「回数が一番少ない人から」にすると一番少ない人だけから選びます。発言は「発言モード」で、座席を押すと数えられます。このクラスの記録として残ります。"></span></h4>
+        <h4 style="color: #0369a1;"><span class="pico" data-pico="speech" aria-hidden="true"></span> 発言・指名のバランス <span data-nbtip="指名された回数と発言した回数を生徒ごとに数えます。「回数が少ない人を優先」にすると指名でまだ当たっていない人が、当たりやすくなります。「回数が一番少ない人から」にすると一番少ない人だけから選びます。発言は「発言モード」で、座席を押すと数えられます。このクラスの記録として残ります。"></span></h4>
         <div class="layout-grid-fields" style="margin: 6px 0 10px;">
             <div><label for="nbModeSelect">指名で選ぶ人</label>
                 <select id="nbModeSelect" onchange="nbSettingChanged()"><option value="off">ふだんどおり</option><option value="fair">回数が少ない人を優先</option><option value="strict">回数が一番少ない人から</option></select></div>
@@ -242,12 +242,12 @@ const NB_HTML = `
             <span class="switch-label">座席表に回数を小さく出す</span>
         </div>
         <div class="modal-btn-row" style="justify-content: flex-start; margin: 10px 0 6px;">
-            <button type="button" class="btn-save" onclick="nbSetSpeechMode(true)">🗣️ 発言モードにする</button>
+            <button type="button" class="btn-save" onclick="nbSetSpeechMode(true)"><span class="pico" data-pico="speech" aria-hidden="true"></span> 発言モードにする</button>
         </div>
         <p id="nbInfo" class="config-note" style="margin: 0 0 4px;"></p>
         <div id="nbList" class="nb-list"></div>
         <div class="modal-btn-row">
-            <button type="button" id="nbResetSpeech" onclick="nbResetSpeech()" class="btn-delete">🗑️ 発言を0に戻す</button>
+            <button type="button" id="nbResetSpeech" onclick="nbResetSpeech()" class="btn-delete"><span class="pico" data-pico="trash" aria-hidden="true"></span> 発言を0に戻す</button>
             <button type="button" onclick="closeNomBalance()" class="btn-secondary">閉じる</button>
         </div>
     </div>
@@ -284,7 +284,7 @@ SekigaeApp.registerPlugin({
     searchWords: "発言 指名 偏り 回数 当たっていない 公平 平等 まだ当たってない 発表 数える",
     statsTabs: [{
         id: "nomination-balance",
-        label: "🗣️ 偏り",
+        label: "偏り",
         hideReset: true,
         hideCsv: true,
         paneHtml: '<p style="font-size: 12px; color: var(--text-sub); margin: 0 0 10px; line-height: 1.6;">指名と発言の回数が偏っていないかを確かめます。回数が少ない人が上に出ます。</p><div id="nbStatsBody" class="stats-summary-body"></div>',
