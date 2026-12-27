@@ -134,11 +134,98 @@ function playKick(start, vol, f0, f1, dur) {
     osc.start(start); osc.stop(start + dur + 0.05);
 }
 
+// ---- 本物の楽器の録音で鳴らす、席替えの音 ----
+// 読み込みがまだの時や、読み込めない時は、false を返します（下の、計算で作る音で鳴らします）
+const SR_SETS = { gl: ["gl1", "gl2", "gl3", "gl4"], vb: ["vb2", "vb3", "vb4", "vb5"], hc: ["hc4", "hc5"], ma: ["ma2", "ma3", "ma4"], ka: ["ka1", "ka2", "ka3", "ka4"], ha: ["ha1", "ha2", "ha3", "ha4", "ha5", "ha6"] };
+// 音ごとの大きさ（前の音の大きさに合わせて、測って決めた値です）
+const SR_VOL = { drum: 1.793, stick: 0.764, slock: 0.824, sfin: 0.365, jack: 1.363, pop: 0.461, deal: 1.017, glide: 1.52, curtain: 0.467, scan: 0.254, boom: 0.587, fire: 1.615, laser: 0.284, wind: 0.926, bounce: 0.634, stamp: 0.621, warp: 0.287, bubble: 0.363, spiral: 0.171, pend: 0.2, coin: 0.7, ice: 0.543, rain: 0.178, glitch: 0.842, star: 0.655, jelly: 0.27, gacha: 0.558 };
+const SR_PENTA = [1, 1.125, 1.25, 1.5, 1.667, 2, 2.25, 2.5, 3];
+const SR_WIN = [784, 988, 1175, 1568];
+let srGain = 1;
+const srRnd = (a, b) => a + Math.random() * (b - a);
+// o … r:速さ / wet:響き / to:長さ（秒）/ up:だんだん大きく
+function srHit(key, t, vol, o = {}) {
+    const bus = getAudioBus(), v = vol * srGain * alarmVolume;
+    if (!bus || v <= 0) return;
+    const src = audioCtx.createBufferSource(), g = audioCtx.createGain(), w = audioCtx.createGain();
+    src.buffer = realBuffers[key].buf;
+    src.playbackRate.value = o.r || 1;
+    g.gain.setValueAtTime(o.up ? v * 0.12 : v, t);
+    if (o.up) g.gain.exponentialRampToValueAtTime(v, t + o.to * 0.96);
+    if (o.to) {
+        if (!o.up) g.gain.setValueAtTime(v, t + o.to * 0.6);
+        g.gain.linearRampToValueAtTime(0.0001, t + o.to + (o.up ? 0.06 : 0));
+    }
+    w.gain.value = o.wet === undefined ? 0.15 : o.wet;
+    src.connect(g); g.connect(bus.dry); g.connect(w); w.connect(bus.wet);
+    src.start(t);
+    if (o.to) src.stop(t + o.to + 0.1);
+}
+// 出したい高さに一番近い録音を選んで、速さを変えて高さを合わせます
+function srNote(set, freq, t, vol) {
+    const far = k => Math.abs(Math.log(realBuffers[k].hz / freq));
+    const key = SR_SETS[set].reduce((a, b) => far(b) < far(a) ? b : a);
+    srHit(key, t, vol, { wet: 0.25, r: freq / realBuffers[key].hz });
+}
+const srRun = (set, notes, t, gap, vol) => notes.forEach((f, i) => srNote(set, f, t + i * gap + (i ? srRnd(-0.008, 0.008) : 0), vol * srRnd(0.85, 1)));
+const srSparkle = (set, base, n, t, gap, vol) => { for (let i = 0; i < n; i++) srNote(set, base * SR_PENTA[Math.floor(Math.random() * SR_PENTA.length)], t + i * gap + srRnd(0, 0.03), vol * srRnd(0.5, 1)); };
+
+const SR_PLAY = {
+    stick: t => srHit("rat1", t, 0.6 * srRnd(0.75, 1), { r: srRnd(0.85, 1.15), wet: 0.08 }),
+    slock: (t, level) => { srHit("bonl", t, 0.8); srNote("gl", 784 * SR_PENTA[Math.max(0, Math.min(SR_PENTA.length, level) - 1)], t + 0.02, 0.4); },
+    sfin: t => srRun("vb", SR_WIN, t, 0.09, 0.6),
+    jack: t => { srRun("gl", [784, 988, 1175, 1568, 1976, 2349, 3136], t, 0.08, 0.6); srHit("crash", t + 0.6, 0.6); srSparkle("gl", 1568, 8, t + 0.6, 0.09, 0.45); },
+    drum: t => { srHit("crash", t, 0.7); srHit("bd", t, 0.9); },
+    pop: t => srRun("ha", [740, 1109, 1480], t, 0.06, 0.7),
+    deal: t => { for (let i = 0; i < 9; i++) srHit(["wood1", "wood2", "wood3"][i % 3], t + i * 0.085, 0.5 * srRnd(0.8, 1), { r: 0.8 + i * 0.05, wet: 0.08 }); },
+    glide: t => srHit("shr", t, 0.7, { to: 1 }),
+    curtain: t => srHit("swell", t, 0.7, { to: 2.6 }),
+    scan: t => srRun("ma", [784, 880, 988, 1175, 1319, 1568], t, 0.2, 0.8),
+    boom: t => { srHit("bd", t, 1); srHit("crash", t, 0.45); },
+    fire: t => { srHit("swell", t, 0.5, { to: 0.65, r: 1.7 }); srHit("bd", t + 0.62, 0.9); srHit("crash", t + 0.62, 0.7); },
+    laser: t => srRun("ha", [440, 523, 659, 784, 988, 1175, 1319, 1568, 1976, 2349], t, 0.05, 0.6),
+    wind: t => srHit("tamr", t, 0.6, { to: 1.3 }),
+    bounce: t => [0.05, 0.5, 0.82, 1.04, 1.2].forEach((o, i) => srHit("con", t + o, 1 - i * 0.16, { r: 1 + i * 0.07 })),
+    stamp: t => [0.05, 0.3, 0.52, 0.72, 0.9, 1.06].forEach((o, i) => srHit("bds", t + o, 0.9 * srRnd(0.85, 1), { r: 1.15 + i * 0.03, wet: 0.05 })),
+    warp: t => { srHit("swell", t, 0.6, { to: 1, r: 1.25 }); srRun("hc", [1319, 1760], t + 0.85, 0.1, 0.6); },
+    bubble: t => srSparkle("ka", 560, 8, t + 0.05, 0.11, 0.8),
+    spiral: t => srRun("vb", [880, 1109, 1319, 1760], t, 0.12, 0.6),
+    pend: t => srRun("vb", [988, 784, 659, 523], t, 0.34, 0.6),
+    coin: t => { srRun("gl", [1976, 2637], t, 0.09, 0.7); srHit("tri", t + 0.09, 0.35); },
+    ice: t => srSparkle("gl", 1568, 8, t + 0.1, 0.12, 0.7),
+    rain: t => srRun("ha", [523, 587, 659, 784, 880, 1047, 1175, 1319], t, 0.1, 0.7),
+    glitch: t => { srHit("rat", t, 0.6, { to: 0.5 }); srHit("vslap", t + 0.5, 0.7); },
+    star: t => { srHit("tree2", t, 0.8); srSparkle("gl", 1568, 8, t + 0.2, 0.12, 0.5); },
+    jelly: t => [495, 588, 524, 555].forEach((f, i) => srNote("ka", f, t + 0.05 + i * 0.16, 0.8)),
+    gacha: t => { srHit("guiro", t, 0.7, { to: 0.6 }); srHit("bonl", t + 0.62, 0.8); srHit("wood1", t + 0.92, 0.5); srRun("ma", [1175, 1568, 2093], t + 1, 0.08, 0.8); }
+};
+// 演出の名前と、使う音の対応（ここにない演出は pop）
+const SR_MODE = {
+    deal: "deal", domino: "deal", flip: "deal", glide: "glide", curtain: "curtain", scan: "scan", bigbang: "boom", thunder: "boom", impact: "boom", firework: "fire",
+    laser: "laser", meteor: "laser", galaxy: "laser", typhoon: "wind", hurricane: "wind", leaf: "wind", skydive: "wind", bounce: "bounce", stamp: "stamp", warp: "warp",
+    bubble: "bubble", spiral: "spiral", pendulum: "pend", coin: "coin", ice: "ice", rainbow: "rain", glitch: "glitch", stardust: "star", jelly: "jelly", gacha: "gacha"
+};
+function shuffleRealReady() { return !!realBuffers.guiro && !!realBuffers.vb5 && !!realBuffers.hc4; }
+function playShuffleReal(name, t, level) {
+    if (!shuffleRealReady()) return false;
+    srGain = SR_VOL[name];
+    try { SR_PLAY[name](t, level); } finally { srGain = 1; }
+    return true;
+}
+// 小太鼓の連打：seconds 秒かけて、だんだん大きくなります
+function playShuffleRealRoll(seconds, t) {
+    if (!shuffleRealReady()) return false;
+    srGain = SR_VOL.drum;
+    try { srHit("sroll", t, 0.5, { to: Math.min(2.8, seconds), up: 1 }); } finally { srGain = 1; }
+    return true;
+}
+
 // ドラムロール：だんだん速く、大きくなる
 
 function playDrumRollSound(seconds) {
     if (!shuffleSoundOn()) return;
     const t0 = audioCtx.currentTime + 0.03;
+    if (playShuffleRealRoll(seconds, t0)) return;
     let t = 0, hit = 0;
     while (t < seconds) {
         const p = t / seconds;
@@ -154,6 +241,7 @@ function playDrumRollSound(seconds) {
 function playDrumImpactSound() {
     if (!shuffleSoundOn()) return;
     const t = audioCtx.currentTime + 0.02;
+    if (playShuffleReal("drum", t)) return;
     playNoise(t, 1.7, { type: "highpass", freq: 5200, q: 0.6, vol: 0.55, attack: 0.002, release: 1.6, wet: 0.4 });
     playNoise(t, 0.5, { type: "bandpass", freq: 3200, q: 0.5, vol: 0.4, attack: 0.002, release: 0.4 });
     playKick(t, 1.0, 150, 42, 0.42);
@@ -163,12 +251,14 @@ function playDrumImpactSound() {
 function playSlotTickSound(level) {
     if (!shuffleSoundOn()) return;
     const t = audioCtx.currentTime + 0.005;
+    if (playShuffleReal("stick", t)) return;
     playTone(1500 + level * 120, t, 0.03, "square", { filter: 3800, attack: 0.001, release: 0.02, vol: 0.12 });
 }
 
 function playSlotLockSound(level) {
     if (!shuffleSoundOn()) return;
     const t = audioCtx.currentTime + 0.005;
+    if (playShuffleReal("slock", t, level)) return;
     playKick(t, 0.55, 260, 90, 0.16);
     playNoise(t, 0.05, { type: "highpass", freq: 3000, q: 0.7, vol: 0.25, attack: 0.001, release: 0.04 });
     playTone(660 + level * 90, t + 0.02, 0.18, "triangle", { attack: 0.003, release: 0.12, vol: 0.35, decay: true, wet: 0.25 });
@@ -177,6 +267,7 @@ function playSlotLockSound(level) {
 function playSlotFinishSound() {
     if (!shuffleSoundOn()) return;
     const t = audioCtx.currentTime + 0.05;
+    if (playShuffleReal("sfin", t)) return;
     [784, 988, 1175, 1568].forEach((f, i) => playBell(f, t + i * 0.09, 1.1, 0.55, 0.4));
 }
 
@@ -185,6 +276,7 @@ function playSlotFinishSound() {
 function playShuffleAnimationSound(mode) {
     if (!shuffleSoundOn()) return;
     const t = audioCtx.currentTime + 0.02;
+    if (playShuffleReal(SR_MODE[mode] || "pop", t)) return;
     const whoosh = (dur, f0, f1, vol) => playNoise(t, dur, { type: "bandpass", freq: f0, freqEnd: f1, q: 1.2, vol: vol, attack: 0.05, release: dur * 0.5, wet: 0.2 });
     if (mode === "firework") {
         whoosh(0.7, 500, 3500, 0.35);
@@ -642,6 +734,7 @@ function launchConfetti(count) {
 function playSlotJackpotSound() {
     if (!shuffleSoundOn()) return;
     const t = audioCtx.currentTime + 0.05;
+    if (playShuffleReal("jack", t)) return;
     [523, 659, 784, 1047, 1319, 1568, 2093].forEach((f, i) => playBell(f, t + i * 0.08, 1.0, 0.5, 0.4));
 }
 // 回っている間の見た目用：止まった席は、ほんとうの名前のまま、ほかの席の名前を入れ替える
@@ -755,7 +848,7 @@ function previewShuffleAnimation(forcedType) {
 SekigaeApp.registerPlugin({
     id: "shuffle-anim",
     name: "席替えの演出",
-    version: "1.1",
+    version: "1.2",
     required: true,
     description: "スロット、ドラムロールなどの演出と、その効果音です。",
     mount(app) {

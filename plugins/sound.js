@@ -154,36 +154,37 @@ function playBell(freq, startTime, ringTime = 2.0, vol = 1, wet = 0.55) {
     });
 }
 
-// ---- 本物の楽器の音：lib/sound-samples.js の録音を鳴らします。読み込めない時は、上の計算で作る音を鳴らします ----
-const REAL_SOUND_LIB = "lib/sound-samples.js";
+// ---- 本物の楽器の音：lib の sound-samples.js と sound-samples-shuffle.js の録音を鳴らします。読み込めない時は、上の計算で作る音を鳴らします ----
+const REAL_SOUND_LIBS = ["lib/sound-samples.js", "lib/sound-samples-shuffle.js"];
 const REAL_SETS = { clave: ["clave1", "clave2"], vibes: ["vb3", "vb4", "vb5"], chime: ["hc4"], tube: ["tb1", "tb2", "tb3", "tb4"] };
 const realBuffers = {};
 let realSoundReady = null;   // 読み込みの約束（1回だけ）
 let realLastClave = "";
 let realAlarmGains = [];     // 鳴っているアラーム（止めた時に、すっと消すため）
 
+// 指名とアラームの録音を先に、席替えの録音を後に読み込みます
 function loadRealSounds() {
-    if (realSoundReady) return realSoundReady;
+    if (!realSoundReady) realSoundReady = loadRealFile(REAL_SOUND_LIBS[0]).then(a => loadRealFile(REAL_SOUND_LIBS[1]).then(b => a && b));
+    return realSoundReady;
+}
+function loadRealFile(file) {
     const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-    if (!OC) return realSoundReady = Promise.resolve(false);
-    realSoundReady = new Promise((done, fail) => {
-        if (window.SEKIGAE_SAMPLES) { done(); return; }
+    if (!OC) return Promise.resolve(false);
+    return new Promise((done, fail) => {
         const s = document.createElement("script");
-        s.src = REAL_SOUND_LIB; s.onload = done; s.onerror = fail;
+        s.src = file; s.onload = done; s.onerror = fail;
         document.head.appendChild(s);
     }).then(async () => {
         const ctx = new OC(1, 1, 44100), src = window.SEKIGAE_SAMPLES;
+        window.SEKIGAE_SAMPLES = null;   // 元のデータは、鳴らせる形にしたら手放します
         for (const k of Object.keys(src)) {
             const bin = atob(src[k][1]), u = new Uint8Array(bin.length);
             for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-            const hz = src[k][0];
             const buf = await new Promise((ok, ng) => { const r = ctx.decodeAudioData(u.buffer, ok, ng); if (r && r.catch) r.catch(ng); });
-            realBuffers[k] = { hz: hz, buf: buf };
+            realBuffers[k] = { hz: src[k][0], buf: buf };
         }
-        window.SEKIGAE_SAMPLES = null;   // 元のデータは、もう使わないので、手放します
         return true;
     }).catch(() => false);
-    return realSoundReady;
 }
 
 function realSetReady(set) { return !!audioCtx && REAL_SETS[set].every(k => realBuffers[k]); }
@@ -247,7 +248,7 @@ function stopRealAlarm() {
 SekigaeApp.registerPlugin({
     id: "sound",
     name: "音の土台",
-    version: "1.1",
+    version: "1.2",
     required: true,
     description: "アラームや効果音の元になる、音を鳴らすしくみです。",
     mount() {
