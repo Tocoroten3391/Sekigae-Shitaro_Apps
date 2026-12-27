@@ -8,10 +8,12 @@ function playAlarmPattern() {
     const now = audioCtx.currentTime + 0.03;
     
     if (alarmType === "beep") {
+        if (playRealAlarmHit("pop", [0, 0.55], now, 1.6)) return;
         playTone(880, now, 0.15, "sine", { harm: 0.2, attack: 0.008, release: 0.05, vol: 0.8 });
         playTone(880, now + 0.3, 0.15, "sine", { harm: 0.2, attack: 0.008, release: 0.05, vol: 0.8 });
         playTone(880, now + 0.6, 0.4, "sine", { harm: 0.2, attack: 0.008, release: 0.12, vol: 0.8 });
     } else if (alarmType === "digital") {
+        if (playRealAlarmHit("clock", [0], now, 1.6)) return;
         for (let i = 0; i < 8; i++) {
             playTone(1000, now + i * 0.1, 0.05, "square", { filter: 3200, attack: 0.003, release: 0.015, vol: 0.45 });
         }
@@ -22,9 +24,11 @@ function playAlarmPattern() {
         playBell(587.33, now + 1.2, 2.2);
         playBell(392.00, now + 1.8, 3.0);
     } else if (alarmType === "mellow") {
+        if (playRealAlarm("harp", [440, 554.37, 659.25, 880], now, 0.16, 1.4)) return;
         playTone(440, now, 1.0, "triangle", { attack: 0.08, release: 0.4, detune: 7, filter: 2400, wet: 0.35, vol: 0.9 });
         playTone(554.37, now + 0.8, 1.7, "triangle", { attack: 0.08, release: 0.8, detune: 7, filter: 2400, wet: 0.35, vol: 0.9 });
     } else if (alarmType === "warning") {
+        if (playRealAlarmHit("siren", [0], now, 1.6)) return;
         for (let i = 0; i < 3; i++) {
             playTone(800, now + i * 0.2, 0.2, "sawtooth", { filter: 2600, attack: 0.01, release: 0.03, vol: 0.4 });
             playTone(1200, now + i * 0.2, 0.2, "sawtooth", { filter: 2600, attack: 0.01, release: 0.03, vol: 0.4 });
@@ -43,16 +47,20 @@ function playSingleBeep() {
     const now = audioCtx.currentTime + 0.02;
 
     if (alarmType === "beep") {
+        if (playRealAlarmHit("pop", [0], now, 1.6)) return;
         playTone(880, now, 0.2, "sine", { harm: 0.2, attack: 0.008, release: 0.06, vol: 0.8 });
     } else if (alarmType === "digital") {
+        if (playRealAlarmHit("clock", [0], now, 1.6, 0.6)) return;
         playTone(1000, now, 0.05, "square", { filter: 3200, attack: 0.003, release: 0.015, vol: 0.45 });
         playTone(1000, now + 0.1, 0.05, "square", { filter: 3200, attack: 0.003, release: 0.015, vol: 0.45 });
     } else if (alarmType === "chime") {
         if (playRealAlarm("tube", [659.25], now, 0, 0.9)) return;
         playBell(659.25, now, 1.2, 0.9, 0.4);
     } else if (alarmType === "mellow") {
+        if (playRealAlarm("harp", [440], now, 0, 1.4)) return;
         playTone(440, now, 0.5, "triangle", { attack: 0.05, release: 0.25, detune: 7, filter: 2400, wet: 0.3, vol: 0.9 });
     } else if (alarmType === "warning") {
+        if (playRealAlarmHit("siren", [0], now, 1.6, 0.9)) return;
         playTone(800, now, 0.15, "sawtooth", { filter: 2600, attack: 0.01, release: 0.03, vol: 0.4 });
     } else if (alarmType === "bell") {
         if (playRealAlarm("chime", [1046.5], now, 0, 0.359)) return;
@@ -70,10 +78,10 @@ function playAlarmSound() {
         playAlarmPattern();
         
         let intervalTime = 1200;
-        if (alarmType === "digital") intervalTime = 1000;
+        if (alarmType === "digital") intervalTime = 2600;
         if (alarmType === "chime") intervalTime = 3200;
         if (alarmType === "mellow") intervalTime = 2500;
-        if (alarmType === "warning") intervalTime = 1000;
+        if (alarmType === "warning") intervalTime = 2000;
         if (alarmType === "bell") intervalTime = 3200;
         
         continuousAlarmInterval = setInterval(playAlarmPattern, intervalTime);
@@ -1071,7 +1079,7 @@ function updateTimerDisplay(fromTick) {
 SekigaeApp.registerPlugin({
     id: "timer",
     name: "タイマーとアラーム",
-    version: "1.2",
+    version: "1.3",
     description: "タイマー、ストップウォッチ、ステップタイマー、アラームを使えます。",
     stubs: ["applyTimerVisualSettings", "handleCustomTimeSet", "loadStepSets", "renderTimerButtons", "setTimerToClockTime", "updateAlarmSettings", "updateClock", "updateTimerDisplay", "updateWarningPct"]
 });

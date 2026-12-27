@@ -154,9 +154,9 @@ function playBell(freq, startTime, ringTime = 2.0, vol = 1, wet = 0.55) {
     });
 }
 
-// ---- 本物の楽器の音：lib の sound-samples.js と sound-samples-shuffle.js の録音を鳴らします。読み込めない時は、上の計算で作る音を鳴らします ----
-const REAL_SOUND_LIBS = ["lib/sound-samples.js", "lib/sound-samples-shuffle.js"];
-const REAL_SETS = { clave: ["clave1", "clave2"], vibes: ["vb3", "vb4", "vb5"], chime: ["hc4"], tube: ["tb1", "tb2", "tb3", "tb4"] };
+// ---- 本物の楽器の音：lib の sound-samples.js、sound-samples-alarm.js、sound-samples-shuffle.js の録音を鳴らします。読み込めない時は、上の計算で作る音を鳴らします ----
+const REAL_SOUND_LIBS = ["lib/sound-samples.js", "lib/sound-samples-alarm.js", "lib/sound-samples-shuffle.js"];
+const REAL_SETS = { clave: ["clave1", "clave2"], vibes: ["vb3", "vb4", "vb5"], chime: ["hc4"], tube: ["tb1", "tb2", "tb3", "tb4"], harp: ["ha1", "ha2", "ha3", "ha4", "ha5", "ha6"], pop: ["kup"], clock: ["clk"], siren: ["sir"] };
 const realBuffers = {};
 let realSoundReady = null;   // 読み込みの約束（1回だけ）
 let realLastClave = "";
@@ -164,7 +164,7 @@ let realAlarmGains = [];     // 鳴っているアラーム（止めた時に、
 
 // 指名とアラームの録音を先に、席替えの録音を後に読み込みます
 function loadRealSounds() {
-    if (!realSoundReady) realSoundReady = loadRealFile(REAL_SOUND_LIBS[0]).then(a => loadRealFile(REAL_SOUND_LIBS[1]).then(b => a && b));
+    if (!realSoundReady) realSoundReady = REAL_SOUND_LIBS.reduce((p, f) => p.then(a => loadRealFile(f).then(b => a && b)), Promise.resolve(true));
     return realSoundReady;
 }
 function loadRealFile(file) {
@@ -237,6 +237,18 @@ function playRealAlarm(set, notes, start, gap, vol) {
     });
     return true;
 }
+// 高さを変えない録音のアラーム（電子音、目覚まし時計、サイレンの笛）：times 秒の所で1回ずつ鳴らします。len を書くと、その秒数で切ります
+function playRealAlarmHit(set, times, start, vol, len) {
+    if (!realSetReady(set)) return false;
+    realAlarmGains = realAlarmGains.filter(x => !x.ended);
+    times.forEach(d => {
+        const n = playRealSample(REAL_SETS[set][0], start + d, vol, 1, 0.05);
+        if (!n) return;
+        if (len) { n.gain.gain.setTargetAtTime(0, start + d + len, 0.04); n.src.stop(start + d + len + 0.3); }
+        n.src.onended = () => { n.ended = true; }; realAlarmGains.push(n);
+    });
+    return true;
+}
 function stopRealAlarm() {
     if (!audioCtx) return;
     const t = audioCtx.currentTime;
@@ -248,7 +260,7 @@ function stopRealAlarm() {
 SekigaeApp.registerPlugin({
     id: "sound",
     name: "音の土台",
-    version: "1.2",
+    version: "1.3",
     required: true,
     description: "アラームや効果音の元になる、音を鳴らすしくみです。",
     mount() {

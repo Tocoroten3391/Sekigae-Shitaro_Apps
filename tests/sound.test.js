@@ -3,10 +3,10 @@ const { run } = require("./helper");
 run("楽器の音", async ({ open, ok }) => {
     const p = await open();
     const loaded = await p.evaluate(() => loadRealSounds());
-    ok(loaded && await p.evaluate(() => Object.keys(realBuffers).length) === 47, "録音を全部読み込める", loaded);
+    ok(loaded && await p.evaluate(() => Object.keys(realBuffers).length) === 50, "録音を全部読み込める", loaded);
     // 音を書き出して、録音で鳴ったかと、大きさを調べます
     const play = (kind, real) => p.evaluate(async ([kind, real]) => {
-        const keep = Object.assign({}, realBuffers);
+        const ALARMS = ["beep", "digital", "chime", "mellow", "warning", "bell"], keep = Object.assign({}, realBuffers);
         if (!real) Object.keys(realBuffers).forEach(k => delete realBuffers[k]);
         const c = new OfflineAudioContext(1, 44100 * 7, 44100), org = c.createOscillator.bind(c); let osc = 0;
         c.createOscillator = () => { osc++; return org(); };
@@ -15,7 +15,8 @@ run("楽器の音", async ({ open, ok }) => {
         if (kind === "tick") for (let i = 0; i < 14; i++) playPickTick(now + i * 0.07, false);
         if (kind === "heavy") for (let i = 0; i < 4; i++) playPickTick(now + i * 0.25, true);
         if (kind === "win") playPickWin(now);
-        if (kind === "chime" || kind === "bell") { alarmType = kind; playAlarmPattern(); }
+        if (ALARMS.includes(kind)) { alarmType = kind; playAlarmPattern(); }
+        if (kind.startsWith("1回")) { alarmType = kind.slice(2); const keepInit = initAudio, keepSilent = isSilentTestMode; window.initAudio = () => {}; isSilentTestMode = false; playSingleBeep(); window.initAudio = keepInit; isSilentTestMode = keepSilent; }
         Object.assign(realBuffers, keep);
         const x = (await c.startRendering()).getChannelData(0), W = 17640; let best = 0, peak = 0;
         for (let i = 0; i < x.length; i++) peak = Math.max(peak, Math.abs(x[i]));
@@ -23,10 +24,14 @@ run("楽器の音", async ({ open, ok }) => {
         audioCtx = null; audioBus = null; realAlarmGains = [];
         return { osc, db: 20 * Math.log10(best + 1e-9), peak };
     }, [kind, real]);
-    for (const k of ["tick", "heavy", "win", "chime", "bell"]) {
+    for (const k of ["tick", "heavy", "win", "chime", "bell", "beep", "digital", "mellow", "warning"]) {
         const a = await play(k, false), b = await play(k, true);
         ok(a.osc > 0 && a.peak > 0.01, k + "：録音がない時は、前の音で鳴る", a);
         ok(b.osc === 0 && Math.abs(a.db - b.db) < 4 && b.peak < 1, k + "：録音で鳴り、大きさが前と近い", [a, b]);
+    }
+    for (const k of ["beep", "digital", "mellow", "warning", "chime", "bell"]) {
+        const b = await play("1回" + k, true);
+        ok(b.osc === 0 && b.peak > 0.05 && b.peak < 1, k + "：途中のベルの1回だけの音も、録音で鳴る", b);
     }
     // 席替えの音：全部の演出が録音で鳴り、割れない。録音がない時は前の音で鳴る
     const shuffle = await p.evaluate(async () => {
